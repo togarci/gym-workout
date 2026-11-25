@@ -77,6 +77,7 @@ onMounted(async () => {
         v-for="workout in workoutStore.workouts"
         :key="workout.id"
         :workoutName="workout.name"
+        :monthsTrained="workout.monthsSinceAssigned"
         :link="`/${userName}/${workout.id}`"
         :isCurrent="workout.id === nextWorkoutId"
         :isDone="allWorkoutIdsDone.includes(workout.id)"

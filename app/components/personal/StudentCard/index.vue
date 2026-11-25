@@ -4,15 +4,20 @@ import type { PersonalStudentMock } from '~/states/mockPersonalStudents';
 defineProps<{
   student: PersonalStudentMock;
 }>();
+
+const emits = defineEmits<{
+  (e: 'select', student: PersonalStudentMock): void;
+}>();
 </script>
 
 <template>
-  <NuxtLink
-    :href="`/${student.userName}`"
+  <button
+    type="button"
     data-testId="student-card"
-    class="rounded-2xl relative shadow-custom bg-white p-5 flex flex-col justify-between gap-4 border border-primary transition-colors"
+    class="rounded-2xl relative shadow-custom bg-white p-5 flex flex-col justify-between gap-4 border border-primary hover:border-secondary transition-colors text-left cursor-pointer w-full"
+    @click="emits('select', student)"
   >
-    <div class="flex items-center gap-3 min-w-0">
+    <div class="flex items-center gap-3 min-w-0 w-full">
       <div class="flex items-center justify-center size-10 rounded-xl bg-gray-500 shrink-0">
         <FitSVG className="size-6 fill-primary" />
       </div>
@@ -32,7 +37,7 @@ defineProps<{
       </div>
     </div>
 
-    <div class="flex flex-col gap-1.5">
+    <div class="flex flex-col gap-1.5 w-full min-w-0">
       <span class="text-gray-700 text-sm truncate">{{ student.email }}</span>
       <span
         v-if="student.lastWorkout"
@@ -49,7 +54,7 @@ defineProps<{
       </span>
     </div>
 
-    <div class="pt-3 border-t border-gray-600 flex items-center justify-between">
+    <div class="pt-3 border-t border-gray-600 flex items-center justify-between w-full">
       <span
         data-testId="student-workouts-count"
         class="text-secondary font-semibold text-sm"
@@ -58,5 +63,5 @@ defineProps<{
       </span>
       <span class="text-primary font-bold text-sm">Ver perfil →</span>
     </div>
-  </NuxtLink>
+  </button>
 </template>

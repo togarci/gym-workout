@@ -28,7 +28,19 @@ export default defineEventHandler(async (event) => {
         },
         workouts: {
           select: {
+            id: true,
             workoutId: true,
+            assignedAt: true,
+            workout: {
+              select: {
+                id: true,
+                name: true,
+                description: true,
+              },
+            },
+          },
+          orderBy: {
+            assignedAt: 'desc',
           },
         },
       },

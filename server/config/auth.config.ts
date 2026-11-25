@@ -29,4 +29,5 @@ export const protectedRoutes: ProtectedRoute[] = [
 
   // Workout User (GlobalWorkout)
   { path: '/api/workout-user/set', roles: ['personal'] },
+  { path: '/api/workout-user/:id', roles: ['personal'] },
 ];

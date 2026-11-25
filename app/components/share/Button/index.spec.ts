@@ -40,6 +40,32 @@ describe('Button', () => {
     expect(button.classes()).toContain('border-secondary');
   });
 
+  it('deve aplicar o estilo da variante danger', () => {
+    const wrapper = mount(Button, {
+      props: { variant: 'danger' },
+    });
+    const button = wrapper.find('button');
+
+    expect(button.classes()).toContain('bg-red-100');
+    expect(button.classes()).toContain('border');
+    expect(button.classes()).toContain('text-error-500');
+    expect(button.classes()).toContain('border-error-500');
+  });
+
+  it('deve aplicar o estilo desabilitado da variante danger', () => {
+    const wrapper = mount(Button, {
+      props: { variant: 'danger', disabled: true },
+    });
+    const button = wrapper.find('button');
+
+    expect(button.element.disabled).toBe(true);
+    expect(button.classes()).toContain('bg-red-100/60');
+    expect(button.classes()).toContain('text-error-500/60');
+    expect(button.classes()).toContain('border-error-500/60');
+    expect(button.classes()).not.toContain('bg-red-100');
+    expect(button.classes()).not.toContain('bg-primary/60');
+  });
+
   it('deve aplicar o estilo do tamanho sm', () => {
     const wrapper = mount(Button, {
       props: { size: 'sm' },

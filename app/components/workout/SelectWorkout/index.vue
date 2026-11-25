@@ -1,12 +1,20 @@
 <script lang="ts" setup>
-defineProps<{
+import { computed } from 'vue';
+
+const props = defineProps<{
   workoutName: string;
   workoutDuration?: number;
+  monthsTrained?: number;
   isCurrent?: boolean;
   isDisabled?: boolean;
   isDone?: boolean;
   link: string;
 }>();
+
+const monthsTrainedLabel = computed(() => {
+  if (!props.monthsTrained || props.monthsTrained <= 0) return '';
+  return `Treinado há ${props.monthsTrained} ${props.monthsTrained === 1 ? 'mês' : 'meses'}`;
+});
 </script>
 
 <template>
@@ -44,11 +52,26 @@ defineProps<{
     >
 
     <div
-      v-if="isDone"
-      class="absolute text-primary font-bold text-sm bottom-5 flex gap-2 right-5"
+      v-if="monthsTrainedLabel || isDone"
+      class="flex items-center w-full mt-auto"
+      :class="monthsTrainedLabel ? 'justify-between' : 'justify-end'"
     >
-      Concluido
-      <CheckboxSVG className="size-4 fill-primary" />
+      <span
+        v-if="monthsTrainedLabel"
+        dataTestId="labelMonthsTrained"
+        class="text-sm font-medium"
+        :class="isDone ? 'text-white/80' : 'text-gray-500'"
+      >
+        {{ monthsTrainedLabel }}
+      </span>
+
+      <div
+        v-if="isDone"
+        class="text-primary font-bold text-sm flex items-center gap-2"
+      >
+        Concluido
+        <CheckboxSVG className="size-4 fill-primary" />
+      </div>
     </div>
   </NuxtLink>
 </template>

@@ -20,7 +20,13 @@ export default defineEventHandler(async (event) => {
     }
 
     const roleName = user.role?.name;
-    let workouts: { id: number; name: string }[] = [];
+    let workouts: {
+      id: number;
+      name: string;
+      description?: string | null;
+      assignedAt?: Date;
+      monthsSinceAssigned?: number;
+    }[] = [];
 
     if (roleName === 'personal') {
       const personalId = await getAuthenticatedPersonalId(
@@ -35,6 +41,7 @@ export default defineEventHandler(async (event) => {
         select: {
           id: true,
           name: true,
+          description: true,
         },
       });
     } else {
@@ -50,7 +57,7 @@ export default defineEventHandler(async (event) => {
         });
       }
 
-      workouts = await prisma.workout.findMany({
+      const globalWorkouts = await prisma.workout.findMany({
         where: {
           globals: {
             some: {
@@ -61,7 +68,36 @@ export default defineEventHandler(async (event) => {
         select: {
           id: true,
           name: true,
+          globals: {
+            where: {
+              globalId: globalProfile.id,
+            },
+            select: {
+              assignedAt: true,
+            },
+          },
         },
+      });
+
+      const now = new Date();
+      workouts = globalWorkouts.map((workout) => {
+        const assignedAt = workout.globals[0]?.assignedAt;
+        let monthsSinceAssigned = 0;
+
+        if (assignedAt) {
+          monthsSinceAssigned = Math.max(
+            0,
+            (now.getFullYear() - assignedAt.getFullYear()) * 12 +
+              (now.getMonth() - assignedAt.getMonth())
+          );
+        }
+
+        return {
+          id: workout.id,
+          name: workout.name,
+          assignedAt,
+          monthsSinceAssigned,
+        };
       });
     }
 

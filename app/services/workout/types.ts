@@ -19,6 +19,8 @@ export interface Workout {
   description?: string | null;
   personalId?: number;
   globals?: GlobalWorkout[];
+  assignedAt?: string;
+  monthsSinceAssigned?: number;
   duration?: string | null;
   observations?: string | null;
   exercises: Exercise[];

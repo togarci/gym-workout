@@ -107,6 +107,14 @@ function copyCode(codeText: string, id: string) {
         </div>
       </div>
 
+      <!-- Danger -->
+      <div class="space-y-2">
+        <pre class="bg-slate-900 text-slate-100 p-3 rounded-xl text-xs font-mono overflow-x-auto border border-slate-800"><code>&lt;Button variant="danger" @click="handleDelete"&gt;EXCLUIR&lt;/Button&gt;</code></pre>
+        <div class="p-3 bg-gray-500/40 border border-gray-600 rounded-xl">
+          <Button variant="danger" @click="sampleClick('EXCLUIR')">EXCLUIR</Button>
+        </div>
+      </div>
+
       <!-- Size sm -->
       <div class="space-y-2">
         <pre class="bg-slate-900 text-slate-100 p-3 rounded-xl text-xs font-mono overflow-x-auto border border-slate-800"><code>&lt;Button size="sm" variant="primary"&gt;BOTÃO PEQUENO&lt;/Button&gt;</code></pre>

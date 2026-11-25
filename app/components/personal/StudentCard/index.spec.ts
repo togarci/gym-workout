@@ -4,11 +4,6 @@ import StudentCard from './index.vue';
 import type { PersonalStudentMock } from '~/states/mockPersonalStudents';
 
 describe('StudentCard', () => {
-  const NuxtLinkStub = {
-    template: '<a :href="href"><slot /></a>',
-    props: ['href'],
-  };
-
   const studentWithWorkout: PersonalStudentMock = {
     id: 1,
     name: 'Lucas Mendes',
@@ -31,7 +26,6 @@ describe('StudentCard', () => {
       props: { student: studentWithWorkout },
       global: {
         stubs: {
-          NuxtLink: NuxtLinkStub,
           FitSVG: true,
         },
       },
@@ -44,7 +38,6 @@ describe('StudentCard', () => {
     expect(wrapper.find('[data-testId="student-last-workout"]').text()).toContain(
       'Treino A - Peito e Tríceps'
     );
-    expect(wrapper.find('a').attributes('href')).toBe('/lucas.mendes');
   });
 
   it('deve exibir mensagem quando nenhum treino estiver atribuído', () => {
@@ -52,7 +45,6 @@ describe('StudentCard', () => {
       props: { student: studentWithoutWorkout },
       global: {
         stubs: {
-          NuxtLink: NuxtLinkStub,
           FitSVG: true,
         },
       },
@@ -60,5 +52,20 @@ describe('StudentCard', () => {
 
     expect(wrapper.text()).toContain('Nenhum treino atribuído');
     expect(wrapper.find('[data-testId="student-workouts-count"]').text()).toBe('Treinos: 0');
+  });
+
+  it('deve emitir o evento select com os dados do aluno ao clicar no card', async () => {
+    const wrapper = mount(StudentCard, {
+      props: { student: studentWithWorkout },
+      global: {
+        stubs: {
+          FitSVG: true,
+        },
+      },
+    });
+
+    await wrapper.find('[data-testId="student-card"]').trigger('click');
+
+    expect(wrapper.emitted('select')?.[0]).toEqual([studentWithWorkout]);
   });
 });

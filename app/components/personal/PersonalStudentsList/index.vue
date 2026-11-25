@@ -10,6 +10,7 @@ defineProps<{
 
 const emits = defineEmits<{
   (e: 'clearSearch'): void;
+  (e: 'selectStudent', student: PersonalStudentMock): void;
 }>();
 </script>
 
@@ -50,6 +51,7 @@ const emits = defineEmits<{
         v-for="student in students"
         :key="student.id"
         :student="student"
+        @select="emits('selectStudent', $event)"
       />
     </div>
 

@@ -85,4 +85,38 @@ describe('SelectWorkout', () => {
 
     expect(wrapper.text()).toContain('Duração: 45');
   });
+
+  it('deve exibir os meses treinados quando monthsTrained for maior que zero', () => {
+    const wrapper = mount(SelectWorkout, {
+      props: {
+        ...defaultProps,
+        monthsTrained: 2,
+      },
+      global: {
+        stubs: {
+          NuxtLink: NuxtLinkStub,
+          FitSVG: true,
+        },
+      },
+    });
+
+    expect(wrapper.text()).toContain('Treinado há 2 meses');
+  });
+
+  it('não deve exibir os meses treinados quando monthsTrained for 0 ou não informado', () => {
+    const wrapper = mount(SelectWorkout, {
+      props: {
+        ...defaultProps,
+        monthsTrained: 0,
+      },
+      global: {
+        stubs: {
+          NuxtLink: NuxtLinkStub,
+          FitSVG: true,
+        },
+      },
+    });
+
+    expect(wrapper.find('[dataTestId="labelMonthsTrained"]').exists()).toBe(false);
+  });
 });

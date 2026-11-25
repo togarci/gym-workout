@@ -1,3 +1,11 @@
+export interface PersonalStudentWorkoutItem {
+  id: number;
+  workoutUserId?: number;
+  name: string;
+  description?: string | null;
+  assignedAt?: string;
+}
+
 export interface PersonalStudentMock {
   id: number;
   name: string;
@@ -5,6 +13,7 @@ export interface PersonalStudentMock {
   email: string;
   workoutsCount: number;
   lastWorkout?: string;
+  workouts?: PersonalStudentWorkoutItem[];
 }
 
 export const mockPersonalStudents: PersonalStudentMock[] = [

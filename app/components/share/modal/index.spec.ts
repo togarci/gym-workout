@@ -65,4 +65,18 @@ describe('Modal', () => {
     expect(wrapper.emitted()).toHaveProperty('update:modelValue');
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([false]);
   });
+
+  it('não deve fechar o modal ao clicar em um elemento interno do conteúdo', async () => {
+    const wrapper = mount(Modal, {
+      props: { title: 'Título', modelValue: true },
+      slots: {
+        default: '<button data-testId="inner-button">Clique interno</button>',
+      },
+      global: { stubs: { CloseSVG: true } },
+    });
+
+    await wrapper.find('[data-testId="inner-button"]').trigger('click');
+
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined();
+  });
 });

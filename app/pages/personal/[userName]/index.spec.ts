@@ -3,7 +3,7 @@ import { mount, flushPromises } from '@vue/test-utils';
 import { mockNuxtImport } from '@nuxt/test-utils/runtime';
 import PersonalHomePage from './index.vue';
 import { mockPersonalStudents } from '~/states/mockPersonalStudents';
-import { getPersonalTeam } from '~/services/personal';
+import { deleteWorkoutUser, getPersonalTeam } from '~/services/personal';
 
 const { pushMock } = vi.hoisted(() => ({ pushMock: vi.fn() }));
 
@@ -15,12 +15,21 @@ mockNuxtImport('useRouter', () => () => ({
   push: pushMock,
 }));
 
+vi.mock('vue3-toastify', () => ({
+  toast: {
+    success: vi.fn(),
+    error: vi.fn(),
+  },
+}));
+
 vi.mock('~/services/auth', () => ({
   logoutUser: vi.fn(),
 }));
 
 vi.mock('~/services/personal', () => ({
   getPersonalTeam: vi.fn(),
+  deleteWorkoutUser: vi.fn(),
+  setWorkoutUser: vi.fn(),
 }));
 
 describe('PersonalHomePage', () => {
@@ -42,7 +51,14 @@ describe('PersonalHomePage', () => {
         email: student.email,
       },
       workouts: Array.from({ length: student.workoutsCount }, (_, idx) => ({
+        id: student.id * 100 + idx + 1,
         workoutId: idx + 1,
+        assignedAt: '2026-10-15T12:00:00.000Z',
+        workout: {
+          id: idx + 1,
+          name: idx === 0 && student.lastWorkout ? student.lastWorkout : `Treino ${idx + 1}`,
+          description: `Descrição do treino ${idx + 1}`,
+        },
       })),
     })),
   };
@@ -113,5 +129,50 @@ describe('PersonalHomePage', () => {
     expect(wrapper.findAll('[data-testId="student-card"]').length).toBe(
       mockPersonalStudents.length
     );
+  });
+
+  it('deve abrir o modal com as informações do aluno e treinos atribuídos ao clicar em um StudentCard', async () => {
+    const wrapper = await mountPage();
+
+    expect(wrapper.find('[data-testId="student-details-modal"]').exists()).toBe(false);
+
+    const cards = wrapper.findAll('[data-testId="student-card"]');
+    await cards[0]?.trigger('click');
+
+    expect(wrapper.find('[data-testId="student-details-modal"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testId="modal-student-name"]').text()).toBe('Lucas Mendes');
+    expect(wrapper.find('[data-testId="modal-student-username"]').text()).toBe('@lucas.mendes');
+    expect(wrapper.find('[data-testId="modal-student-email"]').text()).toBe(
+      'lucas.mendes@email.com'
+    );
+    expect(wrapper.findAll('[data-testId="modal-workout-item"]').length).toBe(4);
+    expect(wrapper.text()).toContain('Treino A - Peito e Tríceps');
+  });
+
+  it('deve remover o treino da lista do aluno ao desvincular no modal', async () => {
+    vi.mocked(deleteWorkoutUser).mockResolvedValue({
+      statusCode: 200,
+      message: 'Treino desvinculado do aluno com sucesso.',
+    });
+
+    const wrapper = await mountPage();
+
+    const cards = wrapper.findAll('[data-testId="student-card"]');
+    await cards[0]?.trigger('click');
+
+    expect(wrapper.findAll('[data-testId="modal-workout-item"]').length).toBe(4);
+
+    const deleteButtons = wrapper.findAll('[data-testId="delete-workout-button"]');
+    await deleteButtons[0]?.trigger('click');
+
+    expect(wrapper.find('[data-testId="confirm-delete-modal"]').exists()).toBe(true);
+    expect(deleteWorkoutUser).not.toHaveBeenCalled();
+
+    await wrapper.find('[data-testId="modal-confirm-button"]').trigger('click');
+    await flushPromises();
+
+    expect(deleteWorkoutUser).toHaveBeenCalledWith(101);
+    expect(wrapper.findAll('[data-testId="modal-workout-item"]').length).toBe(3);
+    expect(wrapper.text()).toContain('Treinos atribuídos (3)');
   });
 });

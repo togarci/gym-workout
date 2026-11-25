@@ -1,15 +1,15 @@
 <script lang="ts" setup>
-defineProps<{
+const { confirmVariant = 'primary' } = defineProps<{
   title: string;
   useConfirm?: boolean;
+  confirmVariant?: 'primary' | 'secondary' | 'danger';
 }>();
 
 const emits = defineEmits(['confirm']);
 const isOpen = defineModel();
-const refContainer = ref<Element | null>(null);
 
 function clickOutside(e: MouseEvent) {
-  if (refContainer.value && !refContainer.value.contains(e.target as Node)) isOpen.value = false;
+  if (e.target === e.currentTarget) isOpen.value = false;
 }
 
 function setConfirm() {
@@ -23,10 +23,10 @@ function setConfirm() {
     v-if="isOpen"
     @click="clickOutside"
     dataTestId="modal-container"
-    class="absolute flex p-5 items-center justify-center top-0 right-0 w-screen h-screen z-20 bg-white/20 backdrop-blur-lg"
+    class="fixed flex p-5 items-center justify-center top-0 right-0 w-screen h-screen z-50 bg-white/20 backdrop-blur-lg"
   >
     <div
-      ref="refContainer"
+      @click.stop
       class="flex w-full max-w-desktop shadow-custom flex-col bg-white rounded-2xl"
     >
       <header class="flex items-center border-b border-y-gray-500 justify-between p-4">
@@ -35,6 +35,7 @@ function setConfirm() {
         <button
           @click="isOpen = false"
           type="button"
+          class="cursor-pointer"
         >
           <CloseSVG />
         </button>
@@ -49,6 +50,7 @@ function setConfirm() {
         class="flex w-full gap-2 p-5"
       >
         <Button
+          data-testId="modal-cancel-button"
           @click="isOpen = false"
           variant="secondary"
           size="sm"
@@ -57,8 +59,9 @@ function setConfirm() {
           Cancelar
         </Button>
         <Button
+          data-testId="modal-confirm-button"
           @click="setConfirm"
-          variant="primary"
+          :variant="confirmVariant"
           size="sm"
           isFull
         >
