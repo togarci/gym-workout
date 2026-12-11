@@ -1,29 +1,32 @@
 <script lang="ts" setup>
 import { ref, computed, onMounted } from 'vue';
-import { useUserStore } from '~/stores/user/index';
-import { logoutUser } from '~/services/auth';
 import { getPersonalTeam } from '~/services/personal';
 import type {
   PersonalStudentMock,
   PersonalStudentWorkoutItem,
 } from '~/states/mockPersonalStudents';
-import type { PersonalNavKey } from '~/components/personal/PersonalSidebar/index.vue';
+
+definePageMeta({
+  layout: 'personal',
+});
 
 const route = useRoute();
-const router = useRouter();
-const userStore = useUserStore();
 
 const userName = computed(() => {
   const param = route.params.userName;
   return (Array.isArray(param) ? param[0] : param) || 'Personal';
 });
 
-const activeNav = ref<PersonalNavKey>('students');
 const searchQuery = ref('');
 const isLoading = ref(false);
 const students = ref<PersonalStudentMock[]>([]);
 const isStudentModalOpen = ref(false);
+const isNewStudentModalOpen = ref(false);
 const selectedStudent = ref<PersonalStudentMock | null>(null);
+
+function handleStudentCreated(newStudent: PersonalStudentMock) {
+  students.value = [newStudent, ...students.value];
+}
 
 function handleSelectStudent(student: PersonalStudentMock) {
   selectedStudent.value = student;
@@ -124,52 +127,36 @@ async function fetchTeam() {
 onMounted(async () => {
   await fetchTeam();
 });
-
-async function logout() {
-  try {
-    await logoutUser();
-  } catch (err) {
-    console.error('Error during logout:', err);
-  } finally {
-    userStore.clearUser();
-    const userNameCookie = useCookie<string | null>('userName');
-    userNameCookie.value = null;
-    router.push('/auth/signIn');
-  }
-}
 </script>
 
 <template>
-  <div class="flex px-5 py-6 md:py-10 min-h-screen items-center flex-col gap-6">
-    <PersonalSidebar
+  <div class="flex flex-col w-full gap-6">
+    <PersonalHeader
+      v-model="searchQuery"
       :userName="userName"
-      :activeItem="activeNav"
-      @select="(key: PersonalNavKey) => (activeNav = key)"
-      @logout="logout"
+      :studentsCount="students.length"
+      @addStudent="isNewStudentModalOpen = true"
     />
 
-    <main class="flex-1 flex flex-col w-full max-w-admin mx-auto gap-6">
-      <PersonalHeader
-        v-model="searchQuery"
-        :userName="userName"
-        :studentsCount="students.length"
-      />
-
-      <PersonalStudentsList
-        :students="filteredStudents"
-        :totalCount="students.length"
-        :searchQuery="searchQuery"
-        :isLoading="isLoading"
-        @clearSearch="searchQuery = ''"
-        @selectStudent="handleSelectStudent"
-      />
-    </main>
+    <PersonalStudentsList
+      :students="filteredStudents"
+      :totalCount="students.length"
+      :searchQuery="searchQuery"
+      :isLoading="isLoading"
+      @clearSearch="searchQuery = ''"
+      @selectStudent="handleSelectStudent"
+    />
 
     <StudentDetailsModal
       v-model="isStudentModalOpen"
       :student="selectedStudent"
       @workoutDeleted="handleWorkoutDeleted"
       @workoutsAssigned="handleWorkoutsAssigned"
+    />
+
+    <NewStudentModal
+      v-model="isNewStudentModalOpen"
+      @created="handleStudentCreated"
     />
   </div>
 </template>

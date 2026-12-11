@@ -3,6 +3,8 @@ import type { AxiosInstance } from 'axios';
 import type {
   RegisterPayload,
   RegisterResponse,
+  CreateUserPayload,
+  CreateUserResponse,
   UpdateUserPayload,
   UpdateUserResponse,
   DeleteUserPayload,
@@ -12,6 +14,12 @@ import type {
 export async function registerUser(payload: RegisterPayload): Promise<RegisterResponse> {
   const { $api } = useNuxtApp();
   const response = await ($api as AxiosInstance).post<RegisterResponse>('/api/user/register', payload);
+  return response.data;
+}
+
+export async function createUser(payload: CreateUserPayload): Promise<CreateUserResponse> {
+  const { $api } = useNuxtApp();
+  const response = await ($api as AxiosInstance).post<CreateUserResponse>('/api/user/new', payload);
   return response.data;
 }
 

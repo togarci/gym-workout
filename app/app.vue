@@ -2,6 +2,8 @@
 <template>
   <div>
     <VitePwaManifest />
-    <NuxtPage />
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </div>
 </template>

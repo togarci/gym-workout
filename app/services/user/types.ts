@@ -33,6 +33,10 @@ export interface RegisterPayload {
 
 export type RegisterResponse = User;
 
+export type CreateUserPayload = RegisterPayload;
+
+export type CreateUserResponse = User;
+
 export interface UpdateUserPayload {
   id: number;
   userName?: string;

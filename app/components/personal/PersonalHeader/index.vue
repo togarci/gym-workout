@@ -4,6 +4,10 @@ defineProps<{
   studentsCount: number;
 }>();
 
+const emits = defineEmits<{
+  (e: 'addStudent'): void;
+}>();
+
 const searchQuery = defineModel<string>({ default: '' });
 </script>
 
@@ -16,7 +20,13 @@ const searchQuery = defineModel<string>({ default: '' });
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button class="rounded-2xl flex gap-0.5 items-center cursor-pointer bg-primary px-4 py-3 text-white text-xl">
+        <button
+          type="button"
+          aria-label="Novo aluno"
+          data-testId="open-new-student-modal"
+          class="rounded-2xl flex gap-0.5 items-center cursor-pointer bg-primary px-4 py-3 text-white text-xl"
+          @click="emits('addStudent')"
+        >
           + <UsersSVG className="size-5 fill-white" />
         </button>
 

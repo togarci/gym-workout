@@ -86,11 +86,10 @@ describe('PersonalHomePage', () => {
     vi.mocked(getPersonalTeam).mockResolvedValue(mockTeamResponse);
   });
 
-  it('deve renderizar a navbar lateral, saudação ao personal e todos os alunos retornados pela API', async () => {
+  it('deve renderizar a saudação ao personal e todos os alunos retornados pela API', async () => {
     const wrapper = await mountPage();
 
     expect(getPersonalTeam).toHaveBeenCalledTimes(1);
-    expect(wrapper.find('[data-testId="personal-sidebar"]').exists()).toBe(true);
     expect(wrapper.text()).toContain('Olá, togarci');
     expect(wrapper.findAll('[data-testId="student-card"]').length).toBe(
       mockPersonalStudents.length
