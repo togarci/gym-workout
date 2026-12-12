@@ -72,7 +72,7 @@ async function submitSignIn() {
     />
 
     <label class="flex w-full items-center justify-end gap-3 cursor-pointer select-none">
-      <span class="text-secondary">Sou Personal</span>
+      <span class="text-text-secondary font-medium">Sou Personal</span>
       <Switch v-model="isPersonal" />
     </label>
 

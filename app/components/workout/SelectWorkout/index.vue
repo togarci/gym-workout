@@ -20,34 +20,34 @@ const monthsTrainedLabel = computed(() => {
 <template>
   <NuxtLink
     :href="link"
-    class="rounded-2xl relative shadow-custom min-h-32 flex justify-start flex-col gap-4 p-5"
+    class="rounded-2xl relative shadow-custom min-h-32 flex justify-start flex-col gap-4 p-5 transition-colors"
     :class="{
-      'bg-secondary': isDone,
-      'bg-white border-secondary border': isCurrent,
-      'bg-white border-primary border': !isCurrent && !isDone,
+      'bg-surface/60 border border-secondary/40': isDone,
+      'bg-surface border-2 border-primary': isCurrent && !isDone,
+      'bg-surface border border-border hover:border-primary/50': !isCurrent && !isDone,
     }"
   >
     <span
       v-if="isCurrent"
       dataTestId="labelCurrentWorkout"
-      class="text-xl font-semibold text-secondary"
+      class="text-xl font-semibold text-primary"
       >Treino de Hoje</span
     >
 
     <div class="flex gap-2">
       <div class="flex items-center w-6 h-8">
-        <FitSVG />
+        <FitSVG :className="isDone ? 'size-6 fill-secondary' : 'size-6 fill-primary'" />
       </div>
       <h1
         class="text-2xl text-wrap font-semibold line-clamp-2"
-        :class="{ 'text-white': isDone, 'text-secondary': isCurrent, 'text-primary': !isCurrent || !isDone }"
+        :class="isDone ? 'text-text-secondary' : 'text-text-primary'"
       >
         {{ workoutName }}
       </h1>
     </div>
     <span
       v-if="workoutDuration"
-      class="text-gray-500 font-medium"
+      class="text-text-secondary font-medium"
       >Duração: {{ workoutDuration }}</span
     >
 
@@ -59,18 +59,17 @@ const monthsTrainedLabel = computed(() => {
       <span
         v-if="monthsTrainedLabel"
         dataTestId="labelMonthsTrained"
-        class="text-sm font-medium"
-        :class="isDone ? 'text-white/80' : 'text-gray-500'"
+        class="text-sm font-medium text-text-secondary"
       >
         {{ monthsTrainedLabel }}
       </span>
 
       <div
         v-if="isDone"
-        class="text-primary font-bold text-sm flex items-center gap-2"
+        class="text-secondary font-bold text-sm flex items-center gap-2"
       >
         Concluido
-        <CheckboxSVG className="size-4 fill-primary" />
+        <CheckboxSVG className="size-4 text-secondary" />
       </div>
     </div>
   </NuxtLink>

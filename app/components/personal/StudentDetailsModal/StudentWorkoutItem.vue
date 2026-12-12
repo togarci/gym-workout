@@ -21,20 +21,20 @@ function formatAssignedDate(dateStr?: string) {
 <template>
   <div
     data-testId="modal-workout-item"
-    class="p-4 rounded-xl border border-gray-600 bg-white flex items-center justify-between gap-3"
+    class="p-4 rounded-xl border border-border bg-background flex items-center justify-between gap-3"
   >
     <div class="flex flex-col gap-2 min-w-0">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="flex items-center justify-center size-9 rounded-xl bg-gray-500 shrink-0">
+        <div class="flex items-center justify-center size-9 rounded-xl bg-surface-elevated shrink-0">
           <ExerciseSVG className="size-5 fill-primary" />
         </div>
         <div class="flex flex-col gap-1 min-w-0">
-          <h4 class="text-secondary font-semibold text-base truncate">
+          <h4 class="text-text-primary font-semibold text-base truncate">
             {{ workout.name }}
           </h4>
           <span
             v-if="workout.description"
-            class="text-gray-700 text-xs truncate"
+            class="text-text-secondary text-xs truncate"
           >
             {{ workout.description }}
           </span>
@@ -43,7 +43,7 @@ function formatAssignedDate(dateStr?: string) {
 
       <span
         v-if="formatAssignedDate(workout.assignedAt)"
-        class="text-gray-700 text-xs font-medium shrink-0"
+        class="text-text-secondary text-xs font-medium shrink-0"
       >
         Atribuído em {{ formatAssignedDate(workout.assignedAt) }}
       </span>

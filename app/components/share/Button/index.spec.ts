@@ -24,7 +24,7 @@ describe('Button', () => {
 
     expect(button.attributes('type')).toBe('button');
     expect(button.classes()).toContain('bg-primary');
-    expect(button.classes()).toContain('text-white');
+    expect(button.classes()).toContain('text-background');
     expect(button.classes()).toContain('px-5');
     expect(button.classes()).toContain('py-4');
   });
@@ -35,9 +35,9 @@ describe('Button', () => {
     });
     const button = wrapper.find('button');
 
-    expect(button.classes()).toContain('bg-white');
-    expect(button.classes()).toContain('text-secondary');
-    expect(button.classes()).toContain('border-secondary');
+    expect(button.classes()).toContain('bg-surface-elevated');
+    expect(button.classes()).toContain('text-text-primary');
+    expect(button.classes()).toContain('border-border');
   });
 
   it('deve aplicar o estilo da variante danger', () => {
@@ -46,10 +46,10 @@ describe('Button', () => {
     });
     const button = wrapper.find('button');
 
-    expect(button.classes()).toContain('bg-red-100');
+    expect(button.classes()).toContain('bg-error/15');
     expect(button.classes()).toContain('border');
-    expect(button.classes()).toContain('text-error-500');
-    expect(button.classes()).toContain('border-error-500');
+    expect(button.classes()).toContain('text-error');
+    expect(button.classes()).toContain('border-error/60');
   });
 
   it('deve aplicar o estilo desabilitado da variante danger', () => {
@@ -59,11 +59,11 @@ describe('Button', () => {
     const button = wrapper.find('button');
 
     expect(button.element.disabled).toBe(true);
-    expect(button.classes()).toContain('bg-red-100/60');
-    expect(button.classes()).toContain('text-error-500/60');
-    expect(button.classes()).toContain('border-error-500/60');
-    expect(button.classes()).not.toContain('bg-red-100');
-    expect(button.classes()).not.toContain('bg-primary/60');
+    expect(button.classes()).toContain('bg-error/10');
+    expect(button.classes()).toContain('text-error/50');
+    expect(button.classes()).toContain('border-error/30');
+    expect(button.classes()).not.toContain('bg-error/15');
+    expect(button.classes()).not.toContain('bg-primary/40');
   });
 
   it('deve aplicar o estilo do tamanho sm', () => {
@@ -83,7 +83,8 @@ describe('Button', () => {
     const button = wrapper.find('button');
 
     expect(button.element.disabled).toBe(true);
-    expect(button.classes()).toContain('bg-primary/60');
+    expect(button.classes()).toContain('bg-primary/40');
+    expect(button.classes()).toContain('text-background/70');
     expect(button.classes()).not.toContain('bg-primary');
   });
 });

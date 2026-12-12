@@ -125,7 +125,7 @@ async function submitSignUp() {
       :error="visibleErrors.confirmPassword"
     />
 
-    <NuxtLink class="w-full text-right text-secondary" to="/auth/signIn">
+    <NuxtLink class="w-full text-right text-text-secondary hover:text-primary transition-colors" to="/auth/signIn">
       Já tenho conta
     </NuxtLink>
 

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-const { className = 'size-6 fill-secondary' } = defineProps<{
+const { className = 'size-6 fill-text-primary' } = defineProps<{
   className?: string;
 }>();
 </script>

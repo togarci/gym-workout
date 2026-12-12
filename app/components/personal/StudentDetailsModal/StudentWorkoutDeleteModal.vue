@@ -23,15 +23,14 @@ const isOpen = defineModel<boolean>({ default: false });
       data-testId="confirm-delete-modal"
       class="flex flex-col gap-2"
     >
-      <p class="text-base text-secondary leading-relaxed">
+      <p class="text-base text-text-primary leading-relaxed">
         Deseja realmente desvincular o treino
-        <strong class="font-semibold">{{ workoutName }}</strong>
+        <strong class="font-semibold text-primary">{{ workoutName }}</strong>
         de
-        <strong class="font-semibold">{{ studentName }}</strong>?
+        <strong class="font-semibold">{{ studentName }}</strong
+        >?
       </p>
-      <span class="text-xs text-gray-700">
-        Esta ação removerá o vínculo deste treino com o aluno.
-      </span>
+      <span class="text-xs text-text-secondary"> Esta ação removerá o vínculo deste treino com o aluno. </span>
     </div>
   </Modal>
 </template>

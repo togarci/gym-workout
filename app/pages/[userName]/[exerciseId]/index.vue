@@ -81,30 +81,30 @@ function handleUpdateWeight(exerciseId: number, weight: string) {
       useConfirm
       @confirm="submitWorkout"
     >
-      <span class="text-lg"> Alguns exercicios não foram concluidos, tem certeza que deseja finalizar o treino? </span>
+      <span class="text-lg text-text-primary"> Alguns exercicios não foram concluidos, tem certeza que deseja finalizar o treino? </span>
     </Modal>
 
     <div class="flex flex-col w-full max-w-desktop gap-5">
       <NuxtLink
         :href="`/${userName}`"
-        class="flex gap-2 bg-white/70 shadow-custom px-5 py-4 rounded-2xl items-center"
+        class="flex gap-2 bg-surface border border-border hover:border-primary/50 transition-colors shadow-custom px-5 py-4 rounded-2xl items-center"
       >
         <div class="w-6 flex items-center h-8">
           <ArrowLeft />
         </div>
         <div
           v-if="workoutStore.isLoading"
-          class="h-6 animate-pulse bg-gray-200 rounded-md w-full"
+          class="h-6 animate-pulse bg-surface-elevated rounded-md w-full"
         ></div>
         <h1
           v-else
-          class="text-secondary font-semibold line-clamp-2 text-2xl text-wrap"
+          class="text-text-primary font-semibold line-clamp-2 text-2xl text-wrap"
         >
           {{ currentWorkout?.name }}
         </h1>
       </NuxtLink>
 
-      <div class="flex flex-1 flex-col gap-3 md:bg-white/70 md:p-6 rounded-2xl">
+      <div class="flex flex-1 flex-col gap-3 md:bg-surface md:border md:border-border md:p-6 rounded-2xl">
         <template v-if="workoutStore.isLoading">
           <ItemWorkoutSkeleton
             v-for="i in 4"

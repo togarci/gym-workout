@@ -16,9 +16,9 @@ function getWorkoutRelationId(workout: PersonalStudentWorkoutItem) {
 </script>
 
 <template>
-  <div class="pt-4 border-t border-gray-600 flex flex-col gap-3">
+  <div class="pt-4 border-t border-border flex flex-col gap-3">
     <div class="flex items-center justify-between">
-      <h3 class="text-base font-semibold text-secondary">
+      <h3 class="text-base font-semibold text-text-primary">
         Treinos atribuídos ({{ workouts?.length ?? 0 }})
       </h3>
     </div>
@@ -40,9 +40,9 @@ function getWorkoutRelationId(workout: PersonalStudentWorkoutItem) {
     <div
       v-else
       data-testId="modal-student-workouts-empty"
-      class="p-6 rounded-xl border border-gray-600 flex items-center justify-center text-center"
+      class="p-6 rounded-xl border border-border bg-background flex items-center justify-center text-center"
     >
-      <span class="text-gray-700 text-sm italic"> Nenhum treino atribuído a este aluno. </span>
+      <span class="text-text-secondary text-sm italic"> Nenhum treino atribuído a este aluno. </span>
     </div>
   </div>
 </template>

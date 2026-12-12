@@ -6,7 +6,7 @@ defineProps<{
 
 <template>
   <button
-    class="text-primary flex items-center gap-1 py-0.5 px-2 border rounded-lg border-primary"
+    class="text-primary flex items-center gap-1.5 py-1 px-2.5 border rounded-lg border-primary/40 bg-primary/10 hover:bg-primary/20 transition-colors cursor-pointer"
     type="button"
   >
     <span class="font-semibold">{{ label }}</span>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { className = 'fill-none size-3.5 text-white' } = defineProps<{
+const { className = 'fill-none size-3.5 text-background' } = defineProps<{
   className?: string;
 }>();
 </script>

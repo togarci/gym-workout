@@ -44,8 +44,8 @@ describe('SelectWorkout', () => {
     });
 
     expect(wrapper.text()).toContain('Treino de Hoje');
-    expect(wrapper.classes()).toContain('border-secondary');
-    expect(wrapper.find('h1').classes()).toContain('text-secondary');
+    expect(wrapper.classes()).toContain('border-primary');
+    expect(wrapper.find('h1').classes()).toContain('text-text-primary');
   });
 
   it('deve aplicar estilos de "Concluido" quando isDone for true', () => {
@@ -64,8 +64,8 @@ describe('SelectWorkout', () => {
     });
 
     expect(wrapper.text()).toContain('Concluido');
-    expect(wrapper.classes()).toContain('bg-secondary');
-    expect(wrapper.find('h1').classes()).toContain('text-white');
+    expect(wrapper.classes()).toContain('border-secondary/40');
+    expect(wrapper.find('h1').classes()).toContain('text-text-secondary');
     expect(wrapper.findComponent({ name: 'CheckboxSVG' }).exists()).toBe(true);
   });
 

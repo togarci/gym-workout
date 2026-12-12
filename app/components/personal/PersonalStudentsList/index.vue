@@ -15,17 +15,17 @@ const emits = defineEmits<{
 </script>
 
 <template>
-  <section class="bg-white p-6 rounded-2xl shadow-custom border border-gray-600 flex-1 flex flex-col gap-5">
+  <section class="bg-surface p-6 rounded-2xl shadow-custom border border-border flex-1 flex flex-col gap-5">
     <div class="flex items-center justify-between gap-2">
-      <h2 class="text-secondary font-semibold text-2xl">Alunos</h2>
+      <h2 class="text-text-primary font-semibold text-2xl">Alunos</h2>
       <div
         v-if="isLoading"
-        class="h-4 w-44 bg-gray-200 rounded-md animate-pulse"
+        class="h-4 w-44 bg-surface-elevated rounded-md animate-pulse"
       />
       <span
         v-else
         data-testId="students-counter"
-        class="text-gray-700 text-sm font-medium"
+        class="text-text-secondary text-sm font-medium"
       >
         Exibindo {{ students.length }} de {{ totalCount }} alunos
       </span>

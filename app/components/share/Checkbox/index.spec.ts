@@ -9,8 +9,8 @@ describe('Checkbox', () => {
     });
 
     // Verifica classes padrão (desmarcado)
-    expect(wrapper.classes()).toContain('bg-gray-500');
-    expect(wrapper.classes()).not.toContain('bg-tertiary');
+    expect(wrapper.classes()).toContain('bg-surface-elevated');
+    expect(wrapper.classes()).not.toContain('bg-secondary');
 
     // Verifica se o ícone não existe
     expect(wrapper.findComponent({ name: 'CheckboxSVG' }).exists()).toBe(false);
@@ -27,7 +27,7 @@ describe('Checkbox', () => {
     });
 
     // Verifica classe ativa
-    expect(wrapper.classes()).toContain('bg-tertiary');
+    expect(wrapper.classes()).toContain('bg-secondary');
 
     // Verifica se o ícone existe
     expect(wrapper.findComponent({ name: 'CheckboxSVG' }).exists()).toBe(true);

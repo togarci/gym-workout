@@ -6,15 +6,15 @@ describe('Switch', () => {
   it('deve renderizar desligado por padrão', () => {
     const wrapper = mount(Switch, { props: { modelValue: false } });
 
-    expect(wrapper.classes()).toContain('bg-gray-500');
-    expect(wrapper.classes()).not.toContain('bg-tertiary');
+    expect(wrapper.classes()).toContain('bg-surface-elevated');
+    expect(wrapper.classes()).not.toContain('bg-secondary');
     expect(wrapper.attributes('aria-checked')).toBe('false');
   });
 
   it('deve renderizar ligado', () => {
     const wrapper = mount(Switch, { props: { modelValue: true } });
 
-    expect(wrapper.classes()).toContain('bg-tertiary');
+    expect(wrapper.classes()).toContain('bg-secondary');
     expect(wrapper.attributes('aria-checked')).toBe('true');
   });
 

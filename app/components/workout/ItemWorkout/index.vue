@@ -62,7 +62,7 @@ async function saveWeight(exerciseId: number) {
       v-model="isOpenModal"
       title="Observação"
     >
-      <span class="text-base">
+      <span class="text-base text-text-primary">
         {{ exercise.obs }}
       </span>
     </Modal>
@@ -75,7 +75,7 @@ async function saveWeight(exerciseId: number) {
         <input
           v-model="weightInput"
           type="text"
-          class="border rounded-md px-3 py-2 w-full"
+          class="bg-background border-2 border-border focus:border-primary text-text-primary placeholder:text-text-secondary/70 rounded-xl px-4 py-3 w-full transition-colors"
           placeholder="Ex: 45"
         />
         <Button
@@ -90,12 +90,13 @@ async function saveWeight(exerciseId: number) {
     <div
       dataTestId="item-container"
       @click="setCheck"
-      class="flex flex-col px-5 py-4 bg-white rounded-2xl gap-2 shadow-custom cursor-pointer"
+      class="flex flex-col px-5 py-4 bg-surface rounded-2xl gap-2 shadow-custom cursor-pointer border transition-colors"
+      :class="isChecked ? 'border-secondary/60' : 'border-border'"
     >
       <div class="flex items-center justify-between w-full">
         <span
           dataTestId="item-name"
-          class="line-clamp-1 font-semibold text-lg text-secondary"
+          class="line-clamp-1 font-semibold text-lg text-text-primary"
         >
           {{ exercise.name }}</span
         >
@@ -104,19 +105,19 @@ async function saveWeight(exerciseId: number) {
       </div>
 
       <div class="flex items-center text-base gap-2.5 flex-wrap">
-        <div class="flex items-center gap-1 text-gray-700">
+        <div class="flex items-center gap-1 text-text-secondary">
           <span
             dataTestId="item-serie"
             class="font-semibold"
             >Serie:</span
-          ><span>{{ exercise.sets }}</span>
+          ><span class="text-text-primary">{{ exercise.sets }}</span>
         </div>
-        <div class="flex items-center gap-1 text-gray-700">
+        <div class="flex items-center gap-1 text-text-secondary">
           <span
             dataTestId="item-rep"
             class="font-semibold"
             >Rep:</span
-          ><span>{{ exercise.reps }}</span>
+          ><span class="text-text-primary">{{ exercise.reps }}</span>
         </div>
       </div>
 

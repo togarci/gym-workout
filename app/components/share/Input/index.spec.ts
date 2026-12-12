@@ -9,7 +9,7 @@ describe('Input', () => {
 
     expect(input.exists()).toBe(true);
     expect(input.attributes('type')).toBe('text');
-    expect(wrapper.find('.border-gray-600').exists()).toBe(true);
+    expect(wrapper.find('.border-border').exists()).toBe(true);
   });
 
   it('deve renderizar label e placeholder corretamente', () => {
@@ -55,9 +55,9 @@ describe('Input', () => {
 
     // Verifica mensagem de erro
     expect(wrapper.text()).toContain('Campo inválido');
-    // Verifica classe de borda vermelha e ausência da cinza
-    expect(wrapper.find('.border-red-600').exists()).toBe(true);
-    expect(wrapper.find('.border-gray-600').exists()).toBe(false);
+    // Verifica classe de borda de erro e ausência da borda padrão
+    expect(wrapper.find('.border-error').exists()).toBe(true);
+    expect(wrapper.find('.border-border').exists()).toBe(false);
   });
 
   it('deve alternar a visibilidade da senha e os ícones EyeSVG/CloseEye quando type="password"', async () => {

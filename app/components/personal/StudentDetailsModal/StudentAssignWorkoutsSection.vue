@@ -51,17 +51,17 @@ onMounted(async () => {
 <template>
   <div
     data-testId="student-assign-workouts-section"
-    class="pt-4 border-t border-gray-600 flex flex-col gap-3"
+    class="pt-4 border-t border-border flex flex-col gap-3"
   >
     <div class="flex items-center justify-between gap-2">
-      <h3 class="text-base font-semibold text-secondary">
+      <h3 class="text-base font-semibold text-text-primary">
         Selecionar treinos ({{ selectedWorkoutIds.length }})
       </h3>
 
       <button
         type="button"
         data-testId="back-to-workouts-button"
-        class="text-xs font-semibold text-secondary hover:text-primary flex items-center gap-1 cursor-pointer"
+        class="text-xs font-semibold text-text-secondary hover:text-primary transition-colors flex items-center gap-1 cursor-pointer"
         @click="emits('back')"
       >
         <ArrowLeft className="size-4 fill-current" />
@@ -103,9 +103,9 @@ onMounted(async () => {
     <div
       v-else
       data-testId="assign-workouts-empty"
-      class="p-6 rounded-xl border border-gray-600 flex items-center justify-center text-center"
+      class="p-6 rounded-xl border border-border bg-background flex items-center justify-center text-center"
     >
-      <span class="text-gray-700 text-sm italic">
+      <span class="text-text-secondary text-sm italic">
         {{
           searchQuery.trim()
             ? 'Nenhum treino encontrado para a busca.'

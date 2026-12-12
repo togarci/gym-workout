@@ -46,6 +46,7 @@ export default defineNuxtConfig({
           content: 'Um aplicativo para salvar treinos de academia',
         },
         { name: 'format-detection', content: 'telephone=yes' },
+        { name: 'theme-color', content: '#0D0F12' },
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
@@ -68,8 +69,8 @@ export default defineNuxtConfig({
     manifest: {
       display: 'standalone',
       orientation: 'portrait',
-      theme_color: '#ffffff',
-      background_color: '#ffffff',
+      theme_color: '#0D0F12',
+      background_color: '#0D0F12',
       start_url: '/',
       scope: '/',
       name: 'Gym App',

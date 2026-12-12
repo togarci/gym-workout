@@ -62,8 +62,8 @@ onMounted(async () => {
 
 <template>
   <div class="flex px-5 py-10 min-h-screen items-center flex-col gap-8">
-    <div class="flex w-full md:bg-white md:p-6 max-w-desktop rounded-2xl justify-between items-center">
-      <h1 class="text-secondary font-semibold text-3xl text-wrap line-clamp-1">Olá, {{ userName }} 🏋️‍♂️</h1>
+    <div class="flex w-full md:bg-surface md:border md:border-border md:p-6 max-w-desktop rounded-2xl justify-between items-center">
+      <h1 class="text-text-primary font-semibold text-3xl text-wrap line-clamp-1">Olá, {{ userName }} 🏋️‍♂️</h1>
       <Button
         @click="logout"
         variant="secondary"
@@ -72,7 +72,7 @@ onMounted(async () => {
       >
     </div>
 
-    <div class="flex-1 md:bg-white md:p-6 rounded-2xl flex flex-col w-full max-w-desktop gap-5">
+    <div class="flex-1 md:bg-surface md:border md:border-border md:p-6 rounded-2xl flex flex-col w-full max-w-desktop gap-5">
       <SelectWorkout
         v-for="workout in workoutStore.workouts"
         :key="workout.id"
@@ -84,7 +84,7 @@ onMounted(async () => {
       />
     </div>
 
-    <span class="text-gray-700 text-lg">Treinos: {{ workoutStore.workouts.length }}</span>
+    <span class="text-text-secondary text-lg">Treinos: {{ workoutStore.workouts.length }}</span>
   </div>
 </template>
 
