@@ -26,7 +26,7 @@ function copyCode(codeText: string, id: string) {
         </span>
       </div>
       <p class="text-sm text-text-secondary mt-1">
-        Componente de seleção estilo circular com transição de estado e ícone de check integrado via <code class="font-mono text-xs text-text-primary">v-model</code>.
+        Componente de seleção estilo circular com transição de estado e ícone de check integrado via <code class="font-mono text-xs text-text-primary">v-model</code>. Suporta a prop <code class="font-mono text-xs text-text-primary">disabled</code>.
       </p>
     </div>
 
@@ -82,6 +82,36 @@ function copyCode(codeText: string, id: string) {
         >
           <Checkbox :modelValue="isCheckboxChecked2" />
           <span class="text-base font-medium text-text-primary">Concluir série do exercício</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exemplo 3: Desabilitado -->
+    <div class="space-y-3 pt-4 border-t border-border">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-text-primary uppercase tracking-wider">
+          Exemplo: Desabilitado
+        </h3>
+        <button
+          type="button"
+          @click="copyCode(`<Checkbox :modelValue=&quot;false&quot; disabled />\n<Checkbox :modelValue=&quot;true&quot; disabled />`, 'chk-3')"
+          class="text-xs font-medium text-primary hover:underline flex items-center gap-1 cursor-pointer"
+        >
+          {{ copiedSnippet === 'chk-3' ? '✓ Copiado!' : 'Copiar código' }}
+        </button>
+      </div>
+
+      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto shadow-inner border border-border leading-relaxed"><code>&lt;Checkbox :modelValue="false" disabled /&gt;
+&lt;Checkbox :modelValue="true" disabled /&gt;</code></pre>
+
+      <div class="p-4 bg-background border border-border rounded-xl space-y-3">
+        <div class="flex items-center gap-3 py-2 px-3 bg-surface rounded-xl shadow-xs border border-border max-w-sm">
+          <Checkbox :modelValue="false" disabled />
+          <span class="text-base font-medium text-text-secondary">Desmarcado e desabilitado</span>
+        </div>
+        <div class="flex items-center gap-3 py-2 px-3 bg-surface rounded-xl shadow-xs border border-border max-w-sm">
+          <Checkbox :modelValue="true" disabled />
+          <span class="text-base font-medium text-text-secondary">Marcado e desabilitado</span>
         </div>
       </div>
     </div>

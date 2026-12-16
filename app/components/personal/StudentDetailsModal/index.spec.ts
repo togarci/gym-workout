@@ -399,7 +399,7 @@ describe('StudentDetailsModal', () => {
     expect(wrapper.find('[data-testId="modal-student-workouts-list"]').exists()).toBe(true);
   });
 
-  it('deve exibir toast de erro e manter a seção aberta quando setWorkoutUser falhar', async () => {
+  it('deve desabilitar e impedir a seleção de treinos já vinculados ao aluno', async () => {
     vi.mocked(getWorkouts).mockResolvedValue({
       statusCode: 200,
       data: [
@@ -409,13 +409,73 @@ describe('StudentDetailsModal', () => {
           description: 'Foco em hipertrofia',
           exercises: [],
         },
+        {
+          id: 21,
+          name: 'Treino C - Pernas Completo',
+          description: 'Foco em quadríceps',
+          exercises: [],
+        },
+      ],
+    });
+
+    const wrapper = mount(StudentDetailsModal, {
+      props: {
+        modelValue: true,
+        student: studentWithWorkouts,
+      },
+      global: {
+        stubs: defaultStubs,
+      },
+    });
+
+    await wrapper.find('[data-testId="add-workout-button"]').trigger('click');
+    await flushPromises();
+
+    const items = wrapper.findAll('[data-testId="selectable-workout-item"]');
+    expect(items.length).toBe(2);
+
+    const assignedItem = items[0]!;
+    const availableItem = items[1]!;
+
+    // Treino já vinculado (id: 10) aparece desabilitado e marcado no checkbox
+    expect(assignedItem.find('[data-testId="selectable-workout-name"]').classes()).toContain(
+      'text-text-secondary/40'
+    );
+    const assignedCheckbox = assignedItem.find('[role="checkbox"]');
+    expect(assignedCheckbox.attributes('disabled')).toBeDefined();
+    expect(assignedCheckbox.attributes('aria-checked')).toBe('true');
+
+    // Clicar no treino já vinculado não seleciona nem habilita o botão Salvar
+    await assignedItem.trigger('click');
+    const saveButton = wrapper.find('[data-testId="save-workouts-button"]');
+    expect(wrapper.text()).toContain('Selecionar treinos (0)');
+    expect((saveButton.element as HTMLButtonElement).disabled).toBe(true);
+
+    // Treino não vinculado (id: 21) pode ser selecionado normalmente
+    const availableCheckbox = availableItem.find('[role="checkbox"]');
+    expect(availableCheckbox.attributes('disabled')).toBeUndefined();
+    await availableItem.trigger('click');
+    expect(wrapper.text()).toContain('Selecionar treinos (1)');
+    expect((saveButton.element as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it('deve exibir toast de erro e manter a seção aberta quando setWorkoutUser falhar', async () => {
+    vi.mocked(getWorkouts).mockResolvedValue({
+      statusCode: 200,
+      data: [
+        {
+          id: 21,
+          name: 'Treino C - Pernas Completo',
+          description: 'Foco em quadríceps',
+          exercises: [],
+        },
       ],
     });
 
     vi.mocked(setWorkoutUser).mockRejectedValue({
       response: {
         data: {
-          message: 'O treino "Treino A - Peito e Tríceps" já está vinculado a este aluno.',
+          message: 'Não foi possível vincular os treinos ao aluno.',
         },
       },
     });
@@ -437,9 +497,7 @@ describe('StudentDetailsModal', () => {
     await wrapper.find('[data-testId="save-workouts-button"]').trigger('click');
     await flushPromises();
 
-    expect(toast.error).toHaveBeenCalledWith(
-      'O treino "Treino A - Peito e Tríceps" já está vinculado a este aluno.'
-    );
+    expect(toast.error).toHaveBeenCalledWith('Não foi possível vincular os treinos ao aluno.');
     expect(wrapper.emitted('workoutsAssigned')).toBeUndefined();
     expect(wrapper.find('[data-testId="student-assign-workouts-section"]').exists()).toBe(true);
   });

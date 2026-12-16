@@ -6,6 +6,8 @@ const emits = defineEmits<{
   (e: 'back'): void;
 }>();
 
+defineProps<{ userWorkoutIds?: number[] }>();
+
 const selectedWorkoutIds = defineModel<number[]>({ default: () => [] });
 
 const searchQuery = ref('');
@@ -54,14 +56,12 @@ onMounted(async () => {
     class="pt-4 border-t border-border flex flex-col gap-3"
   >
     <div class="flex items-center justify-between gap-2">
-      <h3 class="text-base font-semibold text-text-primary">
-        Selecionar treinos ({{ selectedWorkoutIds.length }})
-      </h3>
+      <h3 class="text-base font-semibold text-text-primary">Selecionar treinos ({{ selectedWorkoutIds.length }})</h3>
 
       <button
         type="button"
         data-testId="back-to-workouts-button"
-        class="text-xs font-semibold text-text-secondary hover:text-primary transition-colors flex items-center gap-1 cursor-pointer"
+        class="text-xs font-semibold text-background px-1.5 py-1 rounded-2xl bg-primary transition-colors flex items-center gap-1 cursor-pointer"
         @click="emits('back')"
       >
         <ArrowLeft className="size-4 fill-current" />
@@ -96,6 +96,7 @@ onMounted(async () => {
         :key="workout.id"
         :workout="workout"
         :isSelected="selectedWorkoutIds.includes(workout.id)"
+        :isDisabled="userWorkoutIds?.includes(workout.id)"
         @toggle="toggleWorkout"
       />
     </div>
@@ -106,11 +107,7 @@ onMounted(async () => {
       class="p-6 rounded-xl border border-border bg-background flex items-center justify-center text-center"
     >
       <span class="text-text-secondary text-sm italic">
-        {{
-          searchQuery.trim()
-            ? 'Nenhum treino encontrado para a busca.'
-            : 'Nenhum treino cadastrado no seu perfil.'
-        }}
+        {{ searchQuery.trim() ? 'Nenhum treino encontrado para a busca.' : 'Nenhum treino cadastrado no seu perfil.' }}
       </span>
     </div>
   </div>

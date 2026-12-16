@@ -44,4 +44,22 @@ describe('Checkbox', () => {
     expect(wrapper.emitted()).toHaveProperty('update:modelValue');
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([true]);
   });
+
+  it('não deve emitir evento e deve aplicar estilo acinzentado quando desabilitado', async () => {
+    const wrapper = mount(Checkbox, {
+      props: { modelValue: true, disabled: true },
+      global: {
+        stubs: {
+          CheckboxSVG: true,
+        },
+      },
+    });
+
+    await wrapper.trigger('click');
+
+    expect(wrapper.attributes('disabled')).toBeDefined();
+    expect(wrapper.classes()).toContain('bg-surface-elevated');
+    expect(wrapper.classes()).not.toContain('bg-secondary');
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined();
+  });
 });

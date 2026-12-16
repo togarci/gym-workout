@@ -18,8 +18,7 @@ const workoutToDelete = ref<PersonalStudentWorkoutItem | null>(null);
 const isAssigningWorkout = ref(false);
 const selectedWorkoutIds = ref<number[]>([]);
 
-const { isSavingWorkouts, deletingWorkoutId, assignWorkouts, removeStudentWorkout } =
-  useStudentWorkouts();
+const { isSavingWorkouts, deletingWorkoutId, assignWorkouts, removeStudentWorkout } = useStudentWorkouts();
 
 function resetAssignState() {
   isAssigningWorkout.value = false;
@@ -89,6 +88,7 @@ async function confirmDeleteWorkout() {
       <StudentAssignWorkoutsSection
         v-if="isAssigningWorkout"
         v-model="selectedWorkoutIds"
+        :userWorkoutIds="student?.workouts?.map((workout) => workout.id) || []"
         @back="resetAssignState"
       />
 
