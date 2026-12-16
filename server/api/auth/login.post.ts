@@ -3,6 +3,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { scryptSync, timingSafeEqual } from 'crypto';
 import jwt from 'jsonwebtoken';
 import type { H3Event } from 'h3';
+import type { LoginBody } from '~~/server/types';
 
 const config = useRuntimeConfig();
 
@@ -14,7 +15,7 @@ const THIRTY_DAYS_IN_SECONDS = 60 * 60 * 24 * 30;
 
 /** Lê e valida as credenciais e o tipo de acesso (`personal`) enviados no corpo da requisição. */
 async function getCredentials(event: H3Event) {
-  const body = await readBody(event);
+  const body = await readBody<LoginBody>(event);
   const { userName, password, personal } = body;
 
   if (!userName || !password) {

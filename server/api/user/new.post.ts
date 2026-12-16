@@ -2,6 +2,7 @@ import { PrismaClient } from '@/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { scryptSync, randomBytes } from 'crypto';
 import { getAuthenticatedPersonalId } from '~~/server/utils/auth';
+import type { CreateUserBody } from '~~/server/types';
 
 const config = useRuntimeConfig();
 
@@ -9,7 +10,7 @@ const adapter = new PrismaPg({ connectionString: String(config.public.databaseUr
 const prisma = new PrismaClient({ adapter });
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody(event);
+  const body = await readBody<CreateUserBody>(event);
   const { userName, email, password, name } = body;
 
   if (!userName || !email || !password) {

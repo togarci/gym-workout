@@ -1,13 +1,14 @@
 import { PrismaClient } from '@/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { getParamId } from '~~/server/utils/params';
+import type { UpdateUserBody } from '~~/server/types';
 
 const config = useRuntimeConfig();
 const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) });
 const prisma = new PrismaClient({ adapter });
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody(event);
+  const body = await readBody<UpdateUserBody>(event);
   const id = getParamId(event, 'ID do usuário inválido.');
 
   // TODO: O ID do usuário deve vir de uma sessão de autenticação, não do corpo da requisição.

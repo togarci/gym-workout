@@ -1,6 +1,7 @@
 import { PrismaClient } from '@/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { scryptSync, randomBytes } from 'crypto';
+import type { RegisterUserBody } from '~~/server/types';
 
 const config = useRuntimeConfig();
 
@@ -8,7 +9,7 @@ const adapter = new PrismaPg({ connectionString: String(config.public.databaseUr
 const prisma = new PrismaClient({ adapter });
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody(event);
+  const body = await readBody<RegisterUserBody>(event);
 
   const { userName, email, password, name } = body;
 

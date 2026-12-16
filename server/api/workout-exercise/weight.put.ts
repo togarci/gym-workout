@@ -1,5 +1,6 @@
 import { PrismaClient } from '@/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
+import type { UpdateWorkoutExerciseWeightBody } from '~~/server/types';
 
 const config = useRuntimeConfig();
 
@@ -7,7 +8,7 @@ const adapter = new PrismaPg({ connectionString: String(config.public.databaseUr
 const prisma = new PrismaClient({ adapter });
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody(event);
+  const body = await readBody<UpdateWorkoutExerciseWeightBody>(event);
 
   const { id, weight } = body;
 

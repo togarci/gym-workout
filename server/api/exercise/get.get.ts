@@ -1,5 +1,6 @@
 import { PrismaClient } from '@/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
+import type { GetExercisesQuery } from '~~/server/types';
 
 const config = useRuntimeConfig();
 
@@ -8,8 +9,8 @@ const prisma = new PrismaClient({ adapter });
 
 export default defineEventHandler(async (event) => {
   try {
-    const query = getQuery(event);
-    const name = query.name as string | undefined;
+    const query = getQuery<GetExercisesQuery>(event);
+    const name = query.name;
 
     let exercises;
 

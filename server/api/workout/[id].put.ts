@@ -3,6 +3,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { getAuthenticatedPersonalId } from '~~/server/utils/auth';
 import { getParamId } from '~~/server/utils/params';
 import { validateWorkoutOwnership } from '~~/server/utils/workout';
+import type { UpdateWorkoutBody } from '~~/server/types';
 
 const config = useRuntimeConfig();
 
@@ -11,7 +12,7 @@ const prisma = new PrismaClient({ adapter });
 
 export default defineEventHandler(async (event) => {
   try {
-    const body = await readBody(event);
+    const body = await readBody<UpdateWorkoutBody>(event);
     const id = getParamId(event, 'O ID do treino é obrigatório para atualização.');
     const personalId = await getAuthenticatedPersonalId(event, 'Apenas personal podem editar treinos');
 
@@ -30,7 +31,7 @@ export default defineEventHandler(async (event) => {
     if (exercises) {
       updateData.exercises = {
         deleteMany: {}, // Remove all existing exercises for this workout
-        create: exercises.map((ex: any, index: number) => ({
+        create: exercises.map((ex, index) => ({
           exerciseId: ex.exerciseId,
           sets: ex.sets ?? 3,
           reps: ex.reps ?? '10',

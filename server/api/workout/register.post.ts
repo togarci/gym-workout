@@ -1,6 +1,7 @@
 import { PrismaClient } from '@/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { getAuthenticatedPersonalId } from '~~/server/utils/auth';
+import type { RegisterWorkoutBody } from '~~/server/types';
 
 const config = useRuntimeConfig();
 
@@ -14,7 +15,7 @@ export default defineEventHandler(async (event) => {
       'Apenas personais podem cadastrar treinos.'
     );
 
-    const body = await readBody(event);
+    const body = await readBody<RegisterWorkoutBody>(event);
 
     const { name, description, globalId, exercises } = body;
 
@@ -31,7 +32,7 @@ export default defineEventHandler(async (event) => {
         personalId,
         description,
         exercises: {
-          create: exercises?.map((ex: any, index: number) => ({
+          create: exercises?.map((ex, index) => ({
             exerciseId: ex.exerciseId,
             sets: ex.sets ?? 3,
             reps: ex.reps ?? '10',
