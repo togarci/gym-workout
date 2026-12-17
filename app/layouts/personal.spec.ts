@@ -4,11 +4,15 @@ import { mockNuxtImport } from '@nuxt/test-utils/runtime';
 import PersonalLayout from './personal.vue';
 import { logoutUser } from '~/services/auth';
 
-const { pushMock } = vi.hoisted(() => ({ pushMock: vi.fn() }));
-
-mockNuxtImport('useRoute', () => () => ({
-  params: { userName: 'togarci' },
+const { pushMock, routeMock } = vi.hoisted(() => ({
+  pushMock: vi.fn(),
+  routeMock: {
+    path: '/personal/togarci',
+    params: { userName: 'togarci' },
+  },
 }));
+
+mockNuxtImport('useRoute', () => () => routeMock);
 
 mockNuxtImport('useRouter', () => () => ({
   push: pushMock,
@@ -38,6 +42,7 @@ describe('PersonalLayout', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    routeMock.path = '/personal/togarci';
   });
 
   it('deve renderizar o PersonalSidebar e o conteúdo do slot', () => {
@@ -47,7 +52,7 @@ describe('PersonalLayout', () => {
     expect(wrapper.find('[data-testId="slot-content"]').text()).toBe('Conteúdo da página');
   });
 
-  it('deve atualizar o item ativo da sidebar ao selecionar outra opção', async () => {
+  it('deve navegar para a rota correspondente ao selecionar outra opção da sidebar', async () => {
     const wrapper = mountLayout();
 
     const studentsBtn = wrapper.find('[data-testId="nav-item-students"]');
@@ -57,6 +62,16 @@ describe('PersonalLayout', () => {
     expect(workoutsBtn.classes()).not.toContain('bg-primary');
 
     await workoutsBtn.trigger('click');
+
+    expect(pushMock).toHaveBeenCalledWith('/personal/togarci/workout');
+  });
+
+  it('deve destacar o item Treinos quando a rota atual for /workout', () => {
+    routeMock.path = '/personal/togarci/workout';
+    const wrapper = mountLayout();
+
+    const studentsBtn = wrapper.find('[data-testId="nav-item-students"]');
+    const workoutsBtn = wrapper.find('[data-testId="nav-item-workouts"]');
 
     expect(workoutsBtn.classes()).toContain('bg-primary');
     expect(studentsBtn.classes()).not.toContain('bg-primary');

@@ -1,0 +1,138 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { toast } from 'vue3-toastify';
+import { useEditWorkout } from './useEditWorkout';
+import { getWorkout, updateWorkout, type WorkoutListItem } from '~/services/workout';
+import { getExercises } from '~/services/exercise';
+
+vi.mock('vue3-toastify', () => ({
+  toast: {
+    success: vi.fn(),
+    error: vi.fn(),
+  },
+}));
+
+vi.mock('~/services/workout', () => ({
+  getWorkout: vi.fn(),
+  updateWorkout: vi.fn(),
+}));
+
+vi.mock('~/services/exercise', () => ({
+  getExercises: vi.fn(),
+}));
+
+describe('useEditWorkout', () => {
+  const workoutItem: WorkoutListItem = {
+    id: 10,
+    name: 'Treino A',
+    description: 'Peito e tríceps',
+    _count: { exercises: 1, globals: 2 },
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('deve carregar detalhes do treino e exercícios disponíveis', async () => {
+    const detail = {
+      id: 10,
+      name: 'Treino A',
+      description: 'Peito e tríceps',
+      personalId: 1,
+      exercises: [],
+    };
+    const exercises = [{ id: 1, name: 'Supino Reto', muscleGroup: 'Peito' }];
+
+    vi.mocked(getWorkout).mockResolvedValue({ statusCode: 200, data: detail });
+    vi.mocked(getExercises).mockResolvedValue({ statusCode: 200, data: exercises });
+
+    const { loadWorkoutData, availableExercises, loadError, isLoading } = useEditWorkout();
+    const result = await loadWorkoutData(10);
+
+    expect(result).toEqual(detail);
+    expect(availableExercises.value).toEqual(exercises);
+    expect(loadError.value).toBeNull();
+    expect(isLoading.value).toBe(false);
+  });
+
+  it('deve tratar 404 na busca de exercícios sem falhar o carregamento do treino', async () => {
+    const detail = {
+      id: 10,
+      name: 'Treino A',
+      description: null,
+      personalId: 1,
+      exercises: [],
+    };
+
+    vi.mocked(getWorkout).mockResolvedValue({ statusCode: 200, data: detail });
+    vi.mocked(getExercises).mockRejectedValue({ response: { status: 404 } });
+
+    const { loadWorkoutData, availableExercises, loadError } = useEditWorkout();
+    const result = await loadWorkoutData(10);
+
+    expect(result).toEqual(detail);
+    expect(availableExercises.value).toEqual([]);
+    expect(loadError.value).toBeNull();
+  });
+
+  it('deve definir loadError e exibir toast quando falhar ao carregar treino', async () => {
+    vi.mocked(getWorkout).mockRejectedValue(new Error('Erro ao carregar'));
+    vi.mocked(getExercises).mockResolvedValue({ statusCode: 200, data: [] });
+
+    const { loadWorkoutData, loadError } = useEditWorkout();
+    const result = await loadWorkoutData(10);
+
+    expect(result).toBeNull();
+    expect(loadError.value).toBe('Erro ao carregar');
+    expect(toast.error).toHaveBeenCalledWith('Erro ao carregar');
+  });
+
+  it('deve salvar alterações do treino, exibir toast de sucesso e retornar WorkoutListItem atualizado', async () => {
+    vi.mocked(updateWorkout).mockResolvedValue({
+      statusCode: 200,
+      message: 'Atualizado!',
+      data: {
+        id: 10,
+        name: 'Treino A - Novo',
+        description: 'Descrição nova',
+        personalId: 1,
+        exercises: [
+          {
+            id: 1,
+            workoutId: 10,
+            exerciseId: 1,
+            sets: 3,
+            reps: '12',
+            order: 0,
+            tags: [],
+          },
+        ],
+      },
+    });
+
+    const { saveWorkout, isSaving } = useEditWorkout();
+    const result = await saveWorkout(workoutItem, {
+      name: 'Treino A - Novo',
+      description: 'Descrição nova',
+      exercises: [{ exerciseId: 1, sets: 3, reps: '12', order: 0, tags: [] }],
+    });
+
+    expect(isSaving.value).toBe(false);
+    expect(toast.success).toHaveBeenCalledWith('Atualizado!');
+    expect(result).toEqual({
+      id: 10,
+      name: 'Treino A - Novo',
+      description: 'Descrição nova',
+      _count: { exercises: 1, globals: 2 },
+    });
+  });
+
+  it('deve exibir toast de erro e retornar null ao falhar ao salvar', async () => {
+    vi.mocked(updateWorkout).mockRejectedValue(new Error('Falha ao salvar'));
+
+    const { saveWorkout } = useEditWorkout();
+    const result = await saveWorkout(workoutItem, { name: 'Treino A' });
+
+    expect(result).toBeNull();
+    expect(toast.error).toHaveBeenCalledWith('Falha ao salvar');
+  });
+});

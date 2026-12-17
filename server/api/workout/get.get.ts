@@ -26,6 +26,10 @@ export default defineEventHandler(async (event) => {
       description?: string | null;
       assignedAt?: Date;
       monthsSinceAssigned?: number;
+      _count?: {
+        exercises: number;
+        globals: number;
+      };
     }[] = [];
 
     if (roleName === 'personal') {
@@ -42,6 +46,15 @@ export default defineEventHandler(async (event) => {
           id: true,
           name: true,
           description: true,
+          _count: {
+            select: {
+              exercises: true,
+              globals: true,
+            },
+          },
+        },
+        orderBy: {
+          updatedAt: 'desc',
         },
       });
     } else {

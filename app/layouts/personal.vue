@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, computed } from 'vue';
+import { computed } from 'vue';
 import { useUserStore } from '~/stores/user/index';
 import { logoutUser } from '~/services/auth';
 import type { PersonalNavKey } from '~/components/personal/PersonalSidebar/index.vue';
@@ -13,7 +13,21 @@ const userName = computed(() => {
   return (Array.isArray(param) ? param[0] : param) || 'Personal';
 });
 
-const activeNav = ref<PersonalNavKey>('students');
+const activeNav = computed<PersonalNavKey>(() => {
+  const path = route.path || '';
+  if (path.includes('/workout')) return 'workouts';
+  if (path.includes('/exercise')) return 'exercises';
+  return 'students';
+});
+
+function handleSelectNav(key: PersonalNavKey) {
+  const basePath = `/personal/${userName.value}`;
+  if (key === 'students') {
+    router.push(basePath);
+  } else if (key === 'workouts') {
+    router.push(`${basePath}/workout`);
+  }
+}
 
 async function logout() {
   try {
@@ -34,7 +48,7 @@ async function logout() {
     <PersonalSidebar
       :userName="userName"
       :activeItem="activeNav"
-      @select="(key: PersonalNavKey) => (activeNav = key)"
+      @select="handleSelectNav"
       @logout="logout"
     />
 

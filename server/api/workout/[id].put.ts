@@ -47,7 +47,14 @@ export default defineEventHandler(async (event) => {
       where: { id },
       data: updateData,
       include: {
-        exercises: true,
+        exercises: {
+          include: {
+            exercise: true,
+          },
+          orderBy: {
+            order: 'asc',
+          },
+        },
       },
     });
 
