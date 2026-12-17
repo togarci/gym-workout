@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { ref, computed, onMounted } from 'vue';
 import { getPersonalTeam } from '~/services/personal';
+import { useSearchFilter } from '~/composables/useSearchFilter';
 import type {
   PersonalStudentMock,
   PersonalStudentWorkoutItem,
@@ -17,12 +18,30 @@ const userName = computed(() => {
   return (Array.isArray(param) ? param[0] : param) || 'Personal';
 });
 
-const searchQuery = ref('');
 const isLoading = ref(false);
 const students = ref<PersonalStudentMock[]>([]);
 const isStudentModalOpen = ref(false);
 const isNewStudentModalOpen = ref(false);
 const selectedStudent = ref<PersonalStudentMock | null>(null);
+
+const {
+  searchQuery,
+  filteredItems: filteredStudents,
+  clearSearch,
+} = useSearchFilter(
+  students,
+  (student, query) =>
+    student.name.toLowerCase().includes(query) ||
+    student.userName.toLowerCase().includes(query) ||
+    student.email.toLowerCase().includes(query)
+);
+
+const emptyDescription = computed(() => {
+  const query = searchQuery.value.trim();
+  return query
+    ? `Não encontramos alunos correspondentes a "${query}".`
+    : 'Você ainda não possui alunos vinculados ao seu perfil.';
+});
 
 function handleStudentCreated(newStudent: PersonalStudentMock) {
   students.value = [newStudent, ...students.value];
@@ -77,20 +96,6 @@ function handleWorkoutsAssigned(newWorkouts: PersonalStudentWorkoutItem[]) {
   });
 }
 
-const filteredStudents = computed(() => {
-  const query = searchQuery.value.trim().toLowerCase();
-  if (!query) {
-    return students.value;
-  }
-
-  return students.value.filter(
-    (student) =>
-      student.name.toLowerCase().includes(query) ||
-      student.userName.toLowerCase().includes(query) ||
-      student.email.toLowerCase().includes(query)
-  );
-});
-
 async function fetchTeam() {
   isLoading.value = true;
   try {
@@ -131,21 +136,52 @@ onMounted(async () => {
 
 <template>
   <div class="flex flex-col w-full gap-6">
-    <PersonalHeader
+    <PageHeader
       v-model="searchQuery"
-      :userName="userName"
-      :studentsCount="students.length"
-      @addStudent="isNewStudentModalOpen = true"
-    />
+      :title="`Olá, ${userName} 🏋️‍♂️`"
+      subtitle="Gerencie os alunos e acompanhe os treinos vinculados ao seu perfil."
+      :count="students.length"
+      countLabel="Alunos"
+      searchName="buscar-aluno"
+      searchLabel="Buscar aluno"
+      searchPlaceholder="Digite o nome, usuário ou e-mail do aluno..."
+    >
+      <template #actions>
+        <button
+          type="button"
+          aria-label="Novo aluno"
+          data-testId="open-new-student-modal"
+          class="rounded-2xl flex gap-0.5 items-center cursor-pointer bg-primary hover:bg-primary-hover transition-colors px-4 py-3 text-background font-bold text-xl"
+          @click="isNewStudentModalOpen = true"
+        >
+          + <UsersSVG className="size-5 fill-background" />
+        </button>
+      </template>
+    </PageHeader>
 
-    <PersonalStudentsList
-      :students="filteredStudents"
+    <ListSection
+      title="Alunos"
+      :items="filteredStudents"
       :totalCount="students.length"
-      :searchQuery="searchQuery"
+      itemLabel="alunos"
       :isLoading="isLoading"
-      @clearSearch="searchQuery = ''"
-      @selectStudent="handleSelectStudent"
-    />
+      emptyTitle="Nenhum aluno encontrado"
+      :emptyDescription="emptyDescription"
+      :emptyActionLabel="searchQuery.trim() ? 'Limpar busca' : undefined"
+      counterTestId="students-counter"
+      loadingTestId="students-loading-state"
+      listTestId="students-list"
+      emptyTestId="students-empty-state"
+      emptyActionTestId="clear-search-button"
+      @clearSearch="clearSearch"
+    >
+      <template #default="{ item }">
+        <StudentCard
+          :student="item"
+          @select="handleSelectStudent"
+        />
+      </template>
+    </ListSection>
 
     <StudentDetailsModal
       v-model="isStudentModalOpen"

@@ -64,7 +64,7 @@ model Workout {
   exercises   WorkoutExercise[]
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
-
+      
   @@index([personalId])
 }
 

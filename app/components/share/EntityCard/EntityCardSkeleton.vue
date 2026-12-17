@@ -1,8 +1,17 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+withDefaults(
+  defineProps<{
+    testId?: string;
+  }>(),
+  {
+    testId: 'entity-card-skeleton',
+  }
+);
+</script>
 
 <template>
   <div
-    data-testId="student-card-skeleton"
+    :data-testId="testId"
     class="rounded-2xl shadow-custom bg-background p-5 flex flex-col justify-between gap-4 border border-border animate-pulse"
   >
     <div class="flex items-center gap-3 min-w-0">

@@ -6,6 +6,10 @@ import CheckboxDocs from '~/components/share/Checkbox/Checkbox.docs.vue';
 import SwitchDocs from '~/components/share/Switch/Switch.docs.vue';
 import SelectDocs from '~/components/share/Select/Select.docs.vue';
 import ModalDocs from '~/components/share/modal/modal.docs.vue';
+import PageHeaderDocs from '~/components/share/PageHeader/PageHeader.docs.vue';
+import ListSectionDocs from '~/components/share/ListSection/ListSection.docs.vue';
+import EntityCardDocs from '~/components/share/EntityCard/EntityCard.docs.vue';
+import EmptyStateDocs from '~/components/share/EmptyState/EmptyState.docs.vue';
 import SVGDocs from '~/components/share/SVG/SVG.docs.vue';
 
 const searchQuery = ref('');
@@ -52,6 +56,34 @@ const docSections = [
     path: 'share/modal',
     keywords: ['diálogo', 'dialog', 'popup', 'confirmação', 'useConfirm', 'backdrop'],
     component: markRaw(ModalDocs),
+  },
+  {
+    id: 'page-header',
+    name: 'PageHeader',
+    path: 'share/PageHeader',
+    keywords: ['cabeçalho', 'header', 'busca', 'contador', 'título', 'filtros'],
+    component: markRaw(PageHeaderDocs),
+  },
+  {
+    id: 'list-section',
+    name: 'ListSection',
+    path: 'share/ListSection',
+    keywords: ['lista', 'grid', 'loading', 'skeleton', 'vazio', 'seção', 'listagem'],
+    component: markRaw(ListSectionDocs),
+  },
+  {
+    id: 'entity-card',
+    name: 'EntityCard',
+    path: 'share/EntityCard',
+    keywords: ['card', 'cartão', 'skeleton', 'entidade', 'aluno', 'treino', 'exercício'],
+    component: markRaw(EntityCardDocs),
+  },
+  {
+    id: 'empty-state',
+    name: 'EmptyState',
+    path: 'share/EmptyState',
+    keywords: ['vazio', 'empty', 'sem resultados', 'limpar busca'],
+    component: markRaw(EmptyStateDocs),
   },
   {
     id: 'svg',
@@ -186,19 +218,14 @@ onBeforeUnmount(() => {
       <!-- Estado Vazio -->
       <section
         v-else
-        class="bg-surface border border-border rounded-2xl p-10 shadow-custom flex flex-col items-center justify-center text-center gap-4"
+        class="bg-surface border border-border rounded-2xl px-6 shadow-custom"
       >
-        <p class="text-text-primary font-semibold text-xl">Nenhum componente encontrado</p>
-        <span class="text-text-secondary text-sm sm:text-base">
-          Não encontramos resultados para "{{ searchQuery }}".
-        </span>
-        <Button
-          variant="secondary"
-          size="sm"
-          @click="searchQuery = ''"
-        >
-          Limpar busca
-        </Button>
+        <EmptyState
+          title="Nenhum componente encontrado"
+          :description="`Não encontramos resultados para &quot;${searchQuery}&quot;.`"
+          actionLabel="Limpar busca"
+          @action="searchQuery = ''"
+        />
       </section>
     </div>
   </div>
