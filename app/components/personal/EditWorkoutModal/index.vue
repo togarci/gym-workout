@@ -8,16 +8,26 @@ import editWorkoutFormSchema from './schema';
 import type { EditableWorkoutExercise, ExerciseRowErrors } from './WorkoutExerciseRow.vue';
 
 const props = defineProps<{
-  workout: WorkoutListItem | null;
+  workout?: WorkoutListItem | null;
 }>();
 
 const emits = defineEmits<{
+  (e: 'created', workout: WorkoutListItem): void;
   (e: 'updated', workout: WorkoutListItem): void;
 }>();
 
 const isOpen = defineModel<boolean>({ default: false });
 
 const hasSubmitted = ref(false);
+const isEditMode = computed(() => Boolean(props.workout));
+
+const modalTitle = computed(() => (isEditMode.value ? 'Editar Treino' : 'Novo Treino'));
+const submitButtonLabel = computed(() => {
+  if (isEditMode.value) {
+    return isSaving.value ? 'Salvando...' : 'Salvar alterações';
+  }
+  return isSaving.value ? 'Cadastrando...' : 'Cadastrar';
+});
 
 const {
   isLoading,
@@ -25,7 +35,9 @@ const {
   loadError,
   availableExercises,
   resetLoadError,
+  loadExercises,
   loadWorkoutData,
+  createWorkout,
   saveWorkout,
 } = useEditWorkout();
 
@@ -171,6 +183,9 @@ watch(
 
     if (workoutId) {
       await fetchWorkoutData(workoutId);
+    } else {
+      resetForm();
+      await loadExercises();
     }
   },
   { immediate: true }
@@ -178,12 +193,12 @@ watch(
 
 async function submit() {
   hasSubmitted.value = true;
-  if (!props.workout || isSubmitDisabled.value) return;
+  if (isSubmitDisabled.value) return;
 
   const trimmedName = form.name.trim();
   const trimmedDescription = form.description.trim();
 
-  const updated = await saveWorkout(props.workout, {
+  const payload = {
     name: trimmedName,
     description: trimmedDescription || null,
     exercises: form.exercises.map((item, index) => ({
@@ -195,10 +210,20 @@ async function submit() {
       observation: item.observation.trim() || null,
       tags: item.tags,
     })),
-  });
+  };
 
-  if (updated) {
-    emits('updated', updated);
+  if (props.workout) {
+    const updated = await saveWorkout(props.workout, payload);
+    if (updated) {
+      emits('updated', updated);
+      isOpen.value = false;
+    }
+    return;
+  }
+
+  const created = await createWorkout(payload);
+  if (created) {
+    emits('created', created);
     isOpen.value = false;
   }
 }
@@ -207,7 +232,7 @@ async function submit() {
 <template>
   <Modal
     v-model="isOpen"
-    title="Editar Treino"
+    :title="modalTitle"
   >
     <div
       v-if="isLoading"
@@ -324,7 +349,7 @@ async function submit() {
           data-testId="submit-edit-workout-button"
           :disabled="isSubmitDisabled"
         >
-          {{ isSaving ? 'Salvando...' : 'Salvar alterações' }}
+          {{ submitButtonLabel }}
         </Button>
       </div>
     </form>

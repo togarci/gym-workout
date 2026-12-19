@@ -1,6 +1,8 @@
 import { useNuxtApp } from '#app';
 import type { AxiosInstance } from 'axios';
 import type {
+  CreateWorkoutPayload,
+  CreateWorkoutResponse,
   GetWorkoutsResponse,
   GetWorkoutResponse,
   UpdateWorkoutPayload,
@@ -18,6 +20,17 @@ export async function getWorkouts(userName?: string): Promise<GetWorkoutsRespons
 export async function getWorkout(id: number): Promise<GetWorkoutResponse> {
   const { $api } = useNuxtApp();
   const response = await ($api as AxiosInstance).get<GetWorkoutResponse>(`/api/workout/${id}`);
+  return response.data;
+}
+
+export async function registerWorkout(
+  payload: CreateWorkoutPayload
+): Promise<CreateWorkoutResponse> {
+  const { $api } = useNuxtApp();
+  const response = await ($api as AxiosInstance).post<CreateWorkoutResponse>(
+    '/api/workout/register',
+    payload
+  );
   return response.data;
 }
 

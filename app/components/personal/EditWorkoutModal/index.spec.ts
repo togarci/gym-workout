@@ -2,7 +2,12 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import { toast } from 'vue3-toastify';
 import EditWorkoutModal from './index.vue';
-import { getWorkout, updateWorkout, type WorkoutListItem } from '~/services/workout';
+import {
+  getWorkout,
+  registerWorkout,
+  updateWorkout,
+  type WorkoutListItem,
+} from '~/services/workout';
 import { getExercises } from '~/services/exercise';
 
 vi.mock('vue3-toastify', () => ({
@@ -14,6 +19,7 @@ vi.mock('vue3-toastify', () => ({
 
 vi.mock('~/services/workout', () => ({
   getWorkout: vi.fn(),
+  registerWorkout: vi.fn(),
   updateWorkout: vi.fn(),
 }));
 
@@ -58,11 +64,11 @@ describe('EditWorkoutModal', () => {
     ],
   };
 
-  const mountModal = async (modelValue = true) => {
+  const mountModal = async (modelValue = true, workout: WorkoutListItem | null = workoutItem) => {
     const wrapper = mount(EditWorkoutModal, {
       props: {
         modelValue,
-        workout: workoutItem,
+        workout,
       },
       global: {
         stubs: {
@@ -167,5 +173,52 @@ describe('EditWorkoutModal', () => {
 
     expect(wrapper.find('[data-testId="edit-workout-error"]').exists()).toBe(true);
     expect(toast.error).toHaveBeenCalled();
+  });
+
+  it('deve operar em modo criação quando workout for null, cadastrar e emitir created', async () => {
+    vi.mocked(registerWorkout).mockResolvedValue({
+      statusCode: 201,
+      message: 'Treino cadastrado com sucesso!',
+      data: {
+        id: 25,
+        name: 'Treino C - Pernas',
+        description: 'Treino completo de inferiores',
+        personalId: 1,
+        exercises: [],
+      },
+    });
+
+    const wrapper = await mountModal(true, null);
+
+    expect(getWorkout).not.toHaveBeenCalled();
+    expect(getExercises).toHaveBeenCalledTimes(1);
+    expect(wrapper.text()).toContain('Novo Treino');
+    expect(wrapper.find('[data-testId="submit-edit-workout-button"]').text()).toBe('Cadastrar');
+
+    await wrapper.find('input[name="workout-name"]').setValue('Treino C - Pernas');
+    await wrapper
+      .find('input[name="workout-description"]')
+      .setValue('Treino completo de inferiores');
+
+    await wrapper.find('[data-testId="edit-workout-form"]').trigger('submit');
+    await flushPromises();
+
+    expect(registerWorkout).toHaveBeenCalledWith({
+      name: 'Treino C - Pernas',
+      description: 'Treino completo de inferiores',
+      exercises: [],
+    });
+    expect(toast.success).toHaveBeenCalledWith('Treino cadastrado com sucesso!');
+    expect(wrapper.emitted('created')?.[0]).toEqual([
+      {
+        id: 25,
+        name: 'Treino C - Pernas',
+        description: 'Treino completo de inferiores',
+        _count: {
+          exercises: 0,
+          globals: 0,
+        },
+      },
+    ]);
   });
 });

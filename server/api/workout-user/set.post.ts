@@ -48,6 +48,12 @@ function validateWorkoutsAndGlobalOwnership(
   }
 }
 
+function getDefaultEndingAt(): Date {
+  const date = new Date();
+  date.setMonth(date.getMonth() + 3);
+  return date;
+}
+
 export default defineEventHandler(async (event) => {
   try {
     const personalId = await getAuthenticatedPersonalId(event, 'Apenas personais podem vincular treinos a alunos.');
@@ -55,7 +61,11 @@ export default defineEventHandler(async (event) => {
     const body = await readBody<SetWorkoutUserBody>(event);
     const rawWorkoutIds = body?.workoutIds ?? body?.workoutId;
     const globalId = Number(body?.globalId);
-    const endingAt = parseValidDate(body?.endingAt);
+    const hasEndingAt =
+      body?.endingAt !== undefined &&
+      body?.endingAt !== null &&
+      !(typeof body.endingAt === 'string' && body.endingAt.trim() === '');
+    const endingAt = hasEndingAt ? parseValidDate(body.endingAt) : getDefaultEndingAt();
 
     const workoutIdsArray = Array.isArray(rawWorkoutIds)
       ? Array.from(new Set(rawWorkoutIds.map((id) => Number(id))))
@@ -66,7 +76,7 @@ export default defineEventHandler(async (event) => {
         statusCode: 400,
         statusMessage: 'Bad Request',
         message:
-          'Os campos `workoutIds` (lista não vazia), `globalId` e `endingAt` (data válida acima de 3 dias a partir de hoje) são obrigatórios.',
+          'Os campos `workoutIds` (lista não vazia) e `globalId` são obrigatórios, e `endingAt` (quando informado) deve ser uma data válida acima de 3 dias a partir de hoje.',
       });
     }
 

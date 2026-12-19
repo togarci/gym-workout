@@ -11,7 +11,7 @@ export interface WorkoutExerciseInput {
 export interface RegisterWorkoutBody {
   name: string;
   description?: string | null;
-  globalId: number;
+  globalId?: number;
   exercises?: WorkoutExerciseInput[];
 }
 

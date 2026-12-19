@@ -17,18 +17,19 @@ export default defineEventHandler(async (event) => {
 
     const body = await readBody<RegisterWorkoutBody>(event);
 
-    const { name, description, globalId, exercises } = body;
+    const { name, description, exercises } = body;
 
-    if (!name || !globalId) {
-      return createError({
+    if (!name?.trim()) {
+      throw createError({
         statusCode: 400,
-        statusMessage: 'Name and globalId are required fields.',
+        statusMessage: 'Bad Request',
+        message: 'O nome do treino é obrigatório.',
       });
     }
 
     const workout = await prisma.workout.create({
       data: {
-        name,
+        name: name.trim(),
         personalId,
         description,
         exercises: {
@@ -44,7 +45,14 @@ export default defineEventHandler(async (event) => {
         },
       },
       include: {
-        exercises: true,
+        exercises: {
+          include: {
+            exercise: true,
+          },
+          orderBy: {
+            order: 'asc',
+          },
+        },
       },
     });
 
@@ -57,7 +65,7 @@ export default defineEventHandler(async (event) => {
     if (error.statusCode) throw error;
 
     console.error('Error registering workout:', error);
-    return createError({
+    throw createError({
       statusCode: 500,
       statusMessage: 'Internal server error while registering the workout.',
     });

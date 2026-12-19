@@ -1,7 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { toast } from 'vue3-toastify';
 import { useEditWorkout } from './useEditWorkout';
-import { getWorkout, updateWorkout, type WorkoutListItem } from '~/services/workout';
+import {
+  getWorkout,
+  registerWorkout,
+  updateWorkout,
+  type WorkoutListItem,
+} from '~/services/workout';
 import { getExercises } from '~/services/exercise';
 
 vi.mock('vue3-toastify', () => ({
@@ -13,6 +18,7 @@ vi.mock('vue3-toastify', () => ({
 
 vi.mock('~/services/workout', () => ({
   getWorkout: vi.fn(),
+  registerWorkout: vi.fn(),
   updateWorkout: vi.fn(),
 }));
 
@@ -134,5 +140,77 @@ describe('useEditWorkout', () => {
 
     expect(result).toBeNull();
     expect(toast.error).toHaveBeenCalledWith('Falha ao salvar');
+  });
+
+  it('deve carregar apenas os exercícios disponíveis em loadExercises', async () => {
+    const exercises = [{ id: 1, name: 'Supino Reto', muscleGroup: 'Peito' }];
+    vi.mocked(getExercises).mockResolvedValue({ statusCode: 200, data: exercises });
+
+    const { loadExercises, availableExercises, isLoading } = useEditWorkout();
+    const result = await loadExercises();
+
+    expect(result).toEqual(exercises);
+    expect(availableExercises.value).toEqual(exercises);
+    expect(isLoading.value).toBe(false);
+  });
+
+  it('deve retornar lista vazia em loadExercises quando API retornar 404', async () => {
+    vi.mocked(getExercises).mockRejectedValue({ response: { status: 404 } });
+
+    const { loadExercises, availableExercises } = useEditWorkout();
+    const result = await loadExercises();
+
+    expect(result).toEqual([]);
+    expect(availableExercises.value).toEqual([]);
+  });
+
+  it('deve criar treino, exibir toast de sucesso e retornar WorkoutListItem', async () => {
+    vi.mocked(registerWorkout).mockResolvedValue({
+      statusCode: 201,
+      message: 'Treino cadastrado com sucesso!',
+      data: {
+        id: 20,
+        name: 'Treino C - Pernas',
+        description: 'Quadríceps e posterior',
+        personalId: 1,
+        exercises: [
+          {
+            id: 2,
+            workoutId: 20,
+            exerciseId: 1,
+            sets: 4,
+            reps: '10',
+            order: 0,
+            tags: [],
+          },
+        ],
+      },
+    });
+
+    const { createWorkout, isSaving } = useEditWorkout();
+    const result = await createWorkout({
+      name: 'Treino C - Pernas',
+      description: 'Quadríceps e posterior',
+      exercises: [{ exerciseId: 1, sets: 4, reps: '10', order: 0, tags: [] }],
+    });
+
+    expect(isSaving.value).toBe(false);
+    expect(toast.success).toHaveBeenCalledWith('Treino cadastrado com sucesso!');
+    expect(result).toEqual({
+      id: 20,
+      name: 'Treino C - Pernas',
+      description: 'Quadríceps e posterior',
+      _count: { exercises: 1, globals: 0 },
+    });
+  });
+
+  it('deve exibir toast de erro e retornar null ao falhar ao criar treino', async () => {
+    vi.mocked(registerWorkout).mockRejectedValue(new Error('Erro ao criar'));
+
+    const { createWorkout } = useEditWorkout();
+    const result = await createWorkout({ name: 'Treino C' });
+
+    expect(result).toBeNull();
+    expect(toast.error).toHaveBeenCalledWith('Erro ao criar');
   });
 });

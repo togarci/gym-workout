@@ -2,7 +2,9 @@ import { ref } from 'vue';
 import { toast } from 'vue3-toastify';
 import {
   getWorkout,
+  registerWorkout,
   updateWorkout,
+  type CreateWorkoutPayload,
   type UpdateWorkoutPayload,
   type WorkoutDetail,
   type WorkoutListItem,
@@ -21,6 +23,26 @@ export function useEditWorkout() {
 
   function resetLoadError() {
     loadError.value = null;
+  }
+
+  async function loadExercises(): Promise<Exercise[]> {
+    isLoading.value = true;
+    loadError.value = null;
+
+    try {
+      const response = await getExercises();
+      availableExercises.value = response.data || [];
+      return availableExercises.value;
+    } catch (error: any) {
+      const status = error?.response?.status ?? error?.statusCode;
+      if (status !== 404) {
+        console.error('Error fetching exercises:', error);
+      }
+      availableExercises.value = [];
+      return [];
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   async function loadWorkoutData(workoutId: number): Promise<WorkoutDetail | null> {
@@ -60,6 +82,33 @@ export function useEditWorkout() {
     }
   }
 
+  async function createWorkout(payload: CreateWorkoutPayload): Promise<WorkoutListItem | null> {
+    if (isSaving.value) return null;
+
+    isSaving.value = true;
+    try {
+      const response = await registerWorkout(payload);
+
+      const created: WorkoutListItem = {
+        id: response.data.id,
+        name: response.data.name,
+        description: response.data.description,
+        _count: {
+          exercises: response.data.exercises?.length ?? payload.exercises?.length ?? 0,
+          globals: 0,
+        },
+      };
+
+      toast.success(response.message || 'Treino cadastrado com sucesso!');
+      return created;
+    } catch (error: any) {
+      toast.error(getErrorMessage(error, 'Não foi possível cadastrar o treino.'));
+      return null;
+    } finally {
+      isSaving.value = false;
+    }
+  }
+
   async function saveWorkout(
     workout: WorkoutListItem,
     payload: UpdateWorkoutPayload
@@ -96,7 +145,9 @@ export function useEditWorkout() {
     loadError,
     availableExercises,
     resetLoadError,
+    loadExercises,
     loadWorkoutData,
+    createWorkout,
     saveWorkout,
   };
 }

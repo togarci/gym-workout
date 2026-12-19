@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import PersonalWorkoutsPage from './workout.vue';
-import { getWorkouts, getWorkout, updateWorkout } from '~/services/workout';
+import { getWorkouts, getWorkout, registerWorkout, updateWorkout } from '~/services/workout';
 import { getExercises } from '~/services/exercise';
 
 vi.mock('vue3-toastify', () => ({
@@ -14,6 +14,7 @@ vi.mock('vue3-toastify', () => ({
 vi.mock('~/services/workout', () => ({
   getWorkouts: vi.fn(),
   getWorkout: vi.fn(),
+  registerWorkout: vi.fn(),
   updateWorkout: vi.fn(),
 }));
 
@@ -138,5 +139,38 @@ describe('PersonalWorkoutsPage', () => {
     expect(wrapper.find('[data-testId="edit-workout-form"]').exists()).toBe(false);
     expect(wrapper.text()).toContain('Treino A - Editado');
     expect(wrapper.text()).toContain('Nova descrição');
+  });
+
+  it('deve abrir o modal em modo criação ao clicar no botão Novo treino e adicionar à lista', async () => {
+    vi.mocked(registerWorkout).mockResolvedValue({
+      statusCode: 201,
+      message: 'Treino cadastrado com sucesso!',
+      data: {
+        id: 3,
+        name: 'Treino C - Pernas',
+        description: 'Inferiores completo',
+        personalId: 1,
+        exercises: [],
+      },
+    });
+
+    const wrapper = await mountPage();
+
+    await wrapper.find('[data-testId="open-new-workout-modal"]').trigger('click');
+    await flushPromises();
+
+    expect(wrapper.find('[data-testId="edit-workout-form"]').exists()).toBe(true);
+    expect(wrapper.text()).toContain('Novo Treino');
+
+    await wrapper.find('input[name="workout-name"]').setValue('Treino C - Pernas');
+    await wrapper.find('input[name="workout-description"]').setValue('Inferiores completo');
+    await wrapper.find('[data-testId="edit-workout-form"]').trigger('submit');
+    await flushPromises();
+
+    expect(wrapper.find('[data-testId="edit-workout-form"]').exists()).toBe(false);
+    expect(wrapper.findAll('[data-testId="workout-card"]').length).toBe(3);
+    expect(wrapper.findAll('[data-testId="workout-card"]')[0]?.text()).toContain(
+      'Treino C - Pernas'
+    );
   });
 });

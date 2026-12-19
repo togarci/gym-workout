@@ -65,6 +65,18 @@ export interface UpdateWorkoutExercisePayload {
   tags?: string[];
 }
 
+export interface CreateWorkoutPayload {
+  name: string;
+  description?: string | null;
+  exercises?: UpdateWorkoutExercisePayload[];
+}
+
+export interface CreateWorkoutResponse {
+  statusCode: number;
+  data: WorkoutDetail;
+  message?: string;
+}
+
 export interface UpdateWorkoutPayload {
   name?: string;
   description?: string | null;

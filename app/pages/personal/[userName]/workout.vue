@@ -30,9 +30,18 @@ const emptyDescription = computed(() => {
     : 'Você ainda não possui treinos cadastrados no seu perfil.';
 });
 
+function handleOpenCreateModal() {
+  selectedWorkout.value = null;
+  isEditModalOpen.value = true;
+}
+
 function handleSelectWorkout(workout: WorkoutListItem) {
   selectedWorkout.value = workout;
   isEditModalOpen.value = true;
+}
+
+function handleWorkoutCreated(newWorkout: WorkoutListItem) {
+  workouts.value = [newWorkout, ...workouts.value];
 }
 
 function handleWorkoutUpdated(updatedWorkout: WorkoutListItem) {
@@ -73,13 +82,25 @@ onMounted(async () => {
     <PageHeader
       v-model="searchQuery"
       title="Treinos 🏋️‍♂️"
-      subtitle="Visualize e edite os treinos cadastrados no seu perfil."
+      subtitle="Visualize, crie e edite os treinos cadastrados no seu perfil."
       :count="workouts.length"
       countLabel="Treinos"
       searchName="buscar-treino"
       searchLabel="Buscar treino"
       searchPlaceholder="Digite o nome ou a descrição do treino..."
-    />
+    >
+      <template #actions>
+        <button
+          type="button"
+          aria-label="Novo treino"
+          data-testId="open-new-workout-modal"
+          class="rounded-2xl flex gap-0.5 items-center cursor-pointer bg-primary hover:bg-primary-hover transition-colors px-4 py-3 text-background font-bold text-xl"
+          @click="handleOpenCreateModal"
+        >
+          + <FitSVG className="size-5 fill-background" />
+        </button>
+      </template>
+    </PageHeader>
 
     <ListSection
       title="Treinos"
@@ -108,6 +129,7 @@ onMounted(async () => {
     <EditWorkoutModal
       v-model="isEditModalOpen"
       :workout="selectedWorkout"
+      @created="handleWorkoutCreated"
       @updated="handleWorkoutUpdated"
     />
   </div>
