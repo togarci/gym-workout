@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import FormSignUp from './index.vue';
+import { hasSignUpFormErrors, validateSignUpForm } from './schema';
 import { toast } from 'vue3-toastify';
 import { registerUser } from '~/services/user';
 
@@ -104,5 +105,30 @@ describe('FormSignUp', () => {
     expect(toast.error).toHaveBeenCalledWith(
       'Já existe um usuário com este nome de usuário ou e-mail.',
     );
+  });
+
+  it('deve validar corretamente o formulário através do schema', () => {
+    const invalidErrors = validateSignUpForm({
+      name: '',
+      userName: '',
+      email: 'invalido',
+      password: '123',
+      confirmPassword: '456',
+    });
+    expect(hasSignUpFormErrors(invalidErrors)).toBe(true);
+    expect(invalidErrors.userName).toBe('Nome de usuário é obrigatório');
+    expect(invalidErrors.email).toBe('E-mail inválido');
+    expect(invalidErrors.password).toBe('A senha deve ter no mínimo 6 caracteres');
+    expect(invalidErrors.confirmPassword).toBe('As senhas não conferem');
+
+    const validErrors = validateSignUpForm({
+      name: 'Thyago',
+      userName: 'togarci',
+      email: 'thyago@email.com',
+      password: '123456',
+      confirmPassword: '123456',
+    });
+    expect(hasSignUpFormErrors(validErrors)).toBe(false);
+    expect(validErrors).toEqual({});
   });
 });

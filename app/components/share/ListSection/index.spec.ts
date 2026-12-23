@@ -44,6 +44,7 @@ describe('ListSection', () => {
       },
     });
 
+    expect(wrapper.find('[data-testId="list-counter-skeleton"]').exists()).toBe(true);
     expect(wrapper.find('[data-testId="list-loading-state"]').exists()).toBe(true);
     expect(wrapper.findAll('[data-testId="entity-card-skeleton"]')).toHaveLength(3);
   });

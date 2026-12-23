@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue';
-import { ValidationError } from 'yup';
 import { toast } from 'vue3-toastify';
 import { createUser } from '~/services/user';
 import type { PersonalStudentMock } from '~/states/mockPersonalStudents';
-import newStudentFormSchema from './schema';
-
-type NewStudentField = 'name' | 'userName' | 'email' | 'password' | 'confirmPassword';
+import {
+  hasNewStudentFormErrors,
+  validateNewStudentForm,
+  type NewStudentField,
+  type NewStudentFormErrors,
+  type NewStudentFormValues,
+} from './schema';
 
 const isOpen = defineModel<boolean>({ default: false });
 
@@ -16,7 +19,7 @@ const emits = defineEmits<{
 
 const isLoading = ref(false);
 
-const form = reactive<Record<NewStudentField, string>>({
+const form = reactive<NewStudentFormValues>({
   name: '',
   userName: '',
   email: '',
@@ -24,31 +27,20 @@ const form = reactive<Record<NewStudentField, string>>({
   confirmPassword: '',
 });
 
-const validationErrors = computed<Partial<Record<NewStudentField, string>>>(() => {
-  try {
-    newStudentFormSchema.validateSync(form, { abortEarly: false });
-    return {};
-  } catch (error) {
-    if (!(error instanceof ValidationError)) return {};
+const validationErrors = computed(() => validateNewStudentForm(form));
 
-    return error.inner.reduce<Partial<Record<NewStudentField, string>>>((acc, item) => {
-      const field = item.path as NewStudentField;
-      if (field && !acc[field]) acc[field] = item.message;
-      return acc;
-    }, {});
-  }
-});
-
-const visibleErrors = computed(() => {
-  const result: Partial<Record<NewStudentField, string>> = {};
+const visibleErrors = computed<NewStudentFormErrors>(() => {
+  const result: NewStudentFormErrors = {};
   (Object.keys(form) as NewStudentField[]).forEach((field) => {
     if (form[field].length > 0) result[field] = validationErrors.value[field];
   });
   return result;
 });
 
+const hasValidationErrors = computed(() => hasNewStudentFormErrors(validationErrors.value));
+
 const isSubmitDisabled = computed(() => {
-  return Object.keys(validationErrors.value).length > 0 || isLoading.value;
+  return hasValidationErrors.value || isLoading.value;
 });
 
 function clearForm() {

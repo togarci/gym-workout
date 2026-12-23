@@ -74,4 +74,60 @@ describe('Select', () => {
     expect(wrapper.find('.border-error').exists()).toBe(true);
     expect(wrapper.find('.border-border').exists()).toBe(false);
   });
+
+  it('não deve exibir campo de busca quando searchable for false', async () => {
+    const wrapper = mount(Select, { props: { options } });
+
+    await wrapper.find('[data-testId="custom-select-trigger"]').trigger('click');
+
+    expect(wrapper.find('[data-testId="custom-select-search"]').exists()).toBe(false);
+  });
+
+  it('deve filtrar opções ignorando acentos e maiúsculas quando searchable for true', async () => {
+    const accentedOptions = [
+      { label: 'Supino Reto (Peito)', value: 1 },
+      { label: 'Tríceps Pulley (Tríceps)', value: 2 },
+      { label: 'Elevação Lateral (Ombros)', value: 3 },
+    ];
+    const wrapper = mount(Select, {
+      props: {
+        options: accentedOptions,
+        searchable: true,
+        searchPlaceholder: 'Buscar exercício...',
+      },
+    });
+
+    await wrapper.find('[data-testId="custom-select-trigger"]').trigger('click');
+
+    const searchInput = wrapper.find('[data-testId="custom-select-search"]');
+    expect(searchInput.exists()).toBe(true);
+    expect(searchInput.attributes('placeholder')).toBe('Buscar exercício...');
+
+    await searchInput.setValue('triceps');
+    const filtered = wrapper.findAll('[data-testId="custom-select-option"]');
+    expect(filtered).toHaveLength(1);
+    expect(filtered[0]!.text()).toBe('Tríceps Pulley (Tríceps)');
+
+    await searchInput.setValue('inexistente');
+    expect(wrapper.findAll('[data-testId="custom-select-option"]')).toHaveLength(0);
+    expect(wrapper.find('[data-testId="custom-select-empty"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testId="custom-select-empty"]').text()).toBe(
+      'Nenhum resultado encontrado'
+    );
+  });
+
+  it('deve limpar a busca ao selecionar uma opção e reabrir', async () => {
+    const wrapper = mount(Select, { props: { options, searchable: true } });
+
+    await wrapper.find('[data-testId="custom-select-trigger"]').trigger('click');
+    await wrapper.find('[data-testId="custom-select-search"]').setValue('cos');
+    expect(wrapper.findAll('[data-testId="custom-select-option"]')).toHaveLength(1);
+
+    await wrapper.findAll('[data-testId="custom-select-option"]')[0]!.trigger('click');
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['back']);
+
+    await wrapper.find('[data-testId="custom-select-trigger"]').trigger('click');
+    expect((wrapper.find('[data-testId="custom-select-search"]').element as HTMLInputElement).value).toBe('');
+    expect(wrapper.findAll('[data-testId="custom-select-option"]')).toHaveLength(3);
+  });
 });

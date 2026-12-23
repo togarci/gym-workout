@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import { toast } from 'vue3-toastify';
 import NewStudentModal from './index.vue';
+import { hasNewStudentFormErrors, validateNewStudentForm } from './schema';
 import { createUser } from '~/services/user';
 
 vi.mock('vue3-toastify', () => ({
@@ -111,5 +112,30 @@ describe('NewStudentModal', () => {
       'Já existe um usuário com este nome de usuário ou e-mail.'
     );
     expect(wrapper.emitted('created')).toBeFalsy();
+  });
+
+  it('deve validar corretamente o formulário através do schema', () => {
+    const invalidErrors = validateNewStudentForm({
+      name: '',
+      userName: '',
+      email: 'email-invalido',
+      password: '123',
+      confirmPassword: '456',
+    });
+    expect(hasNewStudentFormErrors(invalidErrors)).toBe(true);
+    expect(invalidErrors.userName).toBe('Nome de usuário é obrigatório');
+    expect(invalidErrors.email).toBe('E-mail inválido');
+    expect(invalidErrors.password).toBe('A senha deve ter no mínimo 6 caracteres');
+    expect(invalidErrors.confirmPassword).toBe('As senhas não conferem');
+
+    const validErrors = validateNewStudentForm({
+      name: 'João Silva',
+      userName: 'joao.silva',
+      email: 'joao@email.com',
+      password: '123456',
+      confirmPassword: '123456',
+    });
+    expect(hasNewStudentFormErrors(validErrors)).toBe(false);
+    expect(validErrors).toEqual({});
   });
 });

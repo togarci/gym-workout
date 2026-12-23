@@ -1,16 +1,19 @@
 <script lang="ts" setup>
 import { computed, reactive, ref } from 'vue';
-import { ValidationError } from 'yup';
 import { toast } from 'vue3-toastify';
 import { registerUser } from '~/services/user';
-import signUpFormSchema from './schema';
-
-type SignUpField = 'name' | 'userName' | 'email' | 'password' | 'confirmPassword';
+import {
+  hasSignUpFormErrors,
+  validateSignUpForm,
+  type SignUpField,
+  type SignUpFormErrors,
+  type SignUpFormValues,
+} from './schema';
 
 const router = useRouter();
 const isLoading = ref<boolean>(false);
 
-const form = reactive<Record<SignUpField, string>>({
+const form = reactive<SignUpFormValues>({
   name: '',
   userName: '',
   email: '',
@@ -18,32 +21,21 @@ const form = reactive<Record<SignUpField, string>>({
   confirmPassword: '',
 });
 
-const validationErrors = computed<Partial<Record<SignUpField, string>>>(() => {
-  try {
-    signUpFormSchema.validateSync(form, { abortEarly: false });
-    return {};
-  } catch (error) {
-    if (!(error instanceof ValidationError)) return {};
-
-    return error.inner.reduce<Partial<Record<SignUpField, string>>>((acc, item) => {
-      const field = item.path as SignUpField;
-      if (field && !acc[field]) acc[field] = item.message;
-      return acc;
-    }, {});
-  }
-});
+const validationErrors = computed(() => validateSignUpForm(form));
 
 // Só exibe o erro de um campo depois que o usuário começou a preenchê-lo.
-const visibleErrors = computed(() => {
-  const result: Partial<Record<SignUpField, string>> = {};
+const visibleErrors = computed<SignUpFormErrors>(() => {
+  const result: SignUpFormErrors = {};
   (Object.keys(form) as SignUpField[]).forEach((field) => {
     if (form[field].length > 0) result[field] = validationErrors.value[field];
   });
   return result;
 });
 
+const hasValidationErrors = computed(() => hasSignUpFormErrors(validationErrors.value));
+
 const isSubmitDisabled = computed(() => {
-  return Object.keys(validationErrors.value).length > 0 || isLoading.value;
+  return hasValidationErrors.value || isLoading.value;
 });
 
 function clearForm() {

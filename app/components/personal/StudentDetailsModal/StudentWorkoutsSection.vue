@@ -37,12 +37,11 @@ function getWorkoutRelationId(workout: PersonalStudentWorkoutItem) {
       />
     </div>
 
-    <div
+    <EmptyState
       v-else
-      data-testId="modal-student-workouts-empty"
-      class="p-6 rounded-xl border border-border bg-background flex items-center justify-center text-center"
-    >
-      <span class="text-text-secondary text-sm italic"> Nenhum treino atribuído a este aluno. </span>
-    </div>
+      variant="compact"
+      title="Nenhum treino atribuído a este aluno."
+      testId="modal-student-workouts-empty"
+    />
   </div>
 </template>

@@ -67,10 +67,7 @@ function getItemKey(item: T, index: number): string | number {
       <div class="flex items-center gap-3">
         <slot name="header-extra" />
 
-        <div
-          v-if="isLoading"
-          class="h-4 w-44 bg-surface-elevated rounded-md animate-pulse"
-        />
+        <ListSectionCounterSkeleton v-if="isLoading" />
         <span
           v-else
           :data-testId="counterTestId"

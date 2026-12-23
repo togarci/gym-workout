@@ -1,6 +1,7 @@
 import { ref } from 'vue';
 import { toast } from 'vue3-toastify';
 import {
+  deleteWorkout,
   getWorkout,
   registerWorkout,
   updateWorkout,
@@ -18,6 +19,7 @@ function getErrorMessage(error: any, fallback: string) {
 export function useEditWorkout() {
   const isLoading = ref(false);
   const isSaving = ref(false);
+  const isDeleting = ref(false);
   const loadError = ref<string | null>(null);
   const availableExercises = ref<Exercise[]>([]);
 
@@ -139,9 +141,26 @@ export function useEditWorkout() {
     }
   }
 
+  async function removeWorkout(workoutId: number): Promise<boolean> {
+    if (isDeleting.value) return false;
+
+    isDeleting.value = true;
+    try {
+      const response = await deleteWorkout(workoutId);
+      toast.success(response.message || 'Treino deletado com sucesso!');
+      return true;
+    } catch (error: any) {
+      toast.error(getErrorMessage(error, 'Não foi possível deletar o treino.'));
+      return false;
+    } finally {
+      isDeleting.value = false;
+    }
+  }
+
   return {
     isLoading,
     isSaving,
+    isDeleting,
     loadError,
     availableExercises,
     resetLoadError,
@@ -149,5 +168,6 @@ export function useEditWorkout() {
     loadWorkoutData,
     createWorkout,
     saveWorkout,
+    removeWorkout,
   };
 }

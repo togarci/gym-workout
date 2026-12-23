@@ -116,3 +116,8 @@ export interface UpdateWorkoutResponse {
   data: WorkoutDetail;
   message?: string;
 }
+
+export interface DeleteWorkoutResponse {
+  statusCode: number;
+  message?: string;
+}

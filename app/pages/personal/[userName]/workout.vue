@@ -51,6 +51,11 @@ function handleWorkoutUpdated(updatedWorkout: WorkoutListItem) {
   selectedWorkout.value = updatedWorkout;
 }
 
+function handleWorkoutDeleted(workoutId: number) {
+  workouts.value = workouts.value.filter((workout) => workout.id !== workoutId);
+  selectedWorkout.value = null;
+}
+
 async function fetchWorkouts() {
   isLoading.value = true;
   try {
@@ -131,6 +136,7 @@ onMounted(async () => {
       :workout="selectedWorkout"
       @created="handleWorkoutCreated"
       @updated="handleWorkoutUpdated"
+      @deleted="handleWorkoutDeleted"
     />
   </div>
 </template>

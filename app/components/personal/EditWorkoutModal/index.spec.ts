@@ -3,6 +3,7 @@ import { mount, flushPromises } from '@vue/test-utils';
 import { toast } from 'vue3-toastify';
 import EditWorkoutModal from './index.vue';
 import {
+  deleteWorkout,
   getWorkout,
   registerWorkout,
   updateWorkout,
@@ -18,6 +19,7 @@ vi.mock('vue3-toastify', () => ({
 }));
 
 vi.mock('~/services/workout', () => ({
+  deleteWorkout: vi.fn(),
   getWorkout: vi.fn(),
   registerWorkout: vi.fn(),
   updateWorkout: vi.fn(),
@@ -220,5 +222,71 @@ describe('EditWorkoutModal', () => {
         },
       },
     ]);
+  });
+
+  it('não deve exibir botão de deletar em modo criação', async () => {
+    const wrapper = await mountModal(true, null);
+
+    expect(wrapper.find('[data-testId="delete-workout-button"]').exists()).toBe(false);
+  });
+
+  it('deve deletar o treino ao clicar no botão de delete e emitir deleted', async () => {
+    vi.mocked(deleteWorkout).mockResolvedValue({
+      statusCode: 200,
+      message: 'Treino deletado com sucesso.',
+    });
+
+    const wrapper = await mountModal();
+
+    const deleteButton = wrapper.find('[data-testId="delete-workout-button"]');
+    expect(deleteButton.exists()).toBe(true);
+
+    await deleteButton.trigger('click');
+    await flushPromises();
+
+    expect(deleteWorkout).toHaveBeenCalledWith(10);
+    expect(toast.success).toHaveBeenCalledWith('Treino deletado com sucesso.');
+    expect(wrapper.emitted('deleted')?.[0]).toEqual([10]);
+  });
+
+  it('deve exibir EmptyState quando não houver exercícios adicionados', async () => {
+    const wrapper = await mountModal(true, null);
+
+    expect(wrapper.find('[data-testId="edit-workout-exercises-empty"]').exists()).toBe(true);
+    expect(wrapper.text()).toContain('Nenhum exercício adicionado a este treino.');
+  });
+
+  it('deve exibir EditWorkoutModalSkeleton enquanto estiver carregando os dados do treino', async () => {
+    let resolveWorkout!: (value: any) => void;
+    vi.mocked(getWorkout).mockReturnValueOnce(
+      new Promise((resolve) => {
+        resolveWorkout = resolve;
+      })
+    );
+
+    const wrapper = mount(EditWorkoutModal, {
+      props: {
+        modelValue: true,
+        workout: workoutItem,
+      },
+      global: {
+        stubs: {
+          CloseSVG: true,
+          TrashSVG: true,
+        },
+      },
+    });
+
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find('[data-testId="edit-workout-loading"]').exists()).toBe(true);
+
+    resolveWorkout({
+      statusCode: 200,
+      data: mockWorkoutDetail,
+    });
+    await flushPromises();
+
+    expect(wrapper.find('[data-testId="edit-workout-loading"]').exists()).toBe(false);
+    expect(wrapper.find('[data-testId="edit-workout-form"]').exists()).toBe(true);
   });
 });

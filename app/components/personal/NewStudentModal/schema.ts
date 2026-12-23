@@ -1,4 +1,11 @@
 import * as Yup from 'yup';
+import { ValidationError } from 'yup';
+
+export type NewStudentField = 'name' | 'userName' | 'email' | 'password' | 'confirmPassword';
+
+export type NewStudentFormValues = Record<NewStudentField, string>;
+
+export type NewStudentFormErrors = Partial<Record<NewStudentField, string>>;
 
 const newStudentFormSchema = Yup.object({
   name: Yup.string().trim(),
@@ -11,5 +18,24 @@ const newStudentFormSchema = Yup.object({
     .oneOf([Yup.ref('password')], 'As senhas não conferem')
     .required('Confirme a senha'),
 });
+
+export function validateNewStudentForm(form: NewStudentFormValues): NewStudentFormErrors {
+  try {
+    newStudentFormSchema.validateSync(form, { abortEarly: false });
+    return {};
+  } catch (error) {
+    if (!(error instanceof ValidationError)) return {};
+
+    return error.inner.reduce<NewStudentFormErrors>((acc, item) => {
+      const field = item.path as NewStudentField;
+      if (field && !acc[field]) acc[field] = item.message;
+      return acc;
+    }, {});
+  }
+}
+
+export function hasNewStudentFormErrors(errors: NewStudentFormErrors): boolean {
+  return Object.keys(errors).length > 0;
+}
 
 export default newStudentFormSchema;

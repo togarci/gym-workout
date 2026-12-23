@@ -3,6 +3,7 @@ import type { AxiosInstance } from 'axios';
 import type {
   CreateWorkoutPayload,
   CreateWorkoutResponse,
+  DeleteWorkoutResponse,
   GetWorkoutsResponse,
   GetWorkoutResponse,
   UpdateWorkoutPayload,
@@ -43,6 +44,12 @@ export async function updateWorkout(
     `/api/workout/${id}`,
     payload
   );
+  return response.data;
+}
+
+export async function deleteWorkout(id: number): Promise<DeleteWorkoutResponse> {
+  const { $api } = useNuxtApp();
+  const response = await ($api as AxiosInstance).delete<DeleteWorkoutResponse>(`/api/workout/${id}`);
   return response.data;
 }
 

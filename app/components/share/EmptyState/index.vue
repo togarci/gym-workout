@@ -4,10 +4,12 @@ withDefaults(
     title: string;
     description?: string;
     actionLabel?: string;
+    variant?: 'default' | 'compact';
     testId?: string;
     actionTestId?: string;
   }>(),
   {
+    variant: 'default',
     testId: 'empty-state',
     actionTestId: 'empty-state-action',
   }
@@ -21,17 +23,31 @@ const emits = defineEmits<{
 <template>
   <div
     :data-testId="testId"
-    class="flex-1 flex flex-col items-center justify-center text-center py-12 gap-4"
+    :class="
+      variant === 'compact'
+        ? 'p-6 rounded-xl border border-border bg-background flex flex-col items-center justify-center text-center gap-2'
+        : 'flex-1 flex flex-col items-center justify-center text-center py-12 gap-4'
+    "
   >
     <slot name="icon" />
 
-    <p class="text-text-primary font-semibold text-xl">
+    <p
+      :class="
+        variant === 'compact'
+          ? 'text-text-secondary text-sm italic'
+          : 'text-text-primary font-semibold text-xl'
+      "
+    >
       {{ title }}
     </p>
 
     <span
       v-if="description"
-      class="text-text-secondary text-base"
+      :class="
+        variant === 'compact'
+          ? 'text-text-secondary text-xs'
+          : 'text-text-secondary text-base'
+      "
     >
       {{ description }}
     </span>

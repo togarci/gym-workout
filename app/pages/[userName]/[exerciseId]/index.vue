@@ -92,10 +92,7 @@ function handleUpdateWeight(exerciseId: number, weight: string) {
         <div class="w-6 flex items-center h-8">
           <ArrowLeft />
         </div>
-        <div
-          v-if="workoutStore.isLoading"
-          class="h-6 animate-pulse bg-surface-elevated rounded-md w-full"
-        ></div>
+        <WorkoutTitleSkeleton v-if="workoutStore.isLoading" />
         <h1
           v-else
           class="text-text-primary font-semibold line-clamp-2 text-2xl text-wrap"

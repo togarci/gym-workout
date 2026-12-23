@@ -1,24 +1,47 @@
 <script lang="ts" setup>
-import { computed, ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 import { loginUser } from '~/services/auth';
 import { useUserStore } from '~/stores/user';
 import Switch from '~/components/share/Switch/index.vue';
+import {
+  hasSignInFormErrors,
+  validateSignInForm,
+  type SignInField,
+  type SignInFormErrors,
+  type SignInFormValues,
+} from './schema';
 
 const router = useRouter();
-const userName = ref<string>('');
-const password = ref<string>('');
 const isPersonal = ref<boolean>(false);
 const isLoading = ref<boolean>(false);
 const userStore = useUserStore();
 
+const form = reactive<SignInFormValues>({
+  userName: '',
+  password: '',
+});
+
+const validationErrors = computed(() => validateSignInForm(form));
+
+const visibleErrors = computed<SignInFormErrors>(() => {
+  const result: SignInFormErrors = {};
+  (Object.keys(form) as SignInField[]).forEach((field) => {
+    if (form[field].length > 0) result[field] = validationErrors.value[field];
+  });
+  return result;
+});
+
+const hasValidationErrors = computed(() => hasSignInFormErrors(validationErrors.value));
+
 const isSubmitDisabled = computed(() => {
-  return userName.value.length === 0 || password.value.length === 0;
+  return hasValidationErrors.value || isLoading.value;
 });
 
 function clearForm() {
-  userName.value = '';
-  password.value = '';
+  (Object.keys(form) as SignInField[]).forEach((field) => {
+    form[field] = '';
+  });
 }
 
 function goToSignUp() {
@@ -26,25 +49,29 @@ function goToSignUp() {
 }
 
 async function submitSignIn() {
+  if (isSubmitDisabled.value) return;
+
   isLoading.value = true;
   try {
     const response = await loginUser({
-      userName: userName.value,
-      password: password.value,
+      userName: form.userName,
+      password: form.password,
       personal: isPersonal.value,
     });
 
     if (response?.data) {
       userStore.setUser(response.data);
-      
+
       const userNameCookie = useCookie<string | null>('userName');
       userNameCookie.value = response.data.userName;
 
-      const isPersonal = response.data.isPersonal
+      const isPersonalResponse = response.data.isPersonal;
 
-      isPersonal ?
-        router.push(`/personal/${response.data.userName}`) :  
-        router.push(`/${response.data.userName}`)
+      if (isPersonalResponse) {
+        router.push(`/personal/${response.data.userName}`);
+      } else {
+        router.push(`/${response.data.userName}`);
+      }
     }
   } catch (error: any) {
     toast.error(error?.data?.message || error?.message || 'Usuário não encontrado');
@@ -53,22 +80,23 @@ async function submitSignIn() {
     isLoading.value = false;
   }
 }
-
 </script>
 
 <template>
   <div class="flex w-full max-w-desktop flex-col px-4 gap-4">
     <Input
+      v-model="form.userName"
       type="text"
-      v-model="userName"
       name="userName"
       placeholder="Digite o nome de usuário"
+      :error="visibleErrors.userName"
     />
     <Input
+      v-model="form.password"
       type="password"
-      v-model="password"
       name="password"
       placeholder="Digite a sua senha"
+      :error="visibleErrors.password"
     />
 
     <label class="flex w-full items-center justify-end gap-3 cursor-pointer select-none">
@@ -77,13 +105,17 @@ async function submitSignIn() {
     </label>
 
     <Button
-      :disabled="isSubmitDisabled || isLoading"
+      :disabled="isSubmitDisabled"
       @click="submitSignIn"
     >
       ENTRAR
     </Button>
 
-    <Button v-if="isPersonal" variant="secondary" @click="goToSignUp">
+    <Button
+      v-if="isPersonal"
+      variant="secondary"
+      @click="goToSignUp"
+    >
       CRIAR CONTA
     </Button>
   </div>

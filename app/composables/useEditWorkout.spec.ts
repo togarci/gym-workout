@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { toast } from 'vue3-toastify';
 import { useEditWorkout } from './useEditWorkout';
 import {
+  deleteWorkout,
   getWorkout,
   registerWorkout,
   updateWorkout,
@@ -17,6 +18,7 @@ vi.mock('vue3-toastify', () => ({
 }));
 
 vi.mock('~/services/workout', () => ({
+  deleteWorkout: vi.fn(),
   getWorkout: vi.fn(),
   registerWorkout: vi.fn(),
   updateWorkout: vi.fn(),
@@ -212,5 +214,31 @@ describe('useEditWorkout', () => {
 
     expect(result).toBeNull();
     expect(toast.error).toHaveBeenCalledWith('Erro ao criar');
+  });
+
+  it('deve deletar treino com sucesso e exibir toast', async () => {
+    vi.mocked(deleteWorkout).mockResolvedValue({
+      statusCode: 200,
+      message: 'Treino deletado com sucesso.',
+    });
+
+    const { removeWorkout, isDeleting } = useEditWorkout();
+    const result = await removeWorkout(10);
+
+    expect(deleteWorkout).toHaveBeenCalledWith(10);
+    expect(isDeleting.value).toBe(false);
+    expect(result).toBe(true);
+    expect(toast.success).toHaveBeenCalledWith('Treino deletado com sucesso.');
+  });
+
+  it('deve exibir toast de erro e retornar false ao falhar ao deletar treino', async () => {
+    vi.mocked(deleteWorkout).mockRejectedValue(new Error('Erro ao deletar'));
+
+    const { removeWorkout, isDeleting } = useEditWorkout();
+    const result = await removeWorkout(10);
+
+    expect(isDeleting.value).toBe(false);
+    expect(result).toBe(false);
+    expect(toast.error).toHaveBeenCalledWith('Erro ao deletar');
   });
 });

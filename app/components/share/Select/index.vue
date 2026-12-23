@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, nextTick, watch, onMounted, onBeforeUnmount } from 'vue';
 
 export type SelectOption = {
   label: string;
@@ -7,21 +7,54 @@ export type SelectOption = {
   disabled?: boolean;
 };
 
-const props = defineProps<{
-  label?: string;
-  name?: string;
-  placeholder?: string;
-  error?: string | undefined;
-  disabled?: boolean;
-  options: SelectOption[];
-}>();
+const props = withDefaults(
+  defineProps<{
+    label?: string;
+    name?: string;
+    placeholder?: string;
+    error?: string | undefined;
+    disabled?: boolean;
+    searchable?: boolean;
+    searchPlaceholder?: string;
+    options: SelectOption[];
+  }>(),
+  {
+    searchable: false,
+    searchPlaceholder: 'Buscar...',
+  }
+);
 
 const model = defineModel<string | number | null>();
 
 const isOpen = ref(false);
+const searchQuery = ref('');
 const containerRef = ref<HTMLElement | null>(null);
+const searchInputRef = ref<HTMLInputElement | null>(null);
 
 const selectedOption = computed(() => props.options.find((option) => option.value === model.value));
+
+function normalizeText(value: string) {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+const filteredOptions = computed(() => {
+  if (!props.searchable) return props.options;
+  const query = normalizeText(searchQuery.value.trim());
+  if (!query) return props.options;
+  return props.options.filter((option) => normalizeText(option.label).includes(query));
+});
+
+watch(isOpen, async (open) => {
+  if (open && props.searchable) {
+    await nextTick();
+    searchInputRef.value?.focus();
+  } else {
+    searchQuery.value = '';
+  }
+});
 
 function handleOpenOptions() {
   if (props.disabled) return;
@@ -75,7 +108,19 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
       }"
       @click="handleOpenOptions"
     >
+      <input
+        v-if="isOpen && searchable"
+        ref="searchInputRef"
+        v-model="searchQuery"
+        type="text"
+        data-testId="custom-select-search"
+        :placeholder="searchPlaceholder"
+        class="w-full min-w-0 bg-transparent text-text-primary placeholder:text-text-secondary/70 focus:outline-none text-base font-medium"
+        @click.stop
+        @keydown.space.stop
+      />
       <span
+        v-else
         class="truncate"
         :class="selectedOption ? 'text-text-primary' : 'text-text-secondary/70'"
         data-testId="custom-select-value"
@@ -99,7 +144,7 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
       class="absolute top-full left-0 right-0 mt-2 z-40 max-h-60 overflow-y-auto rounded-2xl bg-surface border border-border shadow-custom p-1"
     >
       <li
-        v-for="option in options"
+        v-for="option in filteredOptions"
         :key="option.value"
         role="option"
         data-testId="custom-select-option"
@@ -114,12 +159,10 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
       >
         {{ option.label }}
       </li>
-      <li
-        v-if="options.length === 0"
-        class="px-4 py-3 text-sm italic text-text-secondary"
-      >
-        Nenhuma opção disponível
-      </li>
+      <SelectEmptyState
+        v-if="filteredOptions.length === 0"
+        :message="searchQuery.trim() ? 'Nenhum resultado encontrado' : 'Nenhuma opção disponível'"
+      />
     </ul>
 
     <span class="text-error text-xs font-semibold">{{ error }}</span>

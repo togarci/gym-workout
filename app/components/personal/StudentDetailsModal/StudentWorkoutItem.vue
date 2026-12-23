@@ -49,16 +49,11 @@ function formatAssignedDate(dateStr?: string) {
       </span>
     </div>
 
-    <Button
-      variant="danger"
-      size="sm"
-      data-testId="delete-workout-button"
-      aria-label="Desvincular treino"
-      class="shrink-0 cursor-pointer flex items-center gap-1.5 text-xs"
+    <DeleteButton
+      testId="delete-workout-button"
+      ariaLabel="Desvincular treino"
       :disabled="isDeleting"
       @click="emits('delete', workout)"
-    >
-      <TrashSVG className="size-4 fill-current" />
-    </Button>
+    />
   </div>
 </template>

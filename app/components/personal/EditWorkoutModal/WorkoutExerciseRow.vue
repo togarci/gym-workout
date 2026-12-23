@@ -84,6 +84,8 @@ const item = defineModel<EditableWorkoutExercise>({ required: true });
       :name="`workout-exercise-${index}`"
       label="Exercício"
       placeholder="Selecione um exercício"
+      searchable
+      search-placeholder="Buscar exercício ou grupo muscular..."
       :options="exerciseOptions"
       :error="errors?.exerciseId"
     />

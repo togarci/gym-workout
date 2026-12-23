@@ -1,11 +1,13 @@
 <script lang="ts" setup>
 import { computed, reactive, ref, watch } from 'vue';
-import { ValidationError } from 'yup';
 import { useEditWorkout } from '~/composables/useEditWorkout';
 import type { WorkoutListItem } from '~/services/workout';
 import type { SelectOption } from '~/components/share/Select/index.vue';
-import editWorkoutFormSchema from './schema';
-import type { EditableWorkoutExercise, ExerciseRowErrors } from './WorkoutExerciseRow.vue';
+import {
+  hasEditWorkoutFormErrors,
+  validateEditWorkoutForm,
+  type EditWorkoutFormValues,
+} from './schema';
 
 const props = defineProps<{
   workout?: WorkoutListItem | null;
@@ -14,6 +16,7 @@ const props = defineProps<{
 const emits = defineEmits<{
   (e: 'created', workout: WorkoutListItem): void;
   (e: 'updated', workout: WorkoutListItem): void;
+  (e: 'deleted', workoutId: number): void;
 }>();
 
 const isOpen = defineModel<boolean>({ default: false });
@@ -32,6 +35,7 @@ const submitButtonLabel = computed(() => {
 const {
   isLoading,
   isSaving,
+  isDeleting,
   loadError,
   availableExercises,
   resetLoadError,
@@ -39,15 +43,12 @@ const {
   loadWorkoutData,
   createWorkout,
   saveWorkout,
+  removeWorkout,
 } = useEditWorkout();
 
 let exerciseKeyCounter = 0;
 
-const form = reactive<{
-  name: string;
-  description: string;
-  exercises: EditableWorkoutExercise[];
-}>({
+const form = reactive<EditWorkoutFormValues>({
   name: '',
   description: '',
   exercises: [],
@@ -60,59 +61,12 @@ const exerciseOptions = computed<SelectOption[]>(() =>
   }))
 );
 
-interface FormErrors {
-  name?: string;
-  description?: string;
-  exercises: Record<number, ExerciseRowErrors>;
-}
+const validationErrors = computed(() => validateEditWorkoutForm(form));
 
-const validationErrors = computed<FormErrors>(() => {
-  const result: FormErrors = { exercises: {} };
-
-  try {
-    editWorkoutFormSchema.validateSync(form, { abortEarly: false });
-    return result;
-  } catch (error) {
-    if (!(error instanceof ValidationError)) return result;
-
-    error.inner.forEach((item) => {
-      if (!item.path) return;
-
-      if (item.path === 'name' && !result.name) {
-        result.name = item.message;
-        return;
-      }
-
-      if (item.path === 'description' && !result.description) {
-        result.description = item.message;
-        return;
-      }
-
-      const match = item.path.match(/^exercises\[(\d+)\]\.(\w+)$/);
-      if (match) {
-        const idx = Number(match[1]);
-        const field = match[2] as keyof ExerciseRowErrors;
-        if (!result.exercises[idx]) result.exercises[idx] = {};
-        if (!result.exercises[idx][field]) {
-          result.exercises[idx][field] = item.message;
-        }
-      }
-    });
-
-    return result;
-  }
-});
-
-const hasValidationErrors = computed(() => {
-  return (
-    Boolean(validationErrors.value.name) ||
-    Boolean(validationErrors.value.description) ||
-    Object.keys(validationErrors.value.exercises).length > 0
-  );
-});
+const hasValidationErrors = computed(() => hasEditWorkoutFormErrors(validationErrors.value));
 
 const isSubmitDisabled = computed(() => {
-  return isLoading.value || isSaving.value || hasValidationErrors.value;
+  return isLoading.value || isSaving.value || isDeleting.value || hasValidationErrors.value;
 });
 
 function createNextKey() {
@@ -227,6 +181,16 @@ async function submit() {
     isOpen.value = false;
   }
 }
+
+async function handleDeleteWorkout() {
+  if (!props.workout || isDeleting.value) return;
+
+  const deleted = await removeWorkout(props.workout.id);
+  if (deleted) {
+    emits('deleted', props.workout.id);
+    isOpen.value = false;
+  }
+}
 </script>
 
 <template>
@@ -234,15 +198,7 @@ async function submit() {
     v-model="isOpen"
     :title="modalTitle"
   >
-    <div
-      v-if="isLoading"
-      data-testId="edit-workout-loading"
-      class="flex flex-col gap-4 py-2"
-    >
-      <div class="h-14 w-full rounded-2xl bg-surface-elevated animate-pulse" />
-      <div class="h-14 w-full rounded-2xl bg-surface-elevated animate-pulse" />
-      <div class="h-28 w-full rounded-2xl bg-surface-elevated animate-pulse" />
-    </div>
+    <EditWorkoutModalSkeleton v-if="isLoading" />
 
     <div
       v-else-if="loadError"
@@ -268,14 +224,26 @@ async function submit() {
       novalidate
       @submit.prevent="submit"
     >
-      <Input
-        v-model="form.name"
-        type="text"
-        name="workout-name"
-        label="Nome do treino"
-        placeholder="Ex: Treino A - Peito e Tríceps"
-        :error="hasSubmitted || form.name.length > 0 ? validationErrors.name : undefined"
-      />
+      <div class="flex items-center gap-3">
+        <Input
+          v-model="form.name"
+          type="text"
+          name="workout-name"
+          label="Nome do treino"
+          placeholder="Ex: Treino A - Peito e Tríceps"
+          :error="hasSubmitted || form.name.length > 0 ? validationErrors.name : undefined"
+        />
+
+        <DeleteButton
+          v-if="isEditMode"
+          testId="delete-workout-button"
+          ariaLabel="Excluir treino"
+          class="mt-6"
+          size="md"
+          :disabled="isDeleting || isSaving"
+          @click="handleDeleteWorkout"
+        />
+      </div>
 
       <Input
         v-model="form.description"
@@ -288,9 +256,7 @@ async function submit() {
 
       <div class="pt-3 border-t border-border flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-base font-semibold text-text-primary">
-            Exercícios ({{ form.exercises.length }})
-          </h3>
+          <h3 class="text-base font-semibold text-text-primary">Exercícios ({{ form.exercises.length }})</h3>
 
           <button
             type="button"
@@ -302,15 +268,12 @@ async function submit() {
           </button>
         </div>
 
-        <div
+        <EmptyState
           v-if="form.exercises.length === 0"
-          data-testId="edit-workout-exercises-empty"
-          class="p-6 rounded-xl border border-border bg-background flex items-center justify-center text-center"
-        >
-          <span class="text-text-secondary text-sm italic">
-            Nenhum exercício adicionado a este treino.
-          </span>
-        </div>
+          variant="compact"
+          title="Nenhum exercício adicionado a este treino."
+          testId="edit-workout-exercises-empty"
+        />
 
         <div
           v-else

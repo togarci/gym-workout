@@ -101,14 +101,15 @@ onMounted(async () => {
       />
     </div>
 
-    <div
+    <EmptyState
       v-else
-      data-testId="assign-workouts-empty"
-      class="p-6 rounded-xl border border-border bg-background flex items-center justify-center text-center"
-    >
-      <span class="text-text-secondary text-sm italic">
-        {{ searchQuery.trim() ? 'Nenhum treino encontrado para a busca.' : 'Nenhum treino cadastrado no seu perfil.' }}
-      </span>
-    </div>
+      variant="compact"
+      :title="
+        searchQuery.trim()
+          ? 'Nenhum treino encontrado para a busca.'
+          : 'Nenhum treino cadastrado no seu perfil.'
+      "
+      testId="assign-workouts-empty"
+    />
   </div>
 </template>

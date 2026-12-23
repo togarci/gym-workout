@@ -50,4 +50,21 @@ describe('EmptyState', () => {
     expect(wrapper.find('[data-testId="custom-icon"]').exists()).toBe(true);
     expect(wrapper.find('[data-testId="custom-action"]').exists()).toBe(true);
   });
+
+  it('deve renderizar a variante compact com estilização em caixa para modais e seções', () => {
+    const wrapper = mount(EmptyState, {
+      props: {
+        variant: 'compact',
+        title: 'Nenhum exercício adicionado a este treino.',
+        testId: 'compact-empty-state',
+      },
+    });
+
+    const container = wrapper.find('[data-testId="compact-empty-state"]');
+    expect(container.exists()).toBe(true);
+    expect(container.classes()).toContain('border');
+    expect(container.classes()).toContain('bg-background');
+    expect(wrapper.find('p').classes()).toContain('italic');
+    expect(wrapper.text()).toContain('Nenhum exercício adicionado a este treino.');
+  });
 });

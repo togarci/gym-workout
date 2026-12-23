@@ -20,6 +20,11 @@ const basicSnippet = `<EmptyState
   actionLabel="Limpar busca"
   @action="clearSearch"
 />`;
+
+const compactSnippet = `<EmptyState
+  variant="compact"
+  title="Nenhum exercício adicionado a este treino."
+/>`;
 </script>
 
 <template>
@@ -32,7 +37,9 @@ const basicSnippet = `<EmptyState
         </span>
       </div>
       <p class="text-sm text-text-secondary mt-1">
-        Estado vazio padronizado para listas e buscas sem resultados, com título, descrição opcional, slot
+        Estado vazio padronizado para listas, modais e buscas sem resultados, com variantes
+        <code class="font-mono text-xs text-text-primary">default</code> e
+        <code class="font-mono text-xs text-text-primary">compact</code>, título, descrição opcional, slot
         <code class="font-mono text-xs text-text-primary">#icon</code> e botão de ação configurável via
         <code class="font-mono text-xs text-text-primary">actionLabel</code> ou slot
         <code class="font-mono text-xs text-text-primary">#action</code>.
@@ -68,6 +75,30 @@ const basicSnippet = `<EmptyState
         >
           {{ actionMessage }}
         </p>
+      </div>
+    </div>
+
+    <div class="space-y-3 pt-4 border-t border-border">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-text-primary uppercase tracking-wider">
+          Exemplo: Variante Compacta (Modais e Listas Internas)
+        </h3>
+        <button
+          type="button"
+          class="text-xs font-medium text-primary hover:underline flex items-center gap-1 cursor-pointer"
+          @click="copyCode(compactSnippet, 'empty-2')"
+        >
+          {{ copiedSnippet === 'empty-2' ? '✓ Copiado!' : 'Copiar código' }}
+        </button>
+      </div>
+
+      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto shadow-inner border border-border leading-relaxed"><code>{{ compactSnippet }}</code></pre>
+
+      <div class="p-4 bg-surface-elevated/40 border border-border rounded-xl">
+        <EmptyState
+          variant="compact"
+          title="Nenhum exercício adicionado a este treino."
+        />
       </div>
     </div>
   </section>

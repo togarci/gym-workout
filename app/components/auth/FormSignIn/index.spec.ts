@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import { mockNuxtImport } from '@nuxt/test-utils/runtime';
 import FormSignIn from './index.vue';
+import { hasSignInFormErrors, validateSignInForm } from './schema';
 import { toast } from 'vue3-toastify';
 import { loginUser } from '~/services/auth';
 
@@ -211,5 +212,16 @@ describe('FormSignIn', () => {
     expect(toast.error).toHaveBeenCalledWith('Usuário não encontrado');
     expect((inputs[0]?.element as HTMLInputElement).value).toBe('');
     expect((inputs[1]?.element as HTMLInputElement).value).toBe('');
+  });
+
+  it('deve validar corretamente o formulário através do schema', () => {
+    const emptyErrors = validateSignInForm({ userName: '   ', password: '' });
+    expect(hasSignInFormErrors(emptyErrors)).toBe(true);
+    expect(emptyErrors.userName).toBe('Nome de usuário é obrigatório');
+    expect(emptyErrors.password).toBe('Senha é obrigatória');
+
+    const validErrors = validateSignInForm({ userName: 'togarci', password: '123456' });
+    expect(hasSignInFormErrors(validErrors)).toBe(false);
+    expect(validErrors).toEqual({});
   });
 });
