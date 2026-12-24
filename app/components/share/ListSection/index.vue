@@ -93,21 +93,24 @@ function getItemKey(item: T, index: number): string | number {
       </template>
     </div>
 
-    <div
-      v-else-if="items.length > 0"
-      :data-testId="listTestId"
-      :class="gridClass"
-    >
-      <template
-        v-for="(item, index) in items"
-        :key="getItemKey(item, index)"
+    <template v-else-if="items.length > 0">
+      <div
+        :data-testId="listTestId"
+        :class="gridClass"
       >
-        <slot
-          :item="item"
-          :index="index"
-        />
-      </template>
-    </div>
+        <template
+          v-for="(item, index) in items"
+          :key="getItemKey(item, index)"
+        >
+          <slot
+            :item="item"
+            :index="index"
+          />
+        </template>
+      </div>
+
+      <slot name="footer" />
+    </template>
 
     <slot
       v-else

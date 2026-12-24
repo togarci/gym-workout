@@ -14,15 +14,28 @@ export default defineEventHandler(async (event) => {
     const { id, name, muscleGroup } = body;
 
     if (!id) {
-      return createError({
+      throw createError({
         statusCode: 400,
-        statusMessage: 'Exercise ID is required for update.',
+        statusMessage: 'Bad Request',
+        message: 'O ID do exercício é obrigatório para atualização.',
       });
     }
 
-    const updateData: any = {};
-    if (name !== undefined) updateData.name = name;
-    if (muscleGroup !== undefined) updateData.muscleGroup = muscleGroup;
+    const updateData: { name?: string; muscleGroup?: string | null } = {};
+    if (name !== undefined) {
+      const trimmedName = name.trim();
+      if (!trimmedName) {
+        throw createError({
+          statusCode: 400,
+          statusMessage: 'Bad Request',
+          message: 'Nome do exercício é obrigatório.',
+        });
+      }
+      updateData.name = trimmedName;
+    }
+    if (muscleGroup !== undefined) {
+      updateData.muscleGroup = muscleGroup?.trim() || null;
+    }
 
     const exercise = await prisma.exercise.update({
       where: { id },
@@ -32,13 +45,32 @@ export default defineEventHandler(async (event) => {
     return {
       statusCode: 200,
       data: exercise,
-      message: 'Exercise updated successfully.',
+      message: 'Exercício atualizado com sucesso.',
     };
-  } catch (error) {
+  } catch (error: any) {
+    if (error.statusCode) throw error;
+
+    if (error?.code === 'P2002') {
+      throw createError({
+        statusCode: 409,
+        statusMessage: 'Conflict',
+        message: 'Já existe um exercício cadastrado com este nome.',
+      });
+    }
+
+    if (error?.code === 'P2025') {
+      throw createError({
+        statusCode: 404,
+        statusMessage: 'Not Found',
+        message: 'Exercício não encontrado.',
+      });
+    }
+
     console.error('Error updating exercise:', error);
-    return createError({
+    throw createError({
       statusCode: 500,
-      statusMessage: 'Internal server error while updating the exercise.',
+      statusMessage: 'Internal Server Error',
+      message: 'Erro interno ao atualizar o exercício.',
     });
   }
 });

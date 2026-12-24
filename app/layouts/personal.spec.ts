@@ -77,6 +77,26 @@ describe('PersonalLayout', () => {
     expect(studentsBtn.classes()).not.toContain('bg-primary');
   });
 
+  it('deve navegar para /personal/togarci/exercise ao selecionar Exercícios na sidebar', async () => {
+    const wrapper = mountLayout();
+
+    const exercisesBtn = wrapper.find('[data-testId="nav-item-exercises"]');
+    await exercisesBtn.trigger('click');
+
+    expect(pushMock).toHaveBeenCalledWith('/personal/togarci/exercise');
+  });
+
+  it('deve destacar o item Exercícios quando a rota atual for /exercise', () => {
+    routeMock.path = '/personal/togarci/exercise';
+    const wrapper = mountLayout();
+
+    const studentsBtn = wrapper.find('[data-testId="nav-item-students"]');
+    const exercisesBtn = wrapper.find('[data-testId="nav-item-exercises"]');
+
+    expect(exercisesBtn.classes()).toContain('bg-primary');
+    expect(studentsBtn.classes()).not.toContain('bg-primary');
+  });
+
   it('deve realizar logout e redirecionar para /auth/signIn ao clicar em Sair', async () => {
     vi.mocked(logoutUser).mockResolvedValue({ statusCode: 200, message: 'ok' });
 

@@ -66,4 +66,19 @@ describe('ListSection', () => {
     await wrapper.find('[data-testId="empty-state-action"]').trigger('click');
     expect(wrapper.emitted('clearSearch')).toHaveLength(1);
   });
+
+  it('deve renderizar o slot footer quando houver itens e não estiver carregando', () => {
+    const wrapper = mount(ListSection<MockItem>, {
+      props: {
+        title: 'Exercícios',
+        items,
+      },
+      slots: {
+        default: `<template #default="{ item }"><div>{{ item.name }}</div></template>`,
+        footer: `<button data-testId="load-more">Carregar mais</button>`,
+      },
+    });
+
+    expect(wrapper.find('[data-testId="load-more"]').exists()).toBe(true);
+  });
 });

@@ -3,6 +3,9 @@ export interface Exercise {
   name: string;
   muscleGroup?: string | null;
   createdAt?: string | Date;
+  _count?: {
+    workouts: number;
+  };
 }
 
 export interface GetExercisesResponse {
@@ -19,7 +22,7 @@ export interface GetExerciseResponse {
 
 export interface RegisterExercisePayload {
   name: string;
-  muscleGroup?: string;
+  muscleGroup?: string | null;
 }
 
 export interface RegisterExerciseResponse {
@@ -31,7 +34,7 @@ export interface RegisterExerciseResponse {
 export interface UpdateExercisePayload {
   id: number;
   name?: string;
-  muscleGroup?: string;
+  muscleGroup?: string | null;
 }
 
 export interface UpdateExerciseResponse {

@@ -11,32 +11,45 @@ export default defineEventHandler(async (event) => {
   try {
     const body = await readBody<RegisterExerciseBody>(event);
 
-    const { name, muscleGroup } = body;
+    const trimmedName = body.name?.trim();
+    const trimmedMuscleGroup = body.muscleGroup?.trim() || null;
 
-    if (!name) {
-      return createError({
+    if (!trimmedName) {
+      throw createError({
         statusCode: 400,
-        statusMessage: 'Name is a required field.',
+        statusMessage: 'Bad Request',
+        message: 'Nome do exercício é obrigatório.',
       });
     }
 
     const exercise = await prisma.exercise.create({
       data: {
-        name,
-        muscleGroup,
+        name: trimmedName,
+        muscleGroup: trimmedMuscleGroup,
       },
     });
 
     return {
       statusCode: 201,
       data: exercise,
-      message: 'Exercise registered successfully.',
+      message: 'Exercício cadastrado com sucesso.',
     };
-  } catch (error) {
+  } catch (error: any) {
+    if (error.statusCode) throw error;
+
+    if (error?.code === 'P2002') {
+      throw createError({
+        statusCode: 409,
+        statusMessage: 'Conflict',
+        message: 'Já existe um exercício cadastrado com este nome.',
+      });
+    }
+
     console.error('Error registering exercise:', error);
-    return createError({
+    throw createError({
       statusCode: 500,
-      statusMessage: 'Internal server error while registering the exercise.',
+      statusMessage: 'Internal Server Error',
+      message: 'Erro interno ao cadastrar o exercício.',
     });
   }
 });

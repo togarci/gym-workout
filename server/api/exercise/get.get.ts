@@ -10,25 +10,41 @@ const prisma = new PrismaClient({ adapter });
 export default defineEventHandler(async (event) => {
   try {
     const query = getQuery<GetExercisesQuery>(event);
-    const name = query.name;
+    const name = query.name?.trim();
+    const user = event.context.user;
 
-    let exercises;
-
-    if (name) {
-      exercises = await prisma.exercise.findMany({
-        where: {
-          name: {
-            contains: name,
-            mode: 'insensitive',
-          },
-        },
+    let personalId: number | null = null;
+    if (user?.role?.name === 'personal') {
+      const personal = await prisma.personal.findUnique({
+        where: { userId: user.id },
+        select: { id: true },
       });
-    } else {
-      exercises = await prisma.exercise.findMany();
+      personalId = personal?.id ?? null;
     }
 
+    const exercises = await prisma.exercise.findMany({
+      where: name
+        ? {
+            name: {
+              contains: name,
+              mode: 'insensitive',
+            },
+          }
+        : undefined,
+      include: {
+        _count: {
+          select: {
+            workouts: personalId ? { where: { workout: { personalId } } } : true,
+          },
+        },
+      },
+      orderBy: {
+        name: 'asc',
+      },
+    });
+
     if (!exercises || exercises.length === 0) {
-      return createError({
+      throw createError({
         statusCode: 404,
         statusMessage: 'Exercises not found',
       });
@@ -38,9 +54,11 @@ export default defineEventHandler(async (event) => {
       statusCode: 200,
       data: exercises,
     };
-  } catch (error) {
+  } catch (error: any) {
+    if (error.statusCode) throw error;
+
     console.error('Error fetching exercises:', error);
-    return createError({
+    throw createError({
       statusCode: 500,
       statusMessage: 'Internal server error while fetching exercises.',
     });

@@ -26,6 +26,8 @@ function handleSelectNav(key: PersonalNavKey) {
     router.push(basePath);
   } else if (key === 'workouts') {
     router.push(`${basePath}/workout`);
+  } else if (key === 'exercises') {
+    router.push(`${basePath}/exercise`);
   }
 }
 
