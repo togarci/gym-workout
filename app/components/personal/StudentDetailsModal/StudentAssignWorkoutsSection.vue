@@ -58,15 +58,13 @@ onMounted(async () => {
     <div class="flex items-center justify-between gap-2">
       <h3 class="text-base font-semibold text-text-primary">Selecionar treinos ({{ selectedWorkoutIds.length }})</h3>
 
-      <button
-        type="button"
-        data-testId="back-to-workouts-button"
-        class="text-xs font-semibold text-background px-1.5 py-1 rounded-2xl bg-primary transition-colors flex items-center gap-1 cursor-pointer"
+      <ActionButton
+        testId="back-to-workouts-button"
         @click="emits('back')"
       >
         <ArrowLeft className="size-4 fill-current" />
         <span>Voltar</span>
-      </button>
+      </ActionButton>
     </div>
 
     <Input

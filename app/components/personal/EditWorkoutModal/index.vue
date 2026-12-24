@@ -3,11 +3,7 @@ import { computed, reactive, ref, watch } from 'vue';
 import { useEditWorkout } from '~/composables/useEditWorkout';
 import type { WorkoutListItem } from '~/services/workout';
 import type { SelectOption } from '~/components/share/Select/index.vue';
-import {
-  hasEditWorkoutFormErrors,
-  validateEditWorkoutForm,
-  type EditWorkoutFormValues,
-} from './schema';
+import { hasEditWorkoutFormErrors, validateEditWorkoutForm, type EditWorkoutFormValues } from './schema';
 
 const props = defineProps<{
   workout?: WorkoutListItem | null;
@@ -238,11 +234,21 @@ async function handleDeleteWorkout() {
           v-if="isEditMode"
           testId="delete-workout-button"
           ariaLabel="Excluir treino"
-          class="mt-6"
+          class="mt-7"
           size="md"
+          confirmTitle="Excluir Treino"
           :disabled="isDeleting || isSaving"
-          @click="handleDeleteWorkout"
-        />
+          @confirm="handleDeleteWorkout"
+        >
+          <template #confirm-content>
+            <p class="text-base text-text-primary leading-relaxed">
+              Deseja realmente excluir o treino
+              <strong class="font-semibold text-primary">{{ workout?.name }}</strong
+              >?
+            </p>
+            <span class="text-xs text-text-secondary"> Esta ação removerá o treino permanentemente. </span>
+          </template>
+        </DeleteButton>
       </div>
 
       <Input
@@ -258,14 +264,12 @@ async function handleDeleteWorkout() {
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-base font-semibold text-text-primary">Exercícios ({{ form.exercises.length }})</h3>
 
-          <button
-            type="button"
-            data-testId="add-exercise-row-button"
-            class="text-xs font-semibold text-background px-3 py-1.5 rounded-2xl bg-primary hover:bg-primary-hover transition-colors cursor-pointer"
+          <ActionButton
+            testId="add-exercise-row-button"
             @click="addExerciseRow"
           >
             + Adicionar exercício
-          </button>
+          </ActionButton>
         </div>
 
         <EmptyState

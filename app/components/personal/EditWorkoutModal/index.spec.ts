@@ -230,7 +230,26 @@ describe('EditWorkoutModal', () => {
     expect(wrapper.find('[data-testId="delete-workout-button"]').exists()).toBe(false);
   });
 
-  it('deve deletar o treino ao clicar no botão de delete e emitir deleted', async () => {
+  it('deve abrir modal de confirmação ao clicar em deletar e cancelar sem excluir', async () => {
+    const wrapper = await mountModal();
+
+    const deleteButton = wrapper.find('[data-testId="delete-workout-button"]');
+    expect(deleteButton.exists()).toBe(true);
+    expect(wrapper.find('[data-testId="confirm-delete-modal"]').exists()).toBe(false);
+
+    await deleteButton.trigger('click');
+
+    expect(wrapper.find('[data-testId="confirm-delete-modal"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testId="confirm-delete-modal"]').text()).toContain('Treino A');
+    expect(deleteWorkout).not.toHaveBeenCalled();
+
+    await wrapper.find('[data-testId="modal-cancel-button"]').trigger('click');
+
+    expect(wrapper.find('[data-testId="confirm-delete-modal"]').exists()).toBe(false);
+    expect(deleteWorkout).not.toHaveBeenCalled();
+  });
+
+  it('deve deletar o treino após confirmar no modal e emitir deleted', async () => {
     vi.mocked(deleteWorkout).mockResolvedValue({
       statusCode: 200,
       message: 'Treino deletado com sucesso.',
@@ -242,6 +261,9 @@ describe('EditWorkoutModal', () => {
     expect(deleteButton.exists()).toBe(true);
 
     await deleteButton.trigger('click');
+    expect(deleteWorkout).not.toHaveBeenCalled();
+
+    await wrapper.find('[data-testId="modal-confirm-button"]').trigger('click');
     await flushPromises();
 
     expect(deleteWorkout).toHaveBeenCalledWith(10);

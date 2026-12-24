@@ -52,6 +52,7 @@ function formatAssignedDate(dateStr?: string) {
     <DeleteButton
       testId="delete-workout-button"
       ariaLabel="Desvincular treino"
+      :useConfirm="false"
       :disabled="isDeleting"
       @click="emits('delete', workout)"
     />
