@@ -6,6 +6,8 @@ import type {
   DeleteWorkoutResponse,
   GetWorkoutsResponse,
   GetWorkoutResponse,
+  UpdateWorkoutExerciseWeightPayload,
+  UpdateWorkoutExerciseWeightResponse,
   UpdateWorkoutPayload,
   UpdateWorkoutResponse,
 } from './types';
@@ -50,6 +52,17 @@ export async function updateWorkout(
 export async function deleteWorkout(id: number): Promise<DeleteWorkoutResponse> {
   const { $api } = useNuxtApp();
   const response = await ($api as AxiosInstance).delete<DeleteWorkoutResponse>(`/api/workout/${id}`);
+  return response.data;
+}
+
+export async function updateWorkoutExerciseWeight(
+  payload: UpdateWorkoutExerciseWeightPayload
+): Promise<UpdateWorkoutExerciseWeightResponse> {
+  const { $api } = useNuxtApp();
+  const response = await ($api as AxiosInstance).put<UpdateWorkoutExerciseWeightResponse>(
+    '/api/workout-exercise/weight',
+    payload
+  );
   return response.data;
 }
 

@@ -45,10 +45,10 @@ describe('SelectWorkout', () => {
 
     expect(wrapper.text()).toContain('Treino de Hoje');
     expect(wrapper.classes()).toContain('border-primary');
-    expect(wrapper.find('h1').classes()).toContain('text-text-primary');
+    expect(wrapper.find('h2').classes()).toContain('text-text-primary');
   });
 
-  it('deve aplicar estilos de "Concluido" quando isDone for true', () => {
+  it('deve aplicar estilos de "Concluído" quando isDone for true', () => {
     const wrapper = mount(SelectWorkout, {
       props: {
         ...defaultProps,
@@ -63,9 +63,9 @@ describe('SelectWorkout', () => {
       },
     });
 
-    expect(wrapper.text()).toContain('Concluido');
+    expect(wrapper.text()).toContain('Concluído');
     expect(wrapper.classes()).toContain('border-secondary/40');
-    expect(wrapper.find('h1').classes()).toContain('text-text-secondary');
+    expect(wrapper.find('h2').classes()).toContain('text-text-secondary');
     expect(wrapper.findComponent({ name: 'CheckboxSVG' }).exists()).toBe(true);
   });
 
@@ -117,6 +117,6 @@ describe('SelectWorkout', () => {
       },
     });
 
-    expect(wrapper.find('[dataTestId="labelMonthsTrained"]').exists()).toBe(false);
+    expect(wrapper.find('[data-testId="label-months-trained"]').exists()).toBe(false);
   });
 });

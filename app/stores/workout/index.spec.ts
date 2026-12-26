@@ -73,6 +73,17 @@ describe('useWorkoutStore', () => {
       expect(store.isLoading).toBe(false);
       expect(store.error).toBe('Erro ao carregar treinos.');
     });
+
+    it('handles 404 gracefully as empty list without setting error', async () => {
+      vi.mocked(workoutService.getWorkouts).mockRejectedValue({ response: { status: 404 } });
+
+      const store = useWorkoutStore();
+      await store.fetchWorkouts();
+
+      expect(store.workouts).toEqual([]);
+      expect(store.isLoading).toBe(false);
+      expect(store.error).toBeNull();
+    });
   });
 
   describe('fetchWorkoutById', () => {

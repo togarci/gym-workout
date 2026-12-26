@@ -6,7 +6,6 @@ const props = defineProps<{
   workoutDuration?: number;
   monthsTrained?: number;
   isCurrent?: boolean;
-  isDisabled?: boolean;
   isDone?: boolean;
   link: string;
 }>();
@@ -20,6 +19,7 @@ const monthsTrainedLabel = computed(() => {
 <template>
   <NuxtLink
     :href="link"
+    data-testId="select-workout-card"
     class="rounded-2xl relative min-h-32 flex justify-start flex-col gap-4 p-5 transition-colors"
     :class="{
       'bg-surface/60 border border-secondary/40': isDone,
@@ -29,27 +29,30 @@ const monthsTrainedLabel = computed(() => {
   >
     <span
       v-if="isCurrent"
-      dataTestId="labelCurrentWorkout"
+      data-testId="label-current-workout"
       class="text-xl font-semibold text-primary"
-      >Treino de Hoje</span
     >
+      Treino de Hoje
+    </span>
 
     <div class="flex gap-2">
       <div class="flex items-center w-6 h-8">
         <FitSVG :className="isDone ? 'size-6 fill-secondary' : 'size-6 fill-primary'" />
       </div>
-      <h1
+      <h2
         class="text-2xl text-wrap font-semibold line-clamp-2"
         :class="isDone ? 'text-text-secondary' : 'text-text-primary'"
       >
         {{ workoutName }}
-      </h1>
+      </h2>
     </div>
+
     <span
       v-if="workoutDuration"
       class="text-text-secondary font-medium"
-      >Duração: {{ workoutDuration }}</span
     >
+      Duração: {{ workoutDuration }}
+    </span>
 
     <div
       v-if="monthsTrainedLabel || isDone"
@@ -58,7 +61,7 @@ const monthsTrainedLabel = computed(() => {
     >
       <span
         v-if="monthsTrainedLabel"
-        dataTestId="labelMonthsTrained"
+        data-testId="label-months-trained"
         class="text-sm font-medium text-text-secondary"
       >
         {{ monthsTrainedLabel }}
@@ -68,7 +71,7 @@ const monthsTrainedLabel = computed(() => {
         v-if="isDone"
         class="text-secondary font-bold text-sm flex items-center gap-2"
       >
-        Concluido
+        Concluído
         <CheckboxSVG className="size-4 text-secondary" />
       </div>
     </div>

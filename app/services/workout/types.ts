@@ -83,6 +83,28 @@ export interface UpdateWorkoutPayload {
   exercises?: UpdateWorkoutExercisePayload[];
 }
 
+export interface StudentWorkoutExercise {
+  id: number;
+  name: string;
+  sets: number | string;
+  reps: number | string;
+  restTime?: number | null;
+  obs?: string | null;
+  weight?: string | null;
+  tags?: string[];
+}
+
+export interface UpdateWorkoutExerciseWeightPayload {
+  id: number;
+  weight?: string | null;
+}
+
+export interface UpdateWorkoutExerciseWeightResponse {
+  statusCode: number;
+  data: WorkoutExerciseDetail;
+  message?: string;
+}
+
 export interface Workout {
   id: number;
   name: string;
@@ -91,11 +113,7 @@ export interface Workout {
   globals?: GlobalWorkout[];
   assignedAt?: string;
   monthsSinceAssigned?: number;
-  duration?: string | null;
-  observations?: string | null;
   exercises: Exercise[];
-  restBeforeSecondBlock?: string | null;
-  restAfterSecondBlock?: string | null;
   _count?: WorkoutCount;
 }
 

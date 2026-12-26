@@ -1,142 +1,105 @@
 <script lang="ts" setup>
-defineProps<{
-  exercise: {
-    id: number;
-    name: string;
-    sets: number | string;
-    reps: number | string;
-    obs?: string;
-    notes?: string;
-    weight?: string;
-  };
+import type { StudentWorkoutExercise } from '~/services/workout';
+
+const props = defineProps<{
+  exercise: StudentWorkoutExercise;
 }>();
 
-const emit = defineEmits<{
-  (e: 'updateWeight', exerciseId: number, weight: string): void;
+const emits = defineEmits<{
+  (e: 'openObs', exercise: StudentWorkoutExercise): void;
+  (e: 'openWeight', exercise: StudentWorkoutExercise): void;
 }>();
 
-const isChecked = defineModel();
-const obsBtnRef = ref<any>();
-const weightBtnRef = ref<any>();
-const isOpenModal = ref(false);
-const isWeightModalOpen = ref(false);
-const weightInput = ref('');
-const isSaving = ref(false);
+const isChecked = defineModel<boolean>({ default: false });
 
-function setCheck(event: MouseEvent) {
-  const eventTarget = event.target as HTMLElement;
-  const isObsBtn = obsBtnRef.value?.$el?.contains(eventTarget) || eventTarget === obsBtnRef.value?.$el;
-  const isWeightBtn = weightBtnRef.value?.$el?.contains(eventTarget) || eventTarget === weightBtnRef.value?.$el;
-  if (!isObsBtn && !isWeightBtn) isChecked.value = !isChecked.value;
-}
-
-function openWeightModal(currentWeight?: string) {
-  weightInput.value = currentWeight || '';
-  isWeightModalOpen.value = true;
-}
-
-async function saveWeight(exerciseId: number) {
-  try {
-    isSaving.value = true;
-    await $fetch(`/api/workout-exercise/weight`, {
-      method: 'PUT',
-      body: {
-        id: exerciseId,
-        weight: weightInput.value,
-      },
-    });
-    // Updating local state (usually you'd emit an update or use a store to update it centrally)
-    emit('updateWeight', exerciseId, weightInput.value);
-    isWeightModalOpen.value = false;
-  } catch (error) {
-    console.error('Error saving weight:', error);
-  } finally {
-    isSaving.value = false;
-  }
+function toggleCheck() {
+  isChecked.value = !isChecked.value;
 }
 </script>
 
 <template>
   <div class="w-full">
-    <Modal
-      v-model="isOpenModal"
-      title="Observação"
-    >
-      <span class="text-base text-text-primary">
-        {{ exercise.obs }}
-      </span>
-    </Modal>
-
-    <Modal
-      v-model="isWeightModalOpen"
-      title="Peso"
-    >
-      <div class="flex flex-col gap-4">
-        <input
-          v-model="weightInput"
-          type="text"
-          class="bg-background border-2 border-border focus:border-primary text-text-primary placeholder:text-text-secondary/70 rounded-xl px-4 py-3 w-full transition-colors"
-          placeholder="Ex: 45"
-        />
-        <Button
-          @click="saveWeight(exercise.id)"
-          :disabled="isSaving"
-        >
-          {{ isSaving ? 'Salvando...' : 'Salvar' }}
-        </Button>
-      </div>
-    </Modal>
-
     <div
-      dataTestId="item-container"
-      @click="setCheck"
-      class="flex flex-col px-5 py-4 bg-surface rounded-2xl gap-2 cursor-pointer border transition-colors"
+      role="checkbox"
+      tabindex="0"
+      :aria-checked="isChecked"
+      data-testId="item-container"
+      class="flex flex-col px-5 py-4 bg-background rounded-2xl gap-2.5 cursor-pointer border transition-colors focus-visible:border-primary"
       :class="isChecked ? 'border-secondary/60' : 'border-border'"
+      @click="toggleCheck"
+      @keydown.enter.prevent="toggleCheck"
+      @keydown.space.prevent="toggleCheck"
     >
-      <div class="flex items-center justify-between w-full">
+      <div class="flex items-center justify-between gap-3 w-full">
         <span
-          dataTestId="item-name"
+          data-testId="item-name"
           class="line-clamp-1 font-semibold text-lg text-text-primary"
         >
-          {{ exercise.name }}</span
-        >
+          {{ props.exercise.name }}
+        </span>
 
         <Checkbox :modelValue="isChecked" />
       </div>
 
-      <div class="flex items-center text-base gap-2.5 flex-wrap">
+      <div class="flex items-center text-base gap-3 flex-wrap">
         <div class="flex items-center gap-1 text-text-secondary">
           <span
-            dataTestId="item-serie"
+            data-testId="item-serie"
             class="font-semibold"
-            >Serie:</span
-          ><span class="text-text-primary">{{ exercise.sets }}</span>
+            >Série:</span
+          >
+          <span class="text-text-primary">{{ props.exercise.sets }}</span>
         </div>
+
         <div class="flex items-center gap-1 text-text-secondary">
           <span
-            dataTestId="item-rep"
+            data-testId="item-rep"
             class="font-semibold"
             >Rep:</span
-          ><span class="text-text-primary">{{ exercise.reps }}</span>
+          >
+          <span class="text-text-primary">{{ props.exercise.reps }}</span>
+        </div>
+
+        <div
+          v-if="props.exercise.restTime"
+          data-testId="item-rest-time"
+          class="flex items-center gap-1 text-text-secondary"
+        >
+          <span class="font-semibold">Descanso:</span>
+          <span class="text-text-primary">{{ props.exercise.restTime }}s</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 5">
+      <div
+        v-if="props.exercise.tags && props.exercise.tags.length > 0"
+        data-testId="item-tags"
+        class="flex items-center gap-1.5 flex-wrap"
+      >
+        <span
+          v-for="tag in props.exercise.tags"
+          :key="tag"
+          class="text-xs font-semibold px-2.5 py-1 rounded-full bg-surface-elevated text-text-secondary border border-border"
+        >
+          {{ tag }}
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-wrap">
         <WorkoutItemButton
-          v-if="exercise.obs"
-          ref="obsBtnRef"
-          dataTestId="obs-btn"
+          v-if="props.exercise.obs"
+          data-testId="obs-btn"
           label="Obs"
-          @click.stop="isOpenModal = true"
+          @click.stop="emits('openObs', props.exercise)"
+          @keydown.stop
         >
           <InfoSVG />
         </WorkoutItemButton>
 
         <WorkoutItemButton
-          ref="weightBtnRef"
-          dataTestId="weight-btn"
-          :label="exercise.weight ? `${exercise.weight} kg` : 'Peso'"
-          @click.stop="openWeightModal(exercise.weight)"
+          data-testId="weight-btn"
+          :label="props.exercise.weight ? `${props.exercise.weight} kg` : 'Peso'"
+          @click.stop="emits('openWeight', props.exercise)"
+          @keydown.stop
         >
           <FitSVG className="fill-primary size-4" />
         </WorkoutItemButton>

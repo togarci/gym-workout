@@ -13,8 +13,11 @@ export const useWorkoutStore = defineStore('workout', () => {
       const response = await getWorkouts(userName);
       workouts.value = response.data || [];
     } catch (err: any) {
-      console.error('Error fetching workouts in store:', err);
-      error.value = err?.message || 'Erro ao carregar treinos.';
+      const status = err?.response?.status ?? err?.statusCode;
+      if (status !== 404) {
+        console.error('Error fetching workouts in store:', err);
+        error.value = err?.message || 'Erro ao carregar treinos.';
+      }
       workouts.value = [];
     } finally {
       isLoading.value = false;

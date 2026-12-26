@@ -9,11 +9,21 @@ const prisma = new PrismaClient({ adapter });
 
 export default defineEventHandler(async (event) => {
   try {
+    const user = event.context.user;
+
+    if (!user) {
+      throw createError({
+        statusCode: 401,
+        statusMessage: 'Unauthorized',
+        message: 'Usuário não autenticado.',
+      });
+    }
+
     const id = getParamId(event, 'ID do treino inválido.');
 
     const workout = await prisma.workout.findUnique({
       where: {
-        id: id,
+        id,
       },
       include: {
         exercises: {
@@ -24,27 +34,63 @@ export default defineEventHandler(async (event) => {
             order: 'asc',
           },
         },
+        globals: {
+          select: {
+            global: {
+              select: { userId: true },
+            },
+          },
+        },
       },
     });
 
     if (!workout) {
-      return createError({
+      throw createError({
         statusCode: 404,
-        statusMessage: 'Workout not found',
+        statusMessage: 'Not Found',
+        message: 'Treino não encontrado.',
       });
     }
 
+    if (user.role?.name === 'personal') {
+      const personal = await prisma.personal.findUnique({
+        where: { userId: user.id },
+        select: { id: true },
+      });
+
+      if (!personal || personal.id !== workout.personalId) {
+        throw createError({
+          statusCode: 403,
+          statusMessage: 'Forbidden',
+          message: 'Você não tem permissão para acessar este treino.',
+        });
+      }
+    } else {
+      const isAssignedToStudent = workout.globals.some((item) => item.global.userId === user.id);
+
+      if (!isAssignedToStudent) {
+        throw createError({
+          statusCode: 403,
+          statusMessage: 'Forbidden',
+          message: 'Você não tem permissão para acessar este treino.',
+        });
+      }
+    }
+
+    const { globals: _globals, ...workoutData } = workout;
+
     return {
       statusCode: 200,
-      data: workout,
+      data: workoutData,
     };
   } catch (error: any) {
     if (error.statusCode) throw error;
 
     console.error('Error fetching workout by ID:', error);
-    return createError({
+    throw createError({
       statusCode: 500,
-      statusMessage: 'Internal server error while fetching the workout.',
+      statusMessage: 'Internal Server Error',
+      message: 'Erro interno ao buscar o treino.',
     });
   }
 });

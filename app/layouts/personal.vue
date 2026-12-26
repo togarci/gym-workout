@@ -1,12 +1,11 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
-import { useUserStore } from '~/stores/user/index';
-import { logoutUser } from '~/services/auth';
+import { useLogout } from '~/composables/useLogout';
 import type { PersonalNavKey } from '~/components/personal/PersonalSidebar/index.vue';
 
 const route = useRoute();
 const router = useRouter();
-const userStore = useUserStore();
+const { logout } = useLogout();
 
 const userName = computed(() => {
   const param = route.params.userName;
@@ -28,19 +27,6 @@ function handleSelectNav(key: PersonalNavKey) {
     router.push(`${basePath}/workout`);
   } else if (key === 'exercises') {
     router.push(`${basePath}/exercise`);
-  }
-}
-
-async function logout() {
-  try {
-    await logoutUser();
-  } catch (err) {
-    console.error('Error during logout:', err);
-  } finally {
-    userStore.clearUser();
-    const userNameCookie = useCookie<string | null>('userName');
-    userNameCookie.value = null;
-    router.push('/auth/signIn');
   }
 }
 </script>
