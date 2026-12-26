@@ -20,7 +20,7 @@ const monthsTrainedLabel = computed(() => {
 <template>
   <NuxtLink
     :href="link"
-    class="rounded-2xl relative shadow-custom min-h-32 flex justify-start flex-col gap-4 p-5 transition-colors"
+    class="rounded-2xl relative min-h-32 flex justify-start flex-col gap-4 p-5 transition-colors"
     :class="{
       'bg-surface/60 border border-secondary/40': isDone,
       'bg-surface border-2 border-primary': isCurrent && !isDone,

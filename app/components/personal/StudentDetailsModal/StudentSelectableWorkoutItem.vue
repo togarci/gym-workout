@@ -23,7 +23,7 @@ function handleToggle() {
   <div
     data-testId="selectable-workout-item"
     @click="handleToggle"
-    class="flex flex-col px-5 py-4 bg-background rounded-2xl gap-2 shadow-custom border transition-colors"
+    class="flex flex-col px-5 py-4 bg-background rounded-2xl gap-2 border transition-colors"
     :class="{
       'border-secondary cursor-pointer': isSelected,
       'border-border cursor-pointer hover:border-primary/50': !isDisabled && !isSelected,

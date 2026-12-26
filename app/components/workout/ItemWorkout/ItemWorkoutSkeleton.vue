@@ -2,7 +2,7 @@
 
 <template>
   <div class="w-full">
-    <div class="flex flex-col px-5 py-4 bg-surface border border-border rounded-2xl gap-2 shadow-custom animate-pulse">
+    <div class="flex flex-col px-5 py-4 bg-surface border border-border rounded-2xl gap-2 animate-pulse">
       <div class="flex items-center justify-between w-full">
         <!-- Title placeholder -->
         <div class="h-6 bg-surface-elevated rounded-md w-1/2"></div>

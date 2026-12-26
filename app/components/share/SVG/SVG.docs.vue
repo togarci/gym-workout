@@ -14,7 +14,7 @@ function copyCode(codeText: string, id: string) {
 </script>
 
 <template>
-  <section class="bg-surface border border-border rounded-2xl p-6 sm:p-8 shadow-custom space-y-6">
+  <section class="bg-surface border border-border rounded-2xl p-6 sm:p-8 space-y-6">
     <div class="border-b border-border pb-4">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-text-primary">Ícones (SVGs)</h2>
@@ -43,7 +43,7 @@ function copyCode(codeText: string, id: string) {
           </div>
           <pre class="bg-surface text-text-primary p-2.5 rounded-lg text-xs font-mono overflow-x-auto border border-border"><code>&lt;ArrowLeft className="size-6 fill-text-primary" /&gt;</code></pre>
         </div>
-        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border shadow-xs">
+        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border">
           <ArrowLeft className="size-6 fill-text-primary" />
         </div>
       </div>
@@ -63,7 +63,7 @@ function copyCode(codeText: string, id: string) {
           </div>
           <pre class="bg-surface text-text-primary p-2.5 rounded-lg text-xs font-mono overflow-x-auto border border-border"><code>&lt;FitSVG className="size-6 fill-primary" /&gt;</code></pre>
         </div>
-        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border shadow-xs">
+        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border">
           <FitSVG className="size-6 fill-primary" />
         </div>
       </div>
@@ -83,7 +83,7 @@ function copyCode(codeText: string, id: string) {
           </div>
           <pre class="bg-surface text-text-primary p-2.5 rounded-lg text-xs font-mono overflow-x-auto border border-border"><code>&lt;EyeSVG className="size-6 fill-text-primary" /&gt;</code></pre>
         </div>
-        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border shadow-xs">
+        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border">
           <EyeSVG className="size-6 fill-text-primary" />
         </div>
       </div>
@@ -103,7 +103,7 @@ function copyCode(codeText: string, id: string) {
           </div>
           <pre class="bg-surface text-text-primary p-2.5 rounded-lg text-xs font-mono overflow-x-auto border border-border"><code>&lt;CloseEye className="size-6 fill-text-primary" /&gt;</code></pre>
         </div>
-        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border shadow-xs">
+        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border">
           <CloseEye className="size-6 fill-text-primary" />
         </div>
       </div>
@@ -123,7 +123,7 @@ function copyCode(codeText: string, id: string) {
           </div>
           <pre class="bg-surface text-text-primary p-2.5 rounded-lg text-xs font-mono overflow-x-auto border border-border"><code>&lt;InfoSVG className="fill-primary size-5" /&gt;</code></pre>
         </div>
-        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border shadow-xs">
+        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border">
           <InfoSVG className="fill-primary size-5" />
         </div>
       </div>
@@ -143,7 +143,7 @@ function copyCode(codeText: string, id: string) {
           </div>
           <pre class="bg-surface text-text-primary p-2.5 rounded-lg text-xs font-mono overflow-x-auto border border-border"><code>&lt;CloseSVG className="size-6 fill-text-primary" /&gt;</code></pre>
         </div>
-        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border shadow-xs">
+        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border">
           <CloseSVG className="size-6 fill-text-primary" />
         </div>
       </div>
@@ -163,7 +163,7 @@ function copyCode(codeText: string, id: string) {
           </div>
           <pre class="bg-surface text-text-primary p-2.5 rounded-lg text-xs font-mono overflow-x-auto border border-border"><code>&lt;CheckboxSVG className="fill-none size-4 text-secondary" /&gt;</code></pre>
         </div>
-        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border shadow-xs">
+        <div class="flex items-center justify-center p-3 bg-surface rounded-lg border border-border">
           <CheckboxSVG className="fill-none size-5 text-secondary" />
         </div>
       </div>

@@ -27,7 +27,7 @@ function setConfirm() {
   >
     <div
       @click.stop
-      class="flex w-full max-w-desktop shadow-custom flex-col bg-surface border border-border text-text-primary rounded-2xl"
+      class="flex w-full max-w-desktop flex-col bg-surface border border-border text-text-primary rounded-2xl"
     >
       <header class="flex items-center border-b border-border justify-between p-4">
         <h1 class="text-lg font-semibold text-primary">{{ title }}</h1>

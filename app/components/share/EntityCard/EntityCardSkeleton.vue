@@ -12,7 +12,7 @@ withDefaults(
 <template>
   <div
     :data-testId="testId"
-    class="rounded-2xl shadow-custom bg-background p-5 flex flex-col justify-between gap-4 border border-border animate-pulse"
+    class="rounded-2xl bg-background p-5 flex flex-col justify-between gap-4 border border-border animate-pulse"
   >
     <div class="flex items-center gap-3 min-w-0">
       <div class="size-10 rounded-xl bg-surface-elevated shrink-0" />

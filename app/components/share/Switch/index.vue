@@ -22,7 +22,7 @@ function toggle() {
     :class="model ? 'bg-secondary border-secondary' : 'bg-surface-elevated border-border'"
   >
     <span
-      class="inline-block size-5 rounded-full shadow-custom transition-all duration-200 translate-x-0.5"
+      class="inline-block size-5 rounded-full transition-all duration-200 translate-x-0.5"
       :class="model ? 'translate-x-[20px] bg-background' : 'bg-text-secondary'"
     />
   </button>

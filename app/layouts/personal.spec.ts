@@ -45,10 +45,11 @@ describe('PersonalLayout', () => {
     routeMock.path = '/personal/togarci';
   });
 
-  it('deve renderizar o PersonalSidebar e o conteúdo do slot', () => {
+  it('deve renderizar o PersonalSidebar, ThemeToggle e o conteúdo do slot', () => {
     const wrapper = mountLayout();
 
     expect(wrapper.find('[data-testId="personal-sidebar"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testId="theme-toggle-button"]').exists()).toBe(true);
     expect(wrapper.find('[data-testId="slot-content"]').text()).toBe('Conteúdo da página');
   });
 

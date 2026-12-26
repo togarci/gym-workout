@@ -17,7 +17,7 @@ function copyCode(codeText: string, id: string) {
 </script>
 
 <template>
-  <section class="bg-surface border border-border rounded-2xl p-6 sm:p-8 shadow-custom space-y-6">
+  <section class="bg-surface border border-border rounded-2xl p-6 sm:p-8 space-y-6">
     <div class="border-b border-border pb-4">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-text-primary">Switch</h2>
@@ -45,7 +45,7 @@ function copyCode(codeText: string, id: string) {
         </button>
       </div>
 
-      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto shadow-inner border border-border leading-relaxed"><code>&lt;Switch v-model="isOn" /&gt;</code></pre>
+      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;Switch v-model="isOn" /&gt;</code></pre>
 
       <div class="p-4 bg-background border border-border rounded-xl flex items-center gap-4">
         <Switch v-model="isSwitchOn1" />
@@ -70,18 +70,18 @@ function copyCode(codeText: string, id: string) {
         </button>
       </div>
 
-      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto shadow-inner border border-border leading-relaxed"><code>&lt;div class="flex items-center gap-3"&gt;
+      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;div class="flex items-center gap-3"&gt;
   &lt;Switch v-model="isOn" /&gt;
   &lt;span&gt;Notificações&lt;/span&gt;
 &lt;/div&gt;
 &lt;Switch :modelValue="true" disabled /&gt;</code></pre>
 
       <div class="p-4 bg-background border border-border rounded-xl space-y-3">
-        <div class="flex items-center gap-3 py-2 px-3 bg-surface rounded-xl shadow-xs border border-border max-w-sm">
+        <div class="flex items-center gap-3 py-2 px-3 bg-surface rounded-xl border border-border max-w-sm">
           <Switch v-model="isSwitchOn2" />
           <span class="text-base font-medium text-text-primary">Notificações</span>
         </div>
-        <div class="flex items-center gap-3 py-2 px-3 bg-surface rounded-xl shadow-xs border border-border max-w-sm">
+        <div class="flex items-center gap-3 py-2 px-3 bg-surface rounded-xl border border-border max-w-sm">
           <Switch :modelValue="true" disabled />
           <span class="text-base font-medium text-text-secondary">Desabilitado</span>
         </div>

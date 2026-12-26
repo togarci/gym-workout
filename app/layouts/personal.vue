@@ -47,6 +47,8 @@ async function logout() {
 
 <template>
   <div class="flex px-5 py-6 md:py-10 min-h-screen items-center flex-col gap-6">
+    <ThemeToggle />
+
     <PersonalSidebar
       :userName="userName"
       :activeItem="activeNav"

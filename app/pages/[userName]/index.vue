@@ -61,7 +61,9 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="flex px-5 py-10 min-h-screen items-center flex-col gap-8">
+  <div class="flex px-5 pt-20 pb-10 md:py-10 min-h-screen items-center flex-col gap-8">
+    <ThemeToggle />
+
     <div class="flex w-full md:bg-surface md:border md:border-border md:p-6 max-w-desktop rounded-2xl justify-between items-center">
       <h1 class="text-text-primary font-semibold text-3xl text-wrap line-clamp-1">Olá, {{ userName }} 🏋️‍♂️</h1>
       <Button

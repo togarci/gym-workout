@@ -33,7 +33,7 @@ function handleSelect(key: PersonalNavKey) {
       type="button"
       aria-label="Abrir menu"
       data-testId="toggle-mobile-sidebar"
-      class="cursor-pointer p-5 rounded-2xl bg-surface border border-border hover:border-primary/50 shadow-custom flex items-center justify-center transition-all duration-200 hover:scale-110"
+      class="cursor-pointer p-5 rounded-2xl bg-surface border border-border hover:border-primary/50 flex items-center justify-center transition-all duration-200 hover:scale-110"
       @click="isMobileMenuOpen = !isMobileMenuOpen"
     >
       <MenuSVG className="size-6 fill-text-primary" />
@@ -67,7 +67,7 @@ function handleSelect(key: PersonalNavKey) {
           type="button"
           aria-label="Fechar menu"
           data-testId="close-mobile-sidebar"
-          class="p-3 rounded-2xl bg-surface border border-border hover:border-primary/50 shadow-custom flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110"
+          class="p-3 rounded-2xl bg-surface border border-border hover:border-primary/50 flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110"
           @click="isMobileMenuOpen = false"
         >
           <CloseSVG className="size-6 fill-text-primary" />
@@ -83,7 +83,7 @@ function handleSelect(key: PersonalNavKey) {
           type="button"
           :aria-label="item.label"
           :data-testId="`nav-item-${item.key}`"
-          class="p-3 rounded-2xl shadow-custom flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110"
+          class="p-3 rounded-2xl flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110"
           :class="{
             'bg-primary text-background': activeItem === item.key,
             'bg-surface text-text-primary border border-border hover:border-primary/50':
@@ -111,7 +111,7 @@ function handleSelect(key: PersonalNavKey) {
           type="button"
           aria-label="Sair"
           data-testId="sidebar-logout-button"
-          class="p-3 rounded-2xl bg-surface border border-border hover:border-error/60 shadow-custom flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110"
+          class="p-3 rounded-2xl bg-surface border border-border hover:border-error/60 flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110"
           @click="emits('logout')"
         >
           <LogoutSVG className="size-6 fill-text-primary" />

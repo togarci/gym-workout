@@ -23,7 +23,7 @@ const searchQuery = defineModel<string>({ default: '' });
 <template>
   <section
     data-testId="page-header"
-    class="bg-surface p-6 rounded-2xl shadow-custom border border-border flex flex-col gap-5"
+    class="bg-surface p-6 rounded-2xl border border-border flex flex-col gap-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex flex-col gap-1 min-w-0">

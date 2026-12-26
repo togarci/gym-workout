@@ -29,7 +29,7 @@ const snippet = `<EntityCard
 </script>
 
 <template>
-  <section class="bg-surface border border-border rounded-2xl p-6 sm:p-8 shadow-custom space-y-6">
+  <section class="bg-surface border border-border rounded-2xl p-6 sm:p-8 space-y-6">
     <div class="border-b border-border pb-4">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-text-primary">EntityCard &amp; Skeleton</h2>
@@ -58,7 +58,7 @@ const snippet = `<EntityCard
         </button>
       </div>
 
-      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto shadow-inner border border-border leading-relaxed"><code>{{ snippet }}</code></pre>
+      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>{{ snippet }}</code></pre>
 
       <div class="p-4 bg-background border border-border rounded-xl grid grid-cols-1 sm:grid-cols-2 gap-4">
         <EntityCard

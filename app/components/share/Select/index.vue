@@ -141,7 +141,7 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
       v-if="isOpen"
       role="listbox"
       data-testId="custom-select-options"
-      class="absolute top-full left-0 right-0 mt-2 z-40 max-h-60 overflow-y-auto rounded-2xl bg-surface border border-border shadow-custom p-1"
+      class="absolute top-full left-0 right-0 mt-2 z-40 max-h-60 overflow-y-auto rounded-2xl bg-surface border border-border p-1"
     >
       <li
         v-for="option in filteredOptions"

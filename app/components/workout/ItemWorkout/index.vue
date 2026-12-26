@@ -90,7 +90,7 @@ async function saveWeight(exerciseId: number) {
     <div
       dataTestId="item-container"
       @click="setCheck"
-      class="flex flex-col px-5 py-4 bg-surface rounded-2xl gap-2 shadow-custom cursor-pointer border transition-colors"
+      class="flex flex-col px-5 py-4 bg-surface rounded-2xl gap-2 cursor-pointer border transition-colors"
       :class="isChecked ? 'border-secondary/60' : 'border-border'"
     >
       <div class="flex items-center justify-between w-full">

@@ -21,8 +21,6 @@
 
   --container-desktop: 600px;
   --container-admin: 900px;
-
-  --shadow-custom: 0 8px 24px 0 rgb(0 0 0 / 0.45);
 }
 
 :root {
@@ -33,8 +31,33 @@
   --toastify-color-error: #ff4d4f;
 }
 
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Paleta Light Mode */
+  --color-background: #f8f9fa;
+  --color-surface: #e9ecef;
+  --color-surface-elevated: #dee2e6;
+  --color-border: #ced4da;
+
+  --color-primary: #0374ad;
+  --color-primary-hover: #026a9f;
+  --color-secondary: #0876ac;
+
+  --color-text-primary: #1f2937;
+  --color-text-secondary: #4b5563;
+
+  --color-error: #dc2626;
+  --color-error-dark: #b91c1c;
+
+  --toastify-color-dark: #ffffff;
+  --toastify-text-color-dark: #1f2937;
+  --toastify-color-success: #2e7d32;
+  --toastify-color-error: #dc2626;
+}
+
 body {
-  @apply min-w-screen min-h-screen font-primary bg-background text-text-primary antialiased;
+  @apply min-w-screen min-h-screen font-primary bg-background text-text-primary antialiased transition-colors duration-200;
 }
 
 * {

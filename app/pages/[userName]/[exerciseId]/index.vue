@@ -87,7 +87,7 @@ function handleUpdateWeight(exerciseId: number, weight: string) {
     <div class="flex flex-col w-full max-w-desktop gap-5">
       <NuxtLink
         :href="`/${userName}`"
-        class="flex gap-2 bg-surface border border-border hover:border-primary/50 transition-colors shadow-custom px-5 py-4 rounded-2xl items-center"
+        class="flex gap-2 bg-surface border border-border hover:border-primary/50 transition-colors px-5 py-4 rounded-2xl items-center"
       >
         <div class="w-6 flex items-center h-8">
           <ArrowLeft />

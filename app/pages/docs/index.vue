@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
       type="button"
       aria-label="Voltar ao topo"
       title="Voltar ao topo"
-      class="fixed bottom-6 right-6 z-40 flex items-center justify-center p-3 rounded-full bg-primary hover:bg-primary-hover text-background shadow-custom cursor-pointer transition-all duration-200 hover:scale-110"
+      class="fixed bottom-6 right-6 z-40 flex items-center justify-center p-3 rounded-full bg-primary hover:bg-primary-hover text-background cursor-pointer transition-all duration-200 hover:scale-110"
       :class="showBackToTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'"
       @click="backToTop"
     >
@@ -159,7 +159,7 @@ onBeforeUnmount(() => {
 
       <!-- Header -->
       <header
-        class="bg-surface rounded-2xl p-6 sm:p-8 shadow-custom border border-border border-l-4 border-l-primary space-y-6"
+        class="bg-surface rounded-2xl p-6 sm:p-8 border border-border border-l-4 border-l-primary space-y-6"
       >
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -218,7 +218,7 @@ onBeforeUnmount(() => {
       <!-- Estado Vazio -->
       <section
         v-else
-        class="bg-surface border border-border rounded-2xl px-6 shadow-custom"
+        class="bg-surface border border-border rounded-2xl px-6"
       >
         <EmptyState
           title="Nenhum componente encontrado"
