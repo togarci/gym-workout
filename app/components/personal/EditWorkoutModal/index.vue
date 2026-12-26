@@ -79,15 +79,18 @@ function resetForm() {
 }
 
 function addExerciseRow() {
-  form.exercises.push({
-    key: createNextKey(),
-    exerciseId: null,
-    sets: '3',
-    reps: '10',
-    restTime: '60',
-    observation: '',
-    tags: [],
-  });
+  form.exercises = [
+    {
+      key: createNextKey(),
+      exerciseId: null,
+      sets: '3',
+      reps: '10',
+      restTime: '60',
+      observation: '',
+      tags: [],
+    },
+    ...form.exercises,
+  ];
 }
 
 function removeExerciseRow(index: number) {

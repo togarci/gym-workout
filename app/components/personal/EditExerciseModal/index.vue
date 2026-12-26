@@ -179,7 +179,7 @@ async function submit() {
         :error="validationErrors.muscleGroup"
       />
 
-      <div class="flex w-full align-bottom gap-2 pt-2">
+      <div class="flex w-full gap-2 pt-2 mt-auto">
         <Button
           type="button"
           variant="secondary"
