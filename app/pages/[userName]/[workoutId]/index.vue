@@ -39,13 +39,9 @@ const selectedWeightExercise = ref<StudentWorkoutExercise | null>(null);
 
 const exercises = computed(() => currentWorkout.value?.exercises ?? []);
 
-const completedCount = computed(
-  () => exercises.value.filter((exercise) => checkedExercises.value[exercise.id]).length
-);
+const completedCount = computed(() => exercises.value.filter((exercise) => checkedExercises.value[exercise.id]).length);
 
-const isFinishDisabled = computed(
-  () => workoutStore.isLoading || exercises.value.length === 0
-);
+const isFinishDisabled = computed(() => workoutStore.isLoading || exercises.value.length === 0);
 
 function handleOpenObs(exercise: StudentWorkoutExercise) {
   selectedObsExercise.value = exercise;
@@ -210,6 +206,7 @@ onMounted(async () => {
       </div>
 
       <Button
+        v-show="!workoutStore.isLoading"
         data-testId="finish-workout-button"
         :disabled="isFinishDisabled"
         @click="validateAndFinish"
