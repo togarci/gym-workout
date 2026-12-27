@@ -18,7 +18,7 @@ Siga rigorosamente estas regras ao criar, alterar ou refatorar componentes, moda
   - Os tipos do formulário e dos erros (`*FormValues`, `*FormErrors`).
   - As funções puras de validação e verificação de erro (ex.: `validate*Form(form)` e `has*FormErrors(errors)`), incluindo o tratamento de `ValidationError` e mapeamento de paths.
 - O componente `.vue` deve apenas importar e invocar essas funções (por exemplo, dentro de `computed`), mantendo o `<script setup>` focado em estado de UI e interações.
-- **Referência no projeto:** `app/components/personal/EditWorkoutModal/schema.ts`.
+- **Referência no projeto:** `app/components/personal/WorkoutForm/schema.ts`.
 
 ## 2. Empty States em componente próprio
 

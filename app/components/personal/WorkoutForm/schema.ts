@@ -2,13 +2,13 @@ import * as Yup from 'yup';
 import { ValidationError } from 'yup';
 import type { EditableWorkoutExercise, ExerciseRowErrors } from './WorkoutExerciseRow.vue';
 
-export interface EditWorkoutFormValues {
+export interface WorkoutFormValues {
   name: string;
   description: string;
   exercises: EditableWorkoutExercise[];
 }
 
-export interface EditWorkoutFormErrors {
+export interface WorkoutFormErrors {
   name?: string;
   description?: string;
   exercises: Record<number, ExerciseRowErrors>;
@@ -45,7 +45,7 @@ const workoutExerciseSchema = Yup.object({
   observation: Yup.string().trim().nullable(),
 });
 
-const editWorkoutFormSchema = Yup.object({
+const workoutFormSchema = Yup.object({
   name: Yup.string()
     .trim()
     .min(2, 'O nome do treino deve ter no mínimo 2 caracteres')
@@ -54,11 +54,11 @@ const editWorkoutFormSchema = Yup.object({
   exercises: Yup.array().of(workoutExerciseSchema).default([]),
 });
 
-export function validateEditWorkoutForm(form: EditWorkoutFormValues): EditWorkoutFormErrors {
-  const result: EditWorkoutFormErrors = { exercises: {} };
+export function validateWorkoutForm(form: WorkoutFormValues): WorkoutFormErrors {
+  const result: WorkoutFormErrors = { exercises: {} };
 
   try {
-    editWorkoutFormSchema.validateSync(form, { abortEarly: false });
+    workoutFormSchema.validateSync(form, { abortEarly: false });
     return result;
   } catch (error) {
     if (!(error instanceof ValidationError)) return result;
@@ -91,7 +91,7 @@ export function validateEditWorkoutForm(form: EditWorkoutFormValues): EditWorkou
   }
 }
 
-export function hasEditWorkoutFormErrors(errors: EditWorkoutFormErrors): boolean {
+export function hasWorkoutFormErrors(errors: WorkoutFormErrors): boolean {
   return (
     Boolean(errors.name) ||
     Boolean(errors.description) ||
@@ -99,4 +99,4 @@ export function hasEditWorkoutFormErrors(errors: EditWorkoutFormErrors): boolean
   );
 }
 
-export default editWorkoutFormSchema;
+export default workoutFormSchema;

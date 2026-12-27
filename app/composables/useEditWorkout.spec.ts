@@ -6,7 +6,6 @@ import {
   getWorkout,
   registerWorkout,
   updateWorkout,
-  type WorkoutListItem,
 } from '~/services/workout';
 import { getExercises } from '~/services/exercise';
 
@@ -29,13 +28,6 @@ vi.mock('~/services/exercise', () => ({
 }));
 
 describe('useEditWorkout', () => {
-  const workoutItem: WorkoutListItem = {
-    id: 10,
-    name: 'Treino A',
-    description: 'Peito e tríceps',
-    _count: { exercises: 1, globals: 2 },
-  };
-
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -94,31 +86,33 @@ describe('useEditWorkout', () => {
     expect(toast.error).toHaveBeenCalledWith('Erro ao carregar');
   });
 
-  it('deve salvar alterações do treino, exibir toast de sucesso e retornar WorkoutListItem atualizado', async () => {
+  it('deve salvar alterações do treino, exibir toast de sucesso e retornar WorkoutDetail atualizado', async () => {
+    const updatedDetail = {
+      id: 10,
+      name: 'Treino A - Novo',
+      description: 'Descrição nova',
+      personalId: 1,
+      exercises: [
+        {
+          id: 1,
+          workoutId: 10,
+          exerciseId: 1,
+          sets: 3,
+          reps: '12',
+          order: 0,
+          tags: [],
+        },
+      ],
+    };
+
     vi.mocked(updateWorkout).mockResolvedValue({
       statusCode: 200,
       message: 'Atualizado!',
-      data: {
-        id: 10,
-        name: 'Treino A - Novo',
-        description: 'Descrição nova',
-        personalId: 1,
-        exercises: [
-          {
-            id: 1,
-            workoutId: 10,
-            exerciseId: 1,
-            sets: 3,
-            reps: '12',
-            order: 0,
-            tags: [],
-          },
-        ],
-      },
+      data: updatedDetail,
     });
 
     const { saveWorkout, isSaving } = useEditWorkout();
-    const result = await saveWorkout(workoutItem, {
+    const result = await saveWorkout(10, {
       name: 'Treino A - Novo',
       description: 'Descrição nova',
       exercises: [{ exerciseId: 1, sets: 3, reps: '12', order: 0, tags: [] }],
@@ -126,19 +120,14 @@ describe('useEditWorkout', () => {
 
     expect(isSaving.value).toBe(false);
     expect(toast.success).toHaveBeenCalledWith('Atualizado!');
-    expect(result).toEqual({
-      id: 10,
-      name: 'Treino A - Novo',
-      description: 'Descrição nova',
-      _count: { exercises: 1, globals: 2 },
-    });
+    expect(result).toEqual(updatedDetail);
   });
 
   it('deve exibir toast de erro e retornar null ao falhar ao salvar', async () => {
     vi.mocked(updateWorkout).mockRejectedValue(new Error('Falha ao salvar'));
 
     const { saveWorkout } = useEditWorkout();
-    const result = await saveWorkout(workoutItem, { name: 'Treino A' });
+    const result = await saveWorkout(10, { name: 'Treino A' });
 
     expect(result).toBeNull();
     expect(toast.error).toHaveBeenCalledWith('Falha ao salvar');
@@ -166,27 +155,29 @@ describe('useEditWorkout', () => {
     expect(availableExercises.value).toEqual([]);
   });
 
-  it('deve criar treino, exibir toast de sucesso e retornar WorkoutListItem', async () => {
+  it('deve criar treino, exibir toast de sucesso e retornar WorkoutDetail', async () => {
+    const createdDetail = {
+      id: 20,
+      name: 'Treino C - Pernas',
+      description: 'Quadríceps e posterior',
+      personalId: 1,
+      exercises: [
+        {
+          id: 2,
+          workoutId: 20,
+          exerciseId: 1,
+          sets: 4,
+          reps: '10',
+          order: 0,
+          tags: [],
+        },
+      ],
+    };
+
     vi.mocked(registerWorkout).mockResolvedValue({
       statusCode: 201,
       message: 'Treino cadastrado com sucesso!',
-      data: {
-        id: 20,
-        name: 'Treino C - Pernas',
-        description: 'Quadríceps e posterior',
-        personalId: 1,
-        exercises: [
-          {
-            id: 2,
-            workoutId: 20,
-            exerciseId: 1,
-            sets: 4,
-            reps: '10',
-            order: 0,
-            tags: [],
-          },
-        ],
-      },
+      data: createdDetail,
     });
 
     const { createWorkout, isSaving } = useEditWorkout();
@@ -198,12 +189,7 @@ describe('useEditWorkout', () => {
 
     expect(isSaving.value).toBe(false);
     expect(toast.success).toHaveBeenCalledWith('Treino cadastrado com sucesso!');
-    expect(result).toEqual({
-      id: 20,
-      name: 'Treino C - Pernas',
-      description: 'Quadríceps e posterior',
-      _count: { exercises: 1, globals: 0 },
-    });
+    expect(result).toEqual(createdDetail);
   });
 
   it('deve exibir toast de erro e retornar null ao falhar ao criar treino', async () => {

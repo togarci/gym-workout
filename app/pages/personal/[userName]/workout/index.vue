@@ -7,10 +7,16 @@ definePageMeta({
   layout: 'personal',
 });
 
+const route = useRoute();
+const router = useRouter();
+
+const userName = computed(() => {
+  const param = route.params.userName;
+  return (Array.isArray(param) ? param[0] : param) || '';
+});
+
 const isLoading = ref(false);
 const workouts = ref<WorkoutListItem[]>([]);
-const isEditModalOpen = ref(false);
-const selectedWorkout = ref<WorkoutListItem | null>(null);
 
 const {
   searchQuery,
@@ -30,30 +36,12 @@ const emptyDescription = computed(() => {
     : 'Você ainda não possui treinos cadastrados no seu perfil.';
 });
 
-function handleOpenCreateModal() {
-  selectedWorkout.value = null;
-  isEditModalOpen.value = true;
+function handleOpenCreateWorkout() {
+  router.push(`/personal/${userName.value}/workout/new`);
 }
 
 function handleSelectWorkout(workout: WorkoutListItem) {
-  selectedWorkout.value = workout;
-  isEditModalOpen.value = true;
-}
-
-function handleWorkoutCreated(newWorkout: WorkoutListItem) {
-  workouts.value = [newWorkout, ...workouts.value];
-}
-
-function handleWorkoutUpdated(updatedWorkout: WorkoutListItem) {
-  workouts.value = workouts.value.map((workout) =>
-    workout.id === updatedWorkout.id ? updatedWorkout : workout
-  );
-  selectedWorkout.value = updatedWorkout;
-}
-
-function handleWorkoutDeleted(workoutId: number) {
-  workouts.value = workouts.value.filter((workout) => workout.id !== workoutId);
-  selectedWorkout.value = null;
+  router.push(`/personal/${userName.value}/workout/${workout.id}`);
 }
 
 async function fetchWorkouts() {
@@ -98,9 +86,9 @@ onMounted(async () => {
         <button
           type="button"
           aria-label="Novo treino"
-          data-testId="open-new-workout-modal"
+          data-testId="new-workout-button"
           class="rounded-2xl flex gap-0.5 items-center cursor-pointer bg-primary hover:bg-primary-hover transition-colors px-4 py-3 text-background font-bold text-xl"
-          @click="handleOpenCreateModal"
+          @click="handleOpenCreateWorkout"
         >
           + <FitSVG className="size-5 fill-background" />
         </button>
@@ -130,13 +118,5 @@ onMounted(async () => {
         />
       </template>
     </ListSection>
-
-    <EditWorkoutModal
-      v-model="isEditModalOpen"
-      :workout="selectedWorkout"
-      @created="handleWorkoutCreated"
-      @updated="handleWorkoutUpdated"
-      @deleted="handleWorkoutDeleted"
-    />
   </div>
 </template>

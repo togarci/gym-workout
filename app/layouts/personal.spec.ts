@@ -78,6 +78,19 @@ describe('PersonalLayout', () => {
     expect(studentsBtn.classes()).not.toContain('bg-primary');
   });
 
+  it('deve manter o item Treinos destacado nas sub-rotas /workout/new e /workout/:id', () => {
+    for (const path of ['/personal/togarci/workout/new', '/personal/togarci/workout/10']) {
+      routeMock.path = path;
+      const wrapper = mountLayout();
+
+      const studentsBtn = wrapper.find('[data-testId="nav-item-students"]');
+      const workoutsBtn = wrapper.find('[data-testId="nav-item-workouts"]');
+
+      expect(workoutsBtn.classes()).toContain('bg-primary');
+      expect(studentsBtn.classes()).not.toContain('bg-primary');
+    }
+  });
+
   it('deve navegar para /personal/togarci/exercise ao selecionar Exercícios na sidebar', async () => {
     const wrapper = mountLayout();
 

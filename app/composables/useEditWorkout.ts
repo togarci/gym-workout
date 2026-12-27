@@ -8,7 +8,6 @@ import {
   type CreateWorkoutPayload,
   type UpdateWorkoutPayload,
   type WorkoutDetail,
-  type WorkoutListItem,
 } from '~/services/workout';
 import { getExercises, type Exercise } from '~/services/exercise';
 
@@ -84,25 +83,15 @@ export function useEditWorkout() {
     }
   }
 
-  async function createWorkout(payload: CreateWorkoutPayload): Promise<WorkoutListItem | null> {
+  async function createWorkout(payload: CreateWorkoutPayload): Promise<WorkoutDetail | null> {
     if (isSaving.value) return null;
 
     isSaving.value = true;
     try {
       const response = await registerWorkout(payload);
 
-      const created: WorkoutListItem = {
-        id: response.data.id,
-        name: response.data.name,
-        description: response.data.description,
-        _count: {
-          exercises: response.data.exercises?.length ?? payload.exercises?.length ?? 0,
-          globals: 0,
-        },
-      };
-
       toast.success(response.message || 'Treino cadastrado com sucesso!');
-      return created;
+      return response.data;
     } catch (error: any) {
       toast.error(getErrorMessage(error, 'Não foi possível cadastrar o treino.'));
       return null;
@@ -112,27 +101,17 @@ export function useEditWorkout() {
   }
 
   async function saveWorkout(
-    workout: WorkoutListItem,
+    workoutId: number,
     payload: UpdateWorkoutPayload
-  ): Promise<WorkoutListItem | null> {
+  ): Promise<WorkoutDetail | null> {
     if (isSaving.value) return null;
 
     isSaving.value = true;
     try {
-      const response = await updateWorkout(workout.id, payload);
-
-      const updated: WorkoutListItem = {
-        id: response.data.id,
-        name: response.data.name,
-        description: response.data.description,
-        _count: {
-          exercises: response.data.exercises?.length ?? payload.exercises?.length ?? 0,
-          globals: workout._count?.globals ?? 0,
-        },
-      };
+      const response = await updateWorkout(workoutId, payload);
 
       toast.success(response.message || 'Treino atualizado com sucesso!');
-      return updated;
+      return response.data;
     } catch (error: any) {
       toast.error(getErrorMessage(error, 'Não foi possível atualizar o treino.'));
       return null;
