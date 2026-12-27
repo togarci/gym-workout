@@ -6,15 +6,22 @@ import MoonSVG from '~/components/share/SVG/MoonSVG.vue';
 
 const { isLight, toggleTheme } = useTheme();
 
-const actionLabel = computed(() =>
-  isLight.value ? 'Ativar modo escuro' : 'Ativar modo claro'
+withDefaults(
+  defineProps<{
+    isFixed?: boolean;
+  }>(),
+  {
+    isFixed: true,
+  }
 );
+
+const actionLabel = computed(() => (isLight.value ? 'Ativar modo escuro' : 'Ativar modo claro'));
 </script>
 
 <template>
   <div
     data-testId="theme-toggle-container"
-    class="fixed top-5 right-5 z-30"
+    :class="{ 'fixed top-5 right-5 z-30': isFixed, relative: !isFixed }"
   >
     <Tooltip
       :text="actionLabel"
@@ -25,7 +32,7 @@ const actionLabel = computed(() =>
         :aria-label="actionLabel"
         :aria-pressed="isLight"
         data-testId="theme-toggle-button"
-        class="p-3 rounded-2xl bg-surface border border-border hover:border-primary/50 flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110"
+        class="p-2 rounded-2xl bg-background hover:bg-surface border border-border hover:border-primary/50 flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110"
         @click="toggleTheme"
       >
         <span

@@ -31,23 +31,28 @@ onMounted(async () => {
 
 <template>
   <div class="flex px-5 pt-20 pb-10 md:py-10 min-h-screen items-center flex-col gap-8">
-    <ThemeToggle />
+    <div
+      class="flex w-full md:bg-surface md:border md:border-border md:p-6 max-w-desktop rounded-2xl justify-between items-center gap-4"
+    >
+      <h1 class="text-text-primary font-semibold text-3xl text-wrap line-clamp-1">Olá, {{ userName }} 🏋️‍♂️</h1>
 
-    <div class="flex w-full md:bg-surface md:border md:border-border md:p-6 max-w-desktop rounded-2xl justify-between items-center gap-4">
-      <h1 class="text-text-primary font-semibold text-3xl text-wrap line-clamp-1">
-        Olá, {{ userName }} 🏋️‍♂️
-      </h1>
-      <Button
-        variant="secondary"
-        size="sm"
-        data-testId="student-logout-button"
-        @click="logout"
-      >
-        Sair
-      </Button>
+      <div class="flex gap-3">
+        <ThemeToggle :isFixed="false" />
+
+        <Button
+          variant="primary"
+          size="sm"
+          data-testId="student-logout-button"
+          @click="logout"
+        >
+          Sair
+        </Button>
+      </div>
     </div>
 
-    <div class="flex-1 md:bg-surface md:border md:border-border md:p-6 rounded-2xl flex flex-col w-full max-w-desktop gap-5">
+    <div
+      class="flex-1 md:bg-surface md:border md:border-border md:p-6 rounded-2xl flex flex-col w-full max-w-desktop gap-5"
+    >
       <template v-if="workoutStore.isLoading">
         <SelectWorkoutSkeleton
           v-for="i in 3"

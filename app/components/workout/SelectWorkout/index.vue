@@ -23,8 +23,8 @@ const monthsTrainedLabel = computed(() => {
     class="rounded-2xl relative min-h-32 flex justify-start flex-col gap-4 p-5 transition-colors"
     :class="{
       'bg-surface/60 border border-secondary/40': isDone,
-      'bg-surface border-2 border-primary': isCurrent && !isDone,
-      'bg-surface border border-border hover:border-primary/50': !isCurrent && !isDone,
+      'bg-background border-2 border-primary': isCurrent && !isDone,
+      'bg-background border border-border hover:border-primary/50': !isCurrent && !isDone,
     }"
   >
     <span
