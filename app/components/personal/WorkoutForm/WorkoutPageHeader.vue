@@ -32,7 +32,7 @@ const emits = defineEmits<{
     <button
       type="button"
       data-testId="back-to-workouts-link"
-      class="inline-flex items-center gap-2 text-sm font-medium text-text-secondary hover:text-primary transition-colors w-fit cursor-pointer"
+      class="inline-flex bg-primary items-center gap-2 text-xs font-medium text-background px-3 py-1.5 rounded-2xl primary transition-colors w-fit cursor-pointer"
       @click="emits('back')"
     >
       <ArrowLeft className="size-4 fill-current" />
@@ -65,9 +65,7 @@ const emits = defineEmits<{
               <strong class="font-semibold text-primary">{{ workoutName }}</strong
               >?
             </p>
-            <span class="text-xs text-text-secondary">
-              Esta ação removerá o treino permanentemente.
-            </span>
+            <span class="text-xs text-text-secondary"> Esta ação removerá o treino permanentemente. </span>
           </template>
         </DeleteButton>
       </slot>

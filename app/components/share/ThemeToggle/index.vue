@@ -21,7 +21,7 @@ const actionLabel = computed(() => (isLight.value ? 'Ativar modo escuro' : 'Ativ
 <template>
   <div
     data-testId="theme-toggle-container"
-    :class="{ 'fixed top-5 right-5 z-30': isFixed, relative: !isFixed }"
+    :class="{ 'fixed top-10 right-10 z-30': isFixed, relative: !isFixed }"
   >
     <Tooltip
       :text="actionLabel"
@@ -32,7 +32,7 @@ const actionLabel = computed(() => (isLight.value ? 'Ativar modo escuro' : 'Ativ
         :aria-label="actionLabel"
         :aria-pressed="isLight"
         data-testId="theme-toggle-button"
-        class="p-2 rounded-2xl bg-background hover:bg-surface border border-border hover:border-primary/50 flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110"
+        class="p-2 rounded-2xl bg-surface hover:bg-background border border-border hover:border-primary/50 flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110"
         @click="toggleTheme"
       >
         <span
