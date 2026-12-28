@@ -58,7 +58,7 @@ describe('WorkoutForm', () => {
       },
     });
 
-  it('deve hidratar os campos e exercícios em modo edição', () => {
+  it('deve hidratar os campos e iniciar exercícios recolhidos em modo edição mostrando ordem, nome e botão de excluir', () => {
     const wrapper = mountForm();
 
     const nameInput = wrapper.find('input[name="workout-name"]');
@@ -67,9 +67,29 @@ describe('WorkoutForm', () => {
     expect((nameInput.element as HTMLInputElement).value).toBe('Treino A');
     expect((descInput.element as HTMLInputElement).value).toBe('Peito e tríceps');
     expect(wrapper.findAll('[data-testId="workout-exercise-row"]').length).toBe(2);
+    expect(wrapper.findAll('[data-testId="workout-exercise-content"]').length).toBe(0);
+    expect(wrapper.findAll('[data-testId="remove-exercise-button"]').length).toBe(2);
+    expect(wrapper.findAll('[data-testId="workout-exercise-title"]')[0]?.text()).toBe(
+      'Supino Reto (Peito)'
+    );
     expect(wrapper.find('[data-testId="submit-workout-form-button"]').text()).toBe(
       'Salvar alterações'
     );
+  });
+
+  it('deve expandir um exercício recolhido ao clicar no cabeçalho e iniciar novos exercícios expandidos', async () => {
+    const wrapper = mountForm();
+
+    expect(wrapper.findAll('[data-testId="workout-exercise-content"]').length).toBe(0);
+
+    await wrapper.findAll('[data-testId="toggle-exercise-expand"]')[0]?.trigger('click');
+    expect(wrapper.findAll('[data-testId="workout-exercise-content"]').length).toBe(1);
+
+    await wrapper.find('[data-testId="add-exercise-row-button"]').trigger('click');
+    const rows = wrapper.findAll('[data-testId="workout-exercise-row"]');
+    expect(rows.length).toBe(3);
+    expect(rows[0]?.find('[data-testId="workout-exercise-content"]').exists()).toBe(true);
+    expect(rows[0]?.find('[data-testId="workout-exercise-title"]').text()).toBe('Novo exercício');
   });
 
   it('deve exibir EmptyState em modo criação sem exercícios', () => {
@@ -91,6 +111,8 @@ describe('WorkoutForm', () => {
     const removeButtons = wrapper.findAll('[data-testId="remove-exercise-button"]');
     await removeButtons[0]?.trigger('click');
     expect(wrapper.findAll('[data-testId="workout-exercise-row"]').length).toBe(2);
+
+    await wrapper.findAll('[data-testId="toggle-exercise-expand"]')[0]?.trigger('click');
 
     const moveDownButtons = wrapper.findAll('[data-testId="move-exercise-down-button"]');
     await moveDownButtons[0]?.trigger('click');

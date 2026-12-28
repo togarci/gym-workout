@@ -91,6 +91,8 @@ function hydrateForm(detail: WorkoutDetail | null | undefined) {
     restTime: item.restTime !== null && item.restTime !== undefined ? String(item.restTime) : '',
     observation: item.observation || '',
     tags: item.tags || [],
+    initialExpanded: false,
+    fallbackName: item.exercise?.name,
   }));
 }
 
@@ -112,6 +114,7 @@ function addExerciseRow() {
       restTime: '60',
       observation: '',
       tags: [],
+      initialExpanded: true,
     },
     ...form.exercises,
   ];
@@ -215,6 +218,7 @@ function submit() {
           :index="index"
           :total="form.exercises.length"
           :exerciseOptions="exerciseOptions"
+          :defaultExpanded="exerciseItem.initialExpanded"
           :errors="hasSubmitted ? validationErrors.exercises[index] : undefined"
           @remove="removeExerciseRow(index)"
           @moveUp="moveExerciseRow(index, -1)"

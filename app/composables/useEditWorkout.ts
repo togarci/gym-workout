@@ -15,6 +15,18 @@ function getErrorMessage(error: any, fallback: string) {
   return error?.response?.data?.message || error?.data?.message || error?.message || fallback;
 }
 
+function notifySuccess(message: string) {
+  if (import.meta.client) {
+    toast.success(message);
+  }
+}
+
+function notifyError(message: string) {
+  if (import.meta.client) {
+    toast.error(message);
+  }
+}
+
 export function useEditWorkout() {
   const isLoading = ref(false);
   const isSaving = ref(false);
@@ -76,7 +88,7 @@ export function useEditWorkout() {
       console.error('Error loading workout details:', error);
       const message = getErrorMessage(error, 'Não foi possível carregar os dados do treino.');
       loadError.value = message;
-      toast.error(message);
+      notifyError(message);
       return null;
     } finally {
       isLoading.value = false;
@@ -90,10 +102,10 @@ export function useEditWorkout() {
     try {
       const response = await registerWorkout(payload);
 
-      toast.success(response.message || 'Treino cadastrado com sucesso!');
+      notifySuccess(response.message || 'Treino cadastrado com sucesso!');
       return response.data;
     } catch (error: any) {
-      toast.error(getErrorMessage(error, 'Não foi possível cadastrar o treino.'));
+      notifyError(getErrorMessage(error, 'Não foi possível cadastrar o treino.'));
       return null;
     } finally {
       isSaving.value = false;
@@ -110,10 +122,10 @@ export function useEditWorkout() {
     try {
       const response = await updateWorkout(workoutId, payload);
 
-      toast.success(response.message || 'Treino atualizado com sucesso!');
+      notifySuccess(response.message || 'Treino atualizado com sucesso!');
       return response.data;
     } catch (error: any) {
-      toast.error(getErrorMessage(error, 'Não foi possível atualizar o treino.'));
+      notifyError(getErrorMessage(error, 'Não foi possível atualizar o treino.'));
       return null;
     } finally {
       isSaving.value = false;
@@ -126,10 +138,10 @@ export function useEditWorkout() {
     isDeleting.value = true;
     try {
       const response = await deleteWorkout(workoutId);
-      toast.success(response.message || 'Treino deletado com sucesso!');
+      notifySuccess(response.message || 'Treino deletado com sucesso!');
       return true;
     } catch (error: any) {
-      toast.error(getErrorMessage(error, 'Não foi possível deletar o treino.'));
+      notifyError(getErrorMessage(error, 'Não foi possível deletar o treino.'));
       return false;
     } finally {
       isDeleting.value = false;

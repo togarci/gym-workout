@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useEditWorkout } from '~/composables/useEditWorkout';
 import type { UpdateWorkoutPayload, WorkoutDetail } from '~/services/workout';
 
@@ -47,17 +47,21 @@ async function fetchWorkoutData(id: number) {
   workoutDetail.value = detail;
 }
 
-watch(
-  workoutId,
-  async (id) => {
-    workoutDetail.value = null;
-    resetLoadError();
+async function syncWorkout(id: number | null) {
+  workoutDetail.value = null;
+  resetLoadError();
 
-    if (!id) return;
-    await fetchWorkoutData(id);
-  },
-  { immediate: true }
-);
+  if (!id) return;
+  await fetchWorkoutData(id);
+}
+
+onMounted(async () => {
+  await syncWorkout(workoutId.value);
+});
+
+watch(workoutId, async (id) => {
+  await syncWorkout(id);
+});
 
 async function handleSaveWorkout(payload: UpdateWorkoutPayload) {
   if (!workoutId.value) return;
@@ -80,52 +84,16 @@ async function handleDeleteWorkout() {
 
 <template>
   <div class="flex flex-col w-full gap-6">
-    <section
-      data-testId="edit-workout-header"
-      class="bg-surface p-6 rounded-2xl border border-border flex flex-col gap-4"
-    >
-      <button
-        type="button"
-        data-testId="back-to-workouts-link"
-        class="inline-flex items-center gap-2 text-sm font-medium text-text-secondary hover:text-primary transition-colors w-fit cursor-pointer"
-        @click="goBackToList"
-      >
-        <ArrowLeft className="size-4 fill-current" />
-        Voltar para treinos
-      </button>
-
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex flex-col gap-1 min-w-0">
-          <h1 class="text-text-primary font-semibold text-3xl text-wrap line-clamp-1">
-            Editar Treino
-          </h1>
-          <p class="text-text-secondary text-base">
-            {{ workoutDetail?.name || 'Atualize as informações e os exercícios do treino.' }}
-          </p>
-        </div>
-
-        <DeleteButton
-          v-if="workoutDetail"
-          testId="delete-workout-button"
-          ariaLabel="Excluir treino"
-          size="md"
-          confirmTitle="Excluir Treino"
-          :disabled="isDeleting || isSaving"
-          @confirm="handleDeleteWorkout"
-        >
-          <template #confirm-content>
-            <p class="text-base text-text-primary leading-relaxed">
-              Deseja realmente excluir o treino
-              <strong class="font-semibold text-primary">{{ workoutDetail.name }}</strong
-              >?
-            </p>
-            <span class="text-xs text-text-secondary">
-              Esta ação removerá o treino permanentemente.
-            </span>
-          </template>
-        </DeleteButton>
-      </div>
-    </section>
+    <WorkoutPageHeader
+      title="Editar Treino"
+      :subtitle="workoutDetail?.name || 'Atualize as informações e os exercícios do treino.'"
+      testId="edit-workout-header"
+      :showDelete="Boolean(workoutDetail)"
+      :workoutName="workoutDetail?.name"
+      :deleteDisabled="isDeleting || isSaving"
+      @back="goBackToList"
+      @delete="handleDeleteWorkout"
+    />
 
     <section
       v-if="!workoutId"
@@ -141,7 +109,7 @@ async function handleDeleteWorkout() {
       />
     </section>
 
-    <WorkoutFormSkeleton v-else-if="isLoading" />
+    <WorkoutFormSkeleton v-else-if="isLoading || (!workoutDetail && !loadError)" />
 
     <section
       v-else-if="loadError"
