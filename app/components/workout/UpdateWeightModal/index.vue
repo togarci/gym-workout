@@ -1,10 +1,11 @@
 <script lang="ts" setup>
-import { computed, reactive, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { toast } from 'vue3-toastify';
 import {
   updateWorkoutExerciseWeight,
   type StudentWorkoutExercise,
 } from '~/services/workout';
+import { getApiErrorMessage } from '~/utils/error';
 import {
   hasUpdateWeightFormErrors,
   validateUpdateWeightForm,
@@ -16,7 +17,7 @@ const props = defineProps<{
 }>();
 
 const emits = defineEmits<{
-  (e: 'updated', exerciseId: number, weight: string | null): void;
+  updated: [exerciseId: number, weight: string | null];
 }>();
 
 const isOpen = defineModel<boolean>({ default: false });
@@ -24,11 +25,9 @@ const isOpen = defineModel<boolean>({ default: false });
 const isSaving = ref(false);
 const hasSubmitted = ref(false);
 
-const form = reactive<UpdateWeightFormValues>({
-  weight: '',
-});
+const weight = ref('');
 
-const validationErrors = computed(() => validateUpdateWeightForm(form));
+const validationErrors = computed(() => validateUpdateWeightForm({ weight: weight.value }));
 const hasValidationErrors = computed(() => hasUpdateWeightFormErrors(validationErrors.value));
 
 const isSubmitDisabled = computed(() => isSaving.value || hasValidationErrors.value || !props.exercise);
@@ -37,12 +36,12 @@ watch(
   [isOpen, () => props.exercise],
   ([open, exercise]) => {
     if (!open) {
-      form.weight = '';
+      weight.value = '';
       hasSubmitted.value = false;
       return;
     }
 
-    form.weight = exercise?.weight ?? '';
+    weight.value = exercise?.weight ?? '';
     hasSubmitted.value = false;
   },
   { immediate: true }
@@ -54,7 +53,7 @@ async function submit() {
 
   isSaving.value = true;
   try {
-    const trimmedWeight = form.weight.trim() || null;
+    const trimmedWeight = weight.value.trim() || null;
 
     const response = await updateWorkoutExerciseWeight({
       id: props.exercise.id,
@@ -64,9 +63,8 @@ async function submit() {
     toast.success(response?.message || 'Peso atualizado com sucesso!');
     emits('updated', props.exercise.id, trimmedWeight);
     isOpen.value = false;
-  } catch (error: any) {
-    const message = error?.response?.data?.message || error?.data?.message || error?.message;
-    toast.error(message || 'Não foi possível atualizar o peso.');
+  } catch (error: unknown) {
+    toast.error(getApiErrorMessage(error, 'Não foi possível atualizar o peso.'));
   } finally {
     isSaving.value = false;
   }
@@ -85,12 +83,12 @@ async function submit() {
       @submit.prevent="submit"
     >
       <Input
-        v-model="form.weight"
+        v-model="weight"
         type="text"
         name="exercise-weight"
         label="Carga (kg)"
         placeholder="Ex: 45"
-        :error="hasSubmitted || form.weight.length > 0 ? validationErrors.weight : undefined"
+        :error="hasSubmitted || weight.length > 0 ? validationErrors.weight : undefined"
       />
 
       <div class="flex w-full gap-2 pt-2">

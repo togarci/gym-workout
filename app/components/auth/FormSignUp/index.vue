@@ -2,6 +2,7 @@
 import { computed, reactive, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 import { registerUser } from '~/services/user';
+import { getApiErrorMessage, getApiErrorStatus } from '~/utils/error';
 import {
   hasSignUpFormErrors,
   validateSignUpForm,
@@ -59,15 +60,12 @@ async function submitSignUp() {
     toast.success('Cadastro realizado com sucesso!');
     clearForm();
     router.push('/auth/signIn');
-  } catch (error: any) {
-    const status = error?.response?.status ?? error?.statusCode;
-    const message =
-      error?.response?.data?.message || error?.data?.message || error?.message;
-
+  } catch (error: unknown) {
+    const status = getApiErrorStatus(error);
     toast.error(
       status === 409
         ? 'Já existe um usuário com este nome de usuário ou e-mail.'
-        : message || 'Não foi possível realizar o cadastro.',
+        : getApiErrorMessage(error, 'Não foi possível realizar o cadastro.')
     );
   } finally {
     isLoading.value = false;

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { computed } from 'vue';
 import type { StudentWorkoutExercise } from '~/services/workout';
 
 const props = defineProps<{
@@ -6,11 +7,13 @@ const props = defineProps<{
 }>();
 
 const emits = defineEmits<{
-  (e: 'openObs', exercise: StudentWorkoutExercise): void;
-  (e: 'openWeight', exercise: StudentWorkoutExercise): void;
+  openObs: [exercise: StudentWorkoutExercise];
+  openWeight: [exercise: StudentWorkoutExercise];
 }>();
 
 const isChecked = defineModel<boolean>({ default: false });
+
+const uniqueTags = computed(() => Array.from(new Set(props.exercise.tags ?? [])));
 
 function toggleCheck() {
   isChecked.value = !isChecked.value;
@@ -71,12 +74,12 @@ function toggleCheck() {
       </div>
 
       <div
-        v-if="props.exercise.tags && props.exercise.tags.length > 0"
+        v-if="uniqueTags.length > 0"
         data-testId="item-tags"
         class="flex items-center gap-1.5 flex-wrap"
       >
         <span
-          v-for="tag in props.exercise.tags"
+          v-for="tag in uniqueTags"
           :key="tag"
           class="text-xs font-semibold px-2.5 py-1 rounded-full bg-surface-elevated text-text-secondary border border-border"
         >

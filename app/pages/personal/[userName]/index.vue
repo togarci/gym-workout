@@ -1,11 +1,12 @@
 <script lang="ts" setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, shallowRef, computed, onMounted } from 'vue';
 import { getPersonalTeam } from '~/services/personal';
 import { useSearchFilter } from '~/composables/useSearchFilter';
+import { getApiErrorMessage } from '~/utils/error';
 import type {
   PersonalStudentMock,
   PersonalStudentWorkoutItem,
-} from '~/states/mockPersonalStudents';
+} from '~/types/student';
 
 definePageMeta({
   layout: 'personal',
@@ -19,7 +20,8 @@ const userName = computed(() => {
 });
 
 const isLoading = ref(false);
-const students = ref<PersonalStudentMock[]>([]);
+const loadError = ref<string | null>(null);
+const students = shallowRef<PersonalStudentMock[]>([]);
 const isStudentModalOpen = ref(false);
 const isNewStudentModalOpen = ref(false);
 const selectedStudent = ref<PersonalStudentMock | null>(null);
@@ -98,6 +100,7 @@ function handleWorkoutsAssigned(newWorkouts: PersonalStudentWorkoutItem[]) {
 
 async function fetchTeam() {
   isLoading.value = true;
+  loadError.value = null;
   try {
     const response = await getPersonalTeam();
     students.value = (response.data || []).map((member) => {
@@ -121,8 +124,9 @@ async function fetchTeam() {
         workouts,
       };
     });
-  } catch (err) {
+  } catch (err: unknown) {
     console.error('Error fetching personal team:', err);
+    loadError.value = getApiErrorMessage(err, 'Não foi possível carregar os alunos.');
     students.value = [];
   } finally {
     isLoading.value = false;
@@ -173,7 +177,7 @@ onMounted(async () => {
       listTestId="students-list"
       emptyTestId="students-empty-state"
       emptyActionTestId="clear-search-button"
-      @clearSearch="clearSearch"
+      @clear-search="clearSearch"
     >
       <template #default="{ item }">
         <StudentCard
@@ -186,8 +190,8 @@ onMounted(async () => {
     <StudentDetailsModal
       v-model="isStudentModalOpen"
       :student="selectedStudent"
-      @workoutDeleted="handleWorkoutDeleted"
-      @workoutsAssigned="handleWorkoutsAssigned"
+      @workout-deleted="handleWorkoutDeleted"
+      @workouts-assigned="handleWorkoutsAssigned"
     />
 
     <NewStudentModal

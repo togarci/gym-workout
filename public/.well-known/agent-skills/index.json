@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "gym-workout-api",
+      "type": "skill-md",
+      "description": "Documentação operacional das rotas reais da API do Gym Workout (autenticação por cookie HttpOnly, cadastro de personal, gestão de treinos e exercícios).",
+      "url": "/.well-known/agent-skills/gym-workout-api/SKILL.md",
+      "digest": "sha256:5cd3af786e311e95498ced325974f4f8a58170f932cebfd2dfd1a2efab844741"
+    }
+  ]
+}

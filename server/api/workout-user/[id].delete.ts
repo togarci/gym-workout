@@ -1,16 +1,26 @@
-import { PrismaClient } from '@/generated/prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { idParamSchema } from '#shared/schemas/common';
 import { getAuthenticatedPersonalId } from '~~/server/utils/auth';
-import { getParamId } from '~~/server/utils/params';
+import { handleApiError } from '~~/server/utils/errors';
+import { usePrisma } from '~~/server/utils/prisma';
+import { validateParams } from '~~/server/utils/validate';
 
-const config = useRuntimeConfig();
-
-const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) });
-const prisma = new PrismaClient({ adapter });
+defineRouteMeta({
+  openAPI: {
+    tags: ['WorkoutUser'],
+    summary: 'Desvincular treino de aluno',
+    description: 'Remove o vínculo entre um treino e um aluno (apenas personal).',
+    responses: {
+      200: { description: 'Treino desvinculado com sucesso' },
+      403: { description: 'Sem permissão' },
+      404: { description: 'Vínculo não encontrado' },
+    },
+  },
+});
 
 export default defineEventHandler(async (event) => {
   try {
-    const id = getParamId(event, 'O ID do vínculo do treino é obrigatório.');
+    const prisma = usePrisma(event);
+    const { id } = await validateParams(event, idParamSchema);
 
     const personalId = await getAuthenticatedPersonalId(
       event,
@@ -56,14 +66,7 @@ export default defineEventHandler(async (event) => {
       statusCode: 200,
       message: 'Treino desvinculado do aluno com sucesso.',
     };
-  } catch (error: any) {
-    if (error.statusCode) throw error;
-
-    console.error('Error deleting workout-user relation:', error);
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Internal Server Error',
-      message: 'Erro interno ao desvincular o treino do aluno.',
-    });
+  } catch (error: unknown) {
+    handleApiError(error, 'Erro interno ao desvincular o treino do aluno.');
   }
 });

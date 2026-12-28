@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 
-const { type = 'text' } = defineProps<{
+const { type = 'text', name } = defineProps<{
   label?: string;
   name?: string;
   placeholder?: string;
@@ -9,8 +9,9 @@ const { type = 'text' } = defineProps<{
   type?: HTMLInputElement['type'];
 }>();
 
-const model = defineModel<any>();
+const model = defineModel<string | number | null>();
 
+const fieldId = computed(() => name?.replaceAll(' ', '-'));
 const showPassword = ref(false);
 
 const inputType = computed(() => {
@@ -26,7 +27,7 @@ const inputType = computed(() => {
     <label
       class="font-semibold text-lg px-1 text-text-primary"
       v-if="label"
-      :for="name?.replaceAll(' ', '-')"
+      :for="fieldId"
       >{{ label }}</label
     >
     <div
@@ -34,7 +35,7 @@ const inputType = computed(() => {
       :class="{ 'border-error focus-within:border-error': error, 'border-border': !error }"
     >
       <input
-        :id="name?.replaceAll(' ', '-')"
+        :id="fieldId"
         :type="inputType"
         :name="name"
         v-model="model"

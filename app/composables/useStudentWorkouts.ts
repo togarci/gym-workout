@@ -1,15 +1,9 @@
 import { ref } from 'vue';
 import { toast } from 'vue3-toastify';
 import { deleteWorkoutUser, setWorkoutUser } from '~/services/personal';
-import type { PersonalStudentWorkoutItem } from '~/states/mockPersonalStudents';
-
-function getErrorMessage(error: any, fallback: string) {
-  return error?.response?.data?.message || error?.data?.message || error?.message || fallback;
-}
-
-export function getWorkoutRelationId(workout: PersonalStudentWorkoutItem) {
-  return workout.workoutUserId ?? workout.id;
-}
+import type { PersonalStudentWorkoutItem } from '~/types/student';
+import { getApiErrorMessage } from '~/utils/error';
+import { getWorkoutRelationId } from '~/utils/workout';
 
 export function useStudentWorkouts() {
   const isSavingWorkouts = ref(false);
@@ -35,8 +29,8 @@ export function useStudentWorkouts() {
 
       toast.success(response?.message || 'Treinos vinculados ao aluno com sucesso.');
       return createdWorkouts;
-    } catch (error: any) {
-      toast.error(getErrorMessage(error, 'Erro ao vincular os treinos ao aluno.'));
+    } catch (error: unknown) {
+      toast.error(getApiErrorMessage(error, 'Erro ao vincular os treinos ao aluno.'));
       return null;
     } finally {
       isSavingWorkouts.value = false;
@@ -52,8 +46,8 @@ export function useStudentWorkouts() {
       const response = await deleteWorkoutUser(relationId);
       toast.success(response?.message || 'Treino desvinculado do aluno com sucesso.');
       return relationId;
-    } catch (error: any) {
-      toast.error(getErrorMessage(error, 'Erro ao desvincular o treino do aluno.'));
+    } catch (error: unknown) {
+      toast.error(getApiErrorMessage(error, 'Erro ao desvincular o treino do aluno.'));
       return null;
     } finally {
       deletingWorkoutId.value = null;

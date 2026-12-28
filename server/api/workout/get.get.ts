@@ -1,14 +1,34 @@
-import { PrismaClient } from '@/generated/prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
 import { getAuthenticatedPersonalId } from '~~/server/utils/auth';
+import { handleApiError } from '~~/server/utils/errors';
+import { usePrisma } from '~~/server/utils/prisma';
 
-const config = useRuntimeConfig();
+defineRouteMeta({
+  openAPI: {
+    tags: ['Workout'],
+    summary: 'Listar treinos',
+    description: 'Lista treinos criados pelo personal ou atribuídos ao aluno autenticado.',
+    responses: {
+      200: { description: 'Lista de treinos' },
+      401: { description: 'Não autenticado' },
+    },
+  },
+});
 
-const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) } as any);
-const prisma = new PrismaClient({ adapter });
+interface WorkoutListResponseItem {
+  id: number;
+  name: string;
+  description?: string | null;
+  assignedAt?: Date;
+  monthsSinceAssigned?: number;
+  _count?: {
+    exercises: number;
+    globals: number;
+  };
+}
 
 export default defineEventHandler(async (event) => {
   try {
+    const prisma = usePrisma(event);
     const user = event.context.user;
 
     if (!user) {
@@ -20,17 +40,7 @@ export default defineEventHandler(async (event) => {
     }
 
     const roleName = user.role?.name;
-    let workouts: {
-      id: number;
-      name: string;
-      description?: string | null;
-      assignedAt?: Date;
-      monthsSinceAssigned?: number;
-      _count?: {
-        exercises: number;
-        globals: number;
-      };
-    }[] = [];
+    let workouts: WorkoutListResponseItem[] = [];
 
     if (roleName === 'personal') {
       const personalId = await getAuthenticatedPersonalId(
@@ -58,9 +68,12 @@ export default defineEventHandler(async (event) => {
         },
       });
     } else {
-      const globalProfile = await prisma.global.findUnique({
-        where: { userId: user.id },
-      });
+      const globalProfile =
+        user.global ??
+        (await prisma.global.findUnique({
+          where: { userId: user.id },
+          select: { id: true, personalId: true },
+        }));
 
       if (!globalProfile) {
         throw createError({
@@ -114,24 +127,11 @@ export default defineEventHandler(async (event) => {
       });
     }
 
-    if (!workouts || workouts.length === 0) {
-      throw createError({
-        statusCode: 404,
-        statusMessage: 'Workouts not found',
-      });
-    }
-
     return {
       statusCode: 200,
       data: workouts,
     };
-  } catch (error: any) {
-    if (error.statusCode) throw error;
-
-    console.error('Error fetching workouts:', error);
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Internal server error while fetching workouts.',
-    });
+  } catch (error: unknown) {
+    handleApiError(error, 'Erro interno ao buscar treinos.');
   }
 });

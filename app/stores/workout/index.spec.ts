@@ -34,7 +34,7 @@ describe('useWorkoutStore', () => {
       
       await fetchPromise;
       
-      expect(workoutService.getWorkouts).toHaveBeenCalledWith(undefined);
+      expect(workoutService.getWorkouts).toHaveBeenCalledWith();
       expect(store.workouts).toEqual(mockWorkouts);
       expect(store.isLoading).toBe(false);
       expect(store.error).toBeNull();
@@ -45,9 +45,9 @@ describe('useWorkoutStore', () => {
       vi.mocked(workoutService.getWorkouts).mockResolvedValue({ data: mockWorkouts as any, statusCode: 200, message: 'Success' });
 
       const store = useWorkoutStore();
-      await store.fetchWorkouts('john_doe');
+      await store.fetchWorkouts();
       
-      expect(workoutService.getWorkouts).toHaveBeenCalledWith('john_doe');
+      expect(workoutService.getWorkouts).toHaveBeenCalledWith();
       expect(store.workouts).toEqual(mockWorkouts);
     });
 

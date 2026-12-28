@@ -1,13 +1,23 @@
-import { PrismaClient } from '@/generated/prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { setWorkoutUserSchema } from '#shared/schemas/workout-user';
 import { getAuthenticatedPersonalId } from '~~/server/utils/auth';
-import { isValidIdList, isValidPositiveId, parseValidDate } from '~~/server/utils/validation';
-import type { SetWorkoutUserBody } from '~~/server/types';
+import { handleApiError } from '~~/server/utils/errors';
+import { usePrisma } from '~~/server/utils/prisma';
+import { validateBody } from '~~/server/utils/validate';
 
-const config = useRuntimeConfig();
-
-const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) });
-const prisma = new PrismaClient({ adapter });
+defineRouteMeta({
+  openAPI: {
+    tags: ['WorkoutUser'],
+    summary: 'Vincular treinos a aluno',
+    description: 'Associa um ou mais treinos do personal a um aluno (global).',
+    responses: {
+      201: { description: 'Treinos vinculados com sucesso' },
+      400: { description: 'Dados inválidos' },
+      403: { description: 'Sem permissão' },
+      404: { description: 'Treino ou aluno não encontrado' },
+      409: { description: 'Treino já vinculado ao aluno' },
+    },
+  },
+});
 
 function validateWorkoutsAndGlobalOwnership(
   workouts: Array<{ id: number; personalId: number | null }>,
@@ -48,52 +58,30 @@ function validateWorkoutsAndGlobalOwnership(
   }
 }
 
-function getDefaultEndingAt(): Date {
-  const date = new Date();
-  date.setMonth(date.getMonth() + 3);
-  return date;
-}
-
 export default defineEventHandler(async (event) => {
   try {
-    const personalId = await getAuthenticatedPersonalId(event, 'Apenas personais podem vincular treinos a alunos.');
+    const prisma = usePrisma(event);
+    const personalId = await getAuthenticatedPersonalId(
+      event,
+      'Apenas personais podem vincular treinos a alunos.'
+    );
 
-    const body = await readBody<SetWorkoutUserBody>(event);
-    const rawWorkoutIds = body?.workoutIds ?? body?.workoutId;
-    const globalId = Number(body?.globalId);
-    const hasEndingAt =
-      body?.endingAt !== undefined &&
-      body?.endingAt !== null &&
-      !(typeof body.endingAt === 'string' && body.endingAt.trim() === '');
-    const endingAt = hasEndingAt ? parseValidDate(body.endingAt) : getDefaultEndingAt();
-
-    const workoutIdsArray = Array.isArray(rawWorkoutIds)
-      ? Array.from(new Set(rawWorkoutIds.map((id) => Number(id))))
-      : [];
-
-    if (!isValidIdList(workoutIdsArray) || !isValidPositiveId(globalId) || !endingAt) {
-      throw createError({
-        statusCode: 400,
-        statusMessage: 'Bad Request',
-        message:
-          'Os campos `workoutIds` (lista não vazia) e `globalId` são obrigatórios, e `endingAt` (quando informado) deve ser uma data válida acima de 3 dias a partir de hoje.',
-      });
-    }
+    const { globalId, workoutIds, endingAt } = await validateBody(event, setWorkoutUserSchema);
 
     const [workouts, global] = await Promise.all([
       prisma.workout.findMany({
-        where: { id: { in: workoutIdsArray } },
+        where: { id: { in: workoutIds } },
         select: { id: true, personalId: true },
       }),
       prisma.global.findUnique({ where: { id: globalId } }),
     ]);
 
-    validateWorkoutsAndGlobalOwnership(workouts, workoutIdsArray.length, global, personalId);
+    validateWorkoutsAndGlobalOwnership(workouts, workoutIds.length, global, personalId);
 
     const existingRelations = await prisma.globalWorkout.findMany({
       where: {
         globalId,
-        workoutId: { in: workoutIdsArray },
+        workoutId: { in: workoutIds },
       },
       select: {
         workoutId: true,
@@ -104,19 +92,21 @@ export default defineEventHandler(async (event) => {
     });
 
     if (existingRelations.length > 0) {
-      const names = existingRelations.map((rel) => rel.workout.name).join(', ');
+      const existingNames = existingRelations.map((rel) => rel.workout.name);
+      const names = existingNames.join(', ');
       throw createError({
         statusCode: 409,
         statusMessage: 'Conflict',
         message:
-          existingRelations.length === 1
+          existingNames.length === 1
             ? `O treino "${names}" já está vinculado a este aluno.`
             : `Os treinos (${names}) já estão vinculados a este aluno.`,
+        data: { code: 'WORKOUT_ALREADY_ASSIGNED', existingWorkouts: existingNames },
       });
     }
 
     const globalWorkouts = await prisma.$transaction(
-      workoutIdsArray.map((workoutId) =>
+      workoutIds.map((workoutId) =>
         prisma.globalWorkout.create({
           data: {
             workoutId,
@@ -131,6 +121,8 @@ export default defineEventHandler(async (event) => {
       )
     );
 
+    setResponseStatus(event, 201);
+
     return {
       statusCode: 201,
       data: globalWorkouts,
@@ -139,22 +131,9 @@ export default defineEventHandler(async (event) => {
           ? 'Treino vinculado ao aluno com sucesso.'
           : 'Treinos vinculados ao aluno com sucesso.',
     };
-  } catch (error: any) {
-    if (error.statusCode) throw error;
-
-    if (error.code === 'P2002') {
-      throw createError({
-        statusCode: 409,
-        statusMessage: 'Conflict',
-        message: 'Um ou mais treinos já estão vinculados a este aluno.',
-      });
-    }
-
-    console.error('Error assigning workouts to global user:', error);
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Internal Server Error',
-      message: 'Erro interno ao vincular os treinos ao aluno.',
+  } catch (error: unknown) {
+    handleApiError(error, 'Erro interno ao vincular os treinos ao aluno.', {
+      conflictMessage: 'Um ou mais treinos já estão vinculados a este aluno.',
     });
   }
 });

@@ -1,6 +1,5 @@
-import * as Yup from 'yup';
-import { ValidationError } from 'yup';
-import type { EditableWorkoutExercise, ExerciseRowErrors } from './WorkoutExerciseRow.vue';
+import { z } from 'zod';
+import type { EditableWorkoutExercise, ExerciseRowErrors } from '~/types/workout-form';
 
 export interface WorkoutFormValues {
   name: string;
@@ -14,81 +13,82 @@ export interface WorkoutFormErrors {
   exercises: Record<number, ExerciseRowErrors>;
 }
 
-const workoutExerciseSchema = Yup.object({
-  exerciseId: Yup.number()
-    .transform((value, originalValue) =>
-      originalValue === '' || originalValue === null || originalValue === undefined
-        ? undefined
-        : Number(originalValue)
-    )
-    .typeError('Selecione um exercício')
-    .required('Selecione um exercício'),
-  sets: Yup.number()
-    .transform((value, originalValue) =>
-      originalValue === '' || originalValue === null || originalValue === undefined
-        ? undefined
-        : Number(originalValue)
-    )
-    .typeError('Informe um número válido')
-    .integer('Informe um número inteiro')
-    .min(1, 'Mínimo de 1 série')
-    .required('Séries são obrigatórias'),
-  reps: Yup.string().trim().required('Repetições são obrigatórias'),
-  restTime: Yup.number()
-    .transform((value, originalValue) =>
-      originalValue === '' || originalValue === null || originalValue === undefined
-        ? null
-        : Number(originalValue)
-    )
-    .nullable()
-    .min(0, 'Descanso inválido'),
-  observation: Yup.string().trim().nullable(),
+const workoutExerciseFormSchema = z.object({
+  exerciseId: z
+    .union([z.number(), z.string()])
+    .refine(
+      (value) => value !== '' && !Number.isNaN(Number(value)) && Number(value) > 0,
+      'Selecione um exercício'
+    ),
+  sets: z
+    .union([z.number(), z.string()])
+    .refine((value) => value !== '', 'Séries são obrigatórias')
+    .refine((value) => !Number.isNaN(Number(value)), 'Informe um número válido')
+    .refine((value) => Number.isInteger(Number(value)), 'Informe um número inteiro')
+    .refine((value) => Number(value) >= 1, 'Mínimo de 1 série'),
+  reps: z.string().trim().min(1, 'Repetições são obrigatórias'),
+  restTime: z
+    .union([z.number(), z.string(), z.null(), z.undefined()])
+    .refine((value) => {
+      if (value === '' || value === null || value === undefined) return true;
+      const num = Number(value);
+      return !Number.isNaN(num) && num >= 0;
+    }, 'Descanso inválido'),
+  observation: z.string().trim().nullable().optional(),
 });
 
-const workoutFormSchema = Yup.object({
-  name: Yup.string()
+const workoutFormSchema = z.object({
+  name: z
+    .string()
     .trim()
-    .min(2, 'O nome do treino deve ter no mínimo 2 caracteres')
-    .required('Nome do treino é obrigatório'),
-  description: Yup.string().trim().nullable(),
-  exercises: Yup.array().of(workoutExerciseSchema).default([]),
+    .min(1, 'Nome do treino é obrigatório')
+    .min(2, 'O nome do treino deve ter no mínimo 2 caracteres'),
+  description: z.string().trim().nullable().optional(),
+  exercises: z.array(workoutExerciseFormSchema).default([]),
 });
 
 export function validateWorkoutForm(form: WorkoutFormValues): WorkoutFormErrors {
   const result: WorkoutFormErrors = { exercises: {} };
+  const parsed = workoutFormSchema.safeParse(form);
+  if (parsed.success) return result;
 
-  try {
-    workoutFormSchema.validateSync(form, { abortEarly: false });
-    return result;
-  } catch (error) {
-    if (!(error instanceof ValidationError)) return result;
+  for (const issue of parsed.error.issues) {
+    const [root, index, field] = issue.path;
 
-    error.inner.forEach((item) => {
-      if (!item.path) return;
+    if (root === 'name' && !result.name) {
+      result.name = issue.message;
+      continue;
+    }
 
-      if (item.path === 'name' && !result.name) {
-        result.name = item.message;
-        return;
+    if (root === 'description' && !result.description) {
+      result.description = issue.message;
+      continue;
+    }
+
+    if (root === 'exercises' && typeof index === 'number' && typeof field === 'string') {
+      const exerciseField = field as keyof ExerciseRowErrors;
+      if (!result.exercises[index]) result.exercises[index] = {};
+      if (!result.exercises[index][exerciseField]) {
+        result.exercises[index][exerciseField] = issue.message;
       }
-
-      if (item.path === 'description' && !result.description) {
-        result.description = item.message;
-        return;
-      }
-
-      const match = item.path.match(/^exercises\[(\d+)\]\.(\w+)$/);
-      if (match) {
-        const idx = Number(match[1]);
-        const field = match[2] as keyof ExerciseRowErrors;
-        if (!result.exercises[idx]) result.exercises[idx] = {};
-        if (!result.exercises[idx][field]) {
-          result.exercises[idx][field] = item.message;
-        }
-      }
-    });
-
-    return result;
+    }
   }
+
+  return result;
+}
+
+export function validateWorkoutExerciseRow(exercise: EditableWorkoutExercise): ExerciseRowErrors {
+  const parsed = workoutExerciseFormSchema.safeParse(exercise);
+  if (parsed.success) return {};
+
+  const errors: ExerciseRowErrors = {};
+  for (const issue of parsed.error.issues) {
+    const field = issue.path[0] as keyof ExerciseRowErrors | undefined;
+    if (field && !errors[field]) {
+      errors[field] = issue.message;
+    }
+  }
+  return errors;
 }
 
 export function hasWorkoutFormErrors(errors: WorkoutFormErrors): boolean {

@@ -1,26 +1,34 @@
-import { PrismaClient } from '@/generated/prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
-import { getParamId } from '~~/server/utils/params';
+import { idParamSchema } from '#shared/schemas/common';
+import { handleApiError } from '~~/server/utils/errors';
+import { usePrisma } from '~~/server/utils/prisma';
+import { validateParams } from '~~/server/utils/validate';
 
-const config = useRuntimeConfig();
-
-const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) } as any);
-const prisma = new PrismaClient({ adapter });
+defineRouteMeta({
+  openAPI: {
+    tags: ['Exercise'],
+    summary: 'Buscar exercício por ID',
+    responses: {
+      200: { description: 'Exercício encontrado' },
+      400: { description: 'ID inválido' },
+      404: { description: 'Exercício não encontrado' },
+    },
+  },
+});
 
 export default defineEventHandler(async (event) => {
   try {
-    const id = getParamId(event, 'ID do exercício inválido.');
+    const prisma = usePrisma(event);
+    const { id } = await validateParams(event, idParamSchema);
 
     const exercise = await prisma.exercise.findUnique({
-      where: {
-        id: id,
-      },
+      where: { id },
     });
 
     if (!exercise) {
-      return createError({
+      throw createError({
         statusCode: 404,
-        statusMessage: 'Exercise not found',
+        statusMessage: 'Not Found',
+        message: 'Exercício não encontrado.',
       });
     }
 
@@ -28,13 +36,7 @@ export default defineEventHandler(async (event) => {
       statusCode: 200,
       data: exercise,
     };
-  } catch (error: any) {
-    if (error.statusCode) throw error;
-
-    console.error('Error fetching exercise by ID:', error);
-    return createError({
-      statusCode: 500,
-      statusMessage: 'Internal server error while fetching the exercise.',
-    });
+  } catch (error: unknown) {
+    handleApiError(error, 'Erro interno ao buscar o exercício.');
   }
 });

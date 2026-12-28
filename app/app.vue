@@ -6,7 +6,7 @@ const { theme, isLight } = useTheme();
 
 useHead({
   htmlAttrs: {
-    'data-theme': computed(() => theme.value),
+    'data-theme': theme,
   },
   meta: [
     {

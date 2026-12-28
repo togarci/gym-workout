@@ -1,24 +1,34 @@
-import { PrismaClient } from '@/generated/prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { idParamSchema } from '#shared/schemas/common';
 import { getAuthenticatedPersonalId } from '~~/server/utils/auth';
-import { getParamId } from '~~/server/utils/params';
+import { handleApiError } from '~~/server/utils/errors';
+import { usePrisma } from '~~/server/utils/prisma';
+import { validateParams } from '~~/server/utils/validate';
 import { validateWorkoutOwnership } from '~~/server/utils/workout';
 
-const config = useRuntimeConfig();
-
-const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) });
-const prisma = new PrismaClient({ adapter });
+defineRouteMeta({
+  openAPI: {
+    tags: ['Workout'],
+    summary: 'Deletar treino',
+    description: 'Remove um treino pertencente ao personal autenticado.',
+    responses: {
+      200: { description: 'Treino deletado com sucesso' },
+      403: { description: 'Sem permissão' },
+      404: { description: 'Treino não encontrado' },
+    },
+  },
+});
 
 export default defineEventHandler(async (event) => {
   try {
+    const prisma = usePrisma(event);
     const personalId = await getAuthenticatedPersonalId(
       event,
       'Apenas personais podem deletar treinos.'
     );
-
-    const id = getParamId(event, 'O ID do treino é obrigatório.');
+    const { id } = await validateParams(event, idParamSchema);
 
     await validateWorkoutOwnership(
+      event,
       id,
       personalId,
       'Você não tem permissão para deletar este treino.'
@@ -32,14 +42,7 @@ export default defineEventHandler(async (event) => {
       statusCode: 200,
       message: 'Treino deletado com sucesso.',
     };
-  } catch (error: any) {
-    if (error.statusCode) throw error;
-
-    console.error('Error deleting workout:', error);
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Internal Server Error',
-      message: 'Erro interno ao deletar o treino.',
-    });
+  } catch (error: unknown) {
+    handleApiError(error, 'Erro interno ao deletar o treino.');
   }
 });

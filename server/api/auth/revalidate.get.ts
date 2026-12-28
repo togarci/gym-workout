@@ -1,14 +1,39 @@
-import { PrismaClient } from '@/generated/prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
 import jwt from 'jsonwebtoken';
+import { handleApiError } from '~~/server/utils/errors';
+import { usePrisma } from '~~/server/utils/prisma';
+import type { JwtTokenPayload } from '~~/server/types/auth';
 
-const config = useRuntimeConfig();
+defineRouteMeta({
+  openAPI: {
+    tags: ['Auth'],
+    summary: 'Revalidar sessão',
+    description: 'Renova os cookies HttpOnly accessToken e refreshToken a partir do refreshToken atual.',
+    responses: {
+      200: { description: 'Sessão renovada com sucesso' },
+      401: { description: 'Refresh token ausente ou inválido' },
+    },
+  },
+});
 
-const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) });
-const prisma = new PrismaClient({ adapter });
+function isValidRefreshPayload(payload: unknown): payload is JwtTokenPayload {
+  return (
+    typeof payload === 'object' &&
+    payload !== null &&
+    typeof (payload as JwtTokenPayload).id === 'number' &&
+    (payload as JwtTokenPayload).type === 'refresh'
+  );
+}
 
 export default defineEventHandler(async (event) => {
   try {
+    const config = useRuntimeConfig(event);
+    if (!config.jwtSecret) {
+      throw createError({
+        statusCode: 500,
+        statusMessage: 'Auth configuration missing',
+      });
+    }
+
     const refreshTokenInput = getCookie(event, 'refreshToken');
 
     if (!refreshTokenInput) {
@@ -19,10 +44,11 @@ export default defineEventHandler(async (event) => {
       });
     }
 
-    let decoded: any;
+    const refreshSecret = config.jwtRefreshSecret || config.jwtSecret;
+    let decoded: unknown;
     try {
-      decoded = jwt.verify(refreshTokenInput, String(config.jwtSecret));
-    } catch (err) {
+      decoded = jwt.verify(refreshTokenInput, refreshSecret);
+    } catch {
       throw createError({
         statusCode: 401,
         statusMessage: 'Unauthorized',
@@ -30,10 +56,17 @@ export default defineEventHandler(async (event) => {
       });
     }
 
-    const userId = decoded.id;
+    if (!isValidRefreshPayload(decoded)) {
+      throw createError({
+        statusCode: 401,
+        statusMessage: 'Unauthorized',
+        message: 'Refresh token inválido.',
+      });
+    }
 
+    const prisma = usePrisma(event);
     const user = await prisma.user.findUnique({
-      where: { id: userId },
+      where: { id: decoded.id },
       include: { role: true, personal: true, global: true },
     });
 
@@ -48,20 +81,22 @@ export default defineEventHandler(async (event) => {
     const { password: _, ...userWithoutPassword } = user;
 
     const accessToken = jwt.sign(
-      { id: user.id, role: user.roleId },
-      String(config.jwtSecret),
+      { id: user.id, role: user.roleId, type: 'access' as const },
+      config.jwtSecret,
       { expiresIn: '7d' }
     );
 
     const refreshToken = jwt.sign(
-      { id: user.id },
-      String(config.jwtSecret),
+      { id: user.id, type: 'refresh' as const },
+      refreshSecret,
       { expiresIn: '30d' }
     );
 
+    const secure = Boolean(config.cookieSecure) && !import.meta.dev;
+
     setCookie(event, 'accessToken', accessToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure,
       sameSite: 'lax',
       maxAge: 60 * 60 * 24 * 7,
       path: '/',
@@ -69,7 +104,7 @@ export default defineEventHandler(async (event) => {
 
     setCookie(event, 'refreshToken', refreshToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure,
       sameSite: 'lax',
       maxAge: 60 * 60 * 24 * 30,
       path: '/',
@@ -77,7 +112,7 @@ export default defineEventHandler(async (event) => {
 
     setCookie(event, 'userName', user.userName, {
       httpOnly: false,
-      secure: process.env.NODE_ENV === 'production',
+      secure,
       sameSite: 'lax',
       maxAge: 60 * 60 * 24 * 30,
       path: '/',
@@ -85,21 +120,10 @@ export default defineEventHandler(async (event) => {
 
     return {
       statusCode: 200,
-      data: {
-        ...userWithoutPassword,
-        accessToken,
-        refreshToken,
-      },
+      data: userWithoutPassword,
       message: 'Token atualizado com sucesso.',
     };
-  } catch (error: any) {
-    if (error.statusCode) throw error;
-
-    console.error('Error refreshing token:', error);
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Internal Server Error',
-      message: 'Erro interno ao atualizar o token.',
-    });
+  } catch (error: unknown) {
+    handleApiError(error, 'Erro interno ao atualizar o token.');
   }
 });

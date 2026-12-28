@@ -1,11 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, nextTick, watch, onMounted, onBeforeUnmount } from 'vue';
+import type { SelectOption } from '~/types/ui';
 
-export type SelectOption = {
-  label: string;
-  value: string | number;
-  disabled?: boolean;
-};
+export type { SelectOption };
 
 const props = withDefaults(
   defineProps<{
@@ -75,6 +72,8 @@ function handleKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') isOpen.value = false;
 }
 
+const fieldId = computed(() => props.name?.replaceAll(' ', '-'));
+
 onMounted(() => document.addEventListener('click', handleClickOutside));
 onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside));
 </script>
@@ -88,12 +87,12 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
     <label
       v-if="label"
       class="font-semibold text-lg px-1 text-text-primary"
-      :for="name?.replaceAll(' ', '-')"
+      :for="fieldId"
       >{{ label }}</label
     >
 
     <button
-      :id="name?.replaceAll(' ', '-')"
+      :id="fieldId"
       type="button"
       role="combobox"
       aria-haspopup="listbox"

@@ -1,29 +1,28 @@
 <script lang="ts" setup>
-import { ref, computed, onMounted } from 'vue';
+import { shallowRef, ref, computed, onMounted } from 'vue';
 import { getWorkouts, type Workout } from '~/services/workout';
+import { useSearchFilter } from '~/composables/useSearchFilter';
 
 const emits = defineEmits<{
-  (e: 'back'): void;
+  back: [];
 }>();
 
-defineProps<{ userWorkoutIds?: number[] }>();
+const props = defineProps<{ userWorkoutIds?: number[] }>();
 
 const selectedWorkoutIds = defineModel<number[]>({ default: () => [] });
 
-const searchQuery = ref('');
 const isLoading = ref(false);
-const workouts = ref<Pick<Workout, 'id' | 'name' | 'description'>[]>([]);
+const workouts = shallowRef<Pick<Workout, 'id' | 'name' | 'description'>[]>([]);
 
-const filteredWorkouts = computed(() => {
-  const query = searchQuery.value.trim().toLowerCase();
-  if (!query) return workouts.value;
+const { searchQuery, filteredItems: filteredWorkouts } = useSearchFilter(
+  workouts,
+  (workout, query) =>
+    workout.name.toLowerCase().includes(query) ||
+    Boolean(workout.description && workout.description.toLowerCase().includes(query))
+);
 
-  return workouts.value.filter(
-    (workout) =>
-      workout.name.toLowerCase().includes(query) ||
-      (workout.description && workout.description.toLowerCase().includes(query))
-  );
-});
+const selectedWorkoutIdSet = computed(() => new Set(selectedWorkoutIds.value));
+const userWorkoutIdSet = computed(() => new Set(props.userWorkoutIds ?? []));
 
 function toggleWorkout(workoutId: number) {
   if (selectedWorkoutIds.value.includes(workoutId)) {
@@ -93,8 +92,8 @@ onMounted(async () => {
         v-for="workout in filteredWorkouts"
         :key="workout.id"
         :workout="workout"
-        :isSelected="selectedWorkoutIds.includes(workout.id)"
-        :isDisabled="userWorkoutIds?.includes(workout.id)"
+        :isSelected="selectedWorkoutIdSet.has(workout.id)"
+        :isDisabled="userWorkoutIdSet.has(workout.id)"
         @toggle="toggleWorkout"
       />
     </div>

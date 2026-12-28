@@ -1,15 +1,26 @@
-import { PrismaClient } from '@/generated/prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
 import { getAuthenticatedPersonalId } from '~~/server/utils/auth';
+import { handleApiError } from '~~/server/utils/errors';
+import { usePrisma } from '~~/server/utils/prisma';
 
-const config = useRuntimeConfig();
-
-const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) });
-const prisma = new PrismaClient({ adapter });
+defineRouteMeta({
+  openAPI: {
+    tags: ['Personal'],
+    summary: 'Listar alunos do personal',
+    description: 'Retorna os alunos vinculados ao personal autenticado e seus treinos.',
+    responses: {
+      200: { description: 'Lista de alunos do personal' },
+      403: { description: 'Acesso restrito a personais' },
+    },
+  },
+});
 
 export default defineEventHandler(async (event) => {
   try {
-    const personalId = await getAuthenticatedPersonalId(event, 'Apenas personais podem acessar a lista de alunos.');
+    const prisma = usePrisma(event);
+    const personalId = await getAuthenticatedPersonalId(
+      event,
+      'Apenas personais podem acessar a lista de alunos.'
+    );
 
     const globals = await prisma.global.findMany({
       where: {
@@ -31,6 +42,7 @@ export default defineEventHandler(async (event) => {
             id: true,
             workoutId: true,
             assignedAt: true,
+            endingAt: true,
             workout: {
               select: {
                 id: true,
@@ -50,14 +62,7 @@ export default defineEventHandler(async (event) => {
       statusCode: 200,
       data: globals,
     };
-  } catch (error: any) {
-    if (error.statusCode) throw error;
-
-    console.error('Error fetching personal team:', error);
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Internal Server Error',
-      message: 'Erro interno ao buscar os alunos do personal.',
-    });
+  } catch (error: unknown) {
+    handleApiError(error, 'Erro interno ao buscar os alunos do personal.');
   }
 });

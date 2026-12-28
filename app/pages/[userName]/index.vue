@@ -17,6 +17,12 @@ const userName = computed(() => {
 const { completedWorkoutIds, syncWithWorkouts, getNextWorkoutId } = useStudentProgress(userName);
 
 const nextWorkoutId = computed(() => getNextWorkoutId(workoutStore.workouts));
+const completedWorkoutIdSet = computed(() => new Set(completedWorkoutIds.value));
+
+async function loadWorkouts() {
+  await workoutStore.fetchWorkouts();
+  syncWithWorkouts(workoutStore.workouts);
+}
 
 onMounted(async () => {
   if (!userName.value) {
@@ -24,8 +30,7 @@ onMounted(async () => {
     return;
   }
 
-  await workoutStore.fetchWorkouts();
-  syncWithWorkouts(workoutStore.workouts);
+  await loadWorkouts();
 });
 </script>
 
@@ -60,6 +65,16 @@ onMounted(async () => {
         />
       </template>
 
+      <template v-else-if="workoutStore.error">
+        <EmptyState
+          title="Erro ao carregar treinos"
+          :description="workoutStore.error"
+          actionLabel="Tentar novamente"
+          testId="student-workouts-error"
+          @action="loadWorkouts"
+        />
+      </template>
+
       <template v-else-if="workoutStore.workouts.length > 0">
         <SelectWorkout
           v-for="workout in workoutStore.workouts"
@@ -68,7 +83,7 @@ onMounted(async () => {
           :monthsTrained="workout.monthsSinceAssigned"
           :link="`/${userName}/${workout.id}`"
           :isCurrent="workout.id === nextWorkoutId"
-          :isDone="completedWorkoutIds.includes(workout.id)"
+          :isDone="completedWorkoutIdSet.has(workout.id)"
         />
       </template>
 

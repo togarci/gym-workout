@@ -3,7 +3,7 @@ import { computed, reactive, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 import { loginUser } from '~/services/auth';
 import { useUserStore } from '~/stores/user';
-import Switch from '~/components/share/Switch/index.vue';
+import { getApiErrorMessage } from '~/utils/error';
 import {
   hasSignInFormErrors,
   validateSignInForm,
@@ -73,8 +73,8 @@ async function submitSignIn() {
         router.push(`/${response.data.userName}`);
       }
     }
-  } catch (error: any) {
-    toast.error(error?.data?.message || error?.message || 'Usuário não encontrado');
+  } catch (error: unknown) {
+    toast.error(getApiErrorMessage(error, 'Usuário não encontrado'));
     clearForm();
   } finally {
     isLoading.value = false;

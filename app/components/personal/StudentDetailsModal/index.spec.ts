@@ -4,7 +4,7 @@ import { toast } from 'vue3-toastify';
 import { deleteWorkoutUser, setWorkoutUser } from '~/services/personal';
 import { getWorkouts } from '~/services/workout';
 import StudentDetailsModal from './index.vue';
-import type { PersonalStudentMock } from '~/states/mockPersonalStudents';
+import type { PersonalStudentMock } from '~/types/student';
 
 vi.mock('vue3-toastify', () => ({
   toast: {

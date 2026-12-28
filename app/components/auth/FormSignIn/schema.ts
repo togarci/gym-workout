@@ -1,30 +1,21 @@
-import * as Yup from 'yup';
-import { ValidationError } from 'yup';
+import {
+  signInFormSchema,
+  type SignInField,
+  type SignInFormErrors,
+  type SignInFormValues,
+} from '#shared/schemas/auth';
 
-export type SignInField = 'userName' | 'password';
-
-export type SignInFormValues = Record<SignInField, string>;
-
-export type SignInFormErrors = Partial<Record<SignInField, string>>;
-
-const signInFormSchema = Yup.object({
-  userName: Yup.string().trim().required('Nome de usuário é obrigatório'),
-  password: Yup.string().required('Senha é obrigatória'),
-});
+export type { SignInField, SignInFormErrors, SignInFormValues };
 
 export function validateSignInForm(form: SignInFormValues): SignInFormErrors {
-  try {
-    signInFormSchema.validateSync(form, { abortEarly: false });
-    return {};
-  } catch (error) {
-    if (!(error instanceof ValidationError)) return {};
+  const result = signInFormSchema.safeParse(form);
+  if (result.success) return {};
 
-    return error.inner.reduce<SignInFormErrors>((acc, item) => {
-      const field = item.path as SignInField;
-      if (field && !acc[field]) acc[field] = item.message;
-      return acc;
-    }, {});
-  }
+  return result.error.issues.reduce<SignInFormErrors>((acc, issue) => {
+    const field = issue.path[0] as SignInField | undefined;
+    if (field && !acc[field]) acc[field] = issue.message;
+    return acc;
+  }, {});
 }
 
 export function hasSignInFormErrors(errors: SignInFormErrors): boolean {

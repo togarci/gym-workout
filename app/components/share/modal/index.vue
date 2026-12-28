@@ -5,8 +5,10 @@ const { confirmVariant = 'primary' } = defineProps<{
   confirmVariant?: 'primary' | 'secondary' | 'danger';
 }>();
 
-const emits = defineEmits(['confirm']);
-const isOpen = defineModel();
+const emits = defineEmits<{
+  confirm: [];
+}>();
+const isOpen = defineModel<boolean>({ default: false });
 
 function clickOutside(e: MouseEvent) {
   if (e.target === e.currentTarget) isOpen.value = false;

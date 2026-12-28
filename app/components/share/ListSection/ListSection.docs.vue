@@ -35,7 +35,7 @@ const snippet = `<ListSection
   :isLoading="isLoading"
   emptyTitle="Nenhum treino encontrado"
   :emptyActionLabel="searchQuery ? 'Limpar busca' : undefined"
-  @clearSearch="clearSearch"
+  @clear-search="clearSearch"
 >
   <template #default="{ item }">
     <EntityCard
@@ -106,7 +106,7 @@ const snippet = `<ListSection
         emptyTitle="Nenhum treino encontrado"
         emptyDescription="Tente ajustar os termos da busca."
         emptyActionLabel="Limpar busca"
-        @clearSearch="showEmpty = false"
+        @clear-search="showEmpty = false"
       >
         <template #default="{ item }">
           <EntityCard

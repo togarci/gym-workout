@@ -1,5 +1,4 @@
 import { useNuxtApp } from '#app';
-import type { AxiosInstance } from 'axios';
 import type {
   LoginPayload,
   LoginResponse,
@@ -9,20 +8,24 @@ import type {
 
 export async function loginUser(payload: LoginPayload): Promise<LoginResponse> {
   const { $api } = useNuxtApp();
-  const response = await ($api as AxiosInstance).post<LoginResponse>('/api/auth/login', payload);
-  return response.data;
+  return $api<LoginResponse>('/api/auth/login', {
+    method: 'POST',
+    body: payload,
+  });
 }
 
 export async function revalidateToken(): Promise<RevalidateResponse> {
   const { $api } = useNuxtApp();
-  const response = await ($api as AxiosInstance).get<RevalidateResponse>('/api/auth/revalidate');
-  return response.data;
+  return $api<RevalidateResponse>('/api/auth/revalidate', {
+    method: 'GET',
+  });
 }
 
 export async function logoutUser(): Promise<LogoutResponse> {
   const { $api } = useNuxtApp();
-  const response = await ($api as AxiosInstance).post<LogoutResponse>('/api/auth/logout');
-  return response.data;
+  return $api<LogoutResponse>('/api/auth/logout', {
+    method: 'POST',
+  });
 }
 
 export * from './types';

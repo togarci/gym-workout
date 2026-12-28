@@ -1,6 +1,5 @@
-import { computed, watch } from 'vue';
-
-export type ThemeMode = 'dark' | 'light';
+import { computed } from 'vue';
+import type { ThemeMode } from '~/types/theme';
 
 const THEME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
@@ -36,14 +35,8 @@ export function useTheme() {
     setTheme(isLight.value ? 'dark' : 'light');
   }
 
-  if (import.meta.client) {
-    watch(
-      theme,
-      (mode) => {
-        applyThemeToDocument(mode);
-      },
-      { immediate: true }
-    );
+  if (import.meta.client && typeof document !== 'undefined' && !document.documentElement.hasAttribute('data-theme')) {
+    applyThemeToDocument(theme.value);
   }
 
   return {

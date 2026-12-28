@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { ref, computed, watch, onMounted } from 'vue';
 import { getExercises, type Exercise } from '~/services/exercise';
+import { getApiErrorStatus } from '~/utils/error';
 import { useSearchFilter } from '~/composables/useSearchFilter';
 import type { SelectOption } from '~/components/share/Select/index.vue';
 
@@ -128,8 +129,8 @@ async function fetchExercises() {
   try {
     const response = await getExercises();
     exercises.value = response.data || [];
-  } catch (err: any) {
-    const status = err?.response?.status ?? err?.statusCode;
+  } catch (err: unknown) {
+    const status = getApiErrorStatus(err);
     if (status !== 404) {
       console.error('Error fetching exercises:', err);
     }
@@ -197,7 +198,7 @@ onMounted(async () => {
       listTestId="exercises-list"
       emptyTestId="exercises-empty-state"
       emptyActionTestId="clear-search-button"
-      @clearSearch="clearFilters"
+      @clear-search="clearFilters"
     >
       <template #default="{ item }">
         <ExerciseCard

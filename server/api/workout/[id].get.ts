@@ -1,14 +1,24 @@
-import { PrismaClient } from '@/generated/prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
-import { getParamId } from '~~/server/utils/params';
+import { idParamSchema } from '#shared/schemas/common';
+import { handleApiError } from '~~/server/utils/errors';
+import { usePrisma } from '~~/server/utils/prisma';
+import { validateParams } from '~~/server/utils/validate';
 
-const config = useRuntimeConfig();
-
-const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) } as any);
-const prisma = new PrismaClient({ adapter });
+defineRouteMeta({
+  openAPI: {
+    tags: ['Workout'],
+    summary: 'Buscar treino por ID',
+    description: 'Retorna detalhes e exercícios de um treino autorizado para o usuário.',
+    responses: {
+      200: { description: 'Treino encontrado' },
+      403: { description: 'Sem permissão para acessar este treino' },
+      404: { description: 'Treino não encontrado' },
+    },
+  },
+});
 
 export default defineEventHandler(async (event) => {
   try {
+    const prisma = usePrisma(event);
     const user = event.context.user;
 
     if (!user) {
@@ -19,12 +29,10 @@ export default defineEventHandler(async (event) => {
       });
     }
 
-    const id = getParamId(event, 'ID do treino inválido.');
+    const { id } = await validateParams(event, idParamSchema);
 
     const workout = await prisma.workout.findUnique({
-      where: {
-        id,
-      },
+      where: { id },
       include: {
         exercises: {
           include: {
@@ -53,12 +61,16 @@ export default defineEventHandler(async (event) => {
     }
 
     if (user.role?.name === 'personal') {
-      const personal = await prisma.personal.findUnique({
-        where: { userId: user.id },
-        select: { id: true },
-      });
+      const personalId =
+        user.personal?.id ??
+        (
+          await prisma.personal.findUnique({
+            where: { userId: user.id },
+            select: { id: true },
+          })
+        )?.id;
 
-      if (!personal || personal.id !== workout.personalId) {
+      if (!personalId || personalId !== workout.personalId) {
         throw createError({
           statusCode: 403,
           statusMessage: 'Forbidden',
@@ -83,14 +95,7 @@ export default defineEventHandler(async (event) => {
       statusCode: 200,
       data: workoutData,
     };
-  } catch (error: any) {
-    if (error.statusCode) throw error;
-
-    console.error('Error fetching workout by ID:', error);
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Internal Server Error',
-      message: 'Erro interno ao buscar o treino.',
-    });
+  } catch (error: unknown) {
+    handleApiError(error, 'Erro interno ao buscar o treino.');
   }
 });

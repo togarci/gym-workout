@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, shallowRef, computed, onMounted } from 'vue';
 import { getWorkouts, type WorkoutListItem } from '~/services/workout';
+import { getApiErrorMessage, getApiErrorStatus } from '~/utils/error';
 import { useSearchFilter } from '~/composables/useSearchFilter';
 
 definePageMeta({
@@ -16,7 +17,8 @@ const userName = computed(() => {
 });
 
 const isLoading = ref(false);
-const workouts = ref<WorkoutListItem[]>([]);
+const loadError = ref<string | null>(null);
+const workouts = shallowRef<WorkoutListItem[]>([]);
 
 const {
   searchQuery,
@@ -46,6 +48,7 @@ function handleSelectWorkout(workout: WorkoutListItem) {
 
 async function fetchWorkouts() {
   isLoading.value = true;
+  loadError.value = null;
   try {
     const response = await getWorkouts();
     workouts.value = (response.data || []).map((workout) => ({
@@ -54,10 +57,11 @@ async function fetchWorkouts() {
       description: workout.description,
       _count: workout._count,
     }));
-  } catch (err: any) {
-    const status = err?.response?.status ?? err?.statusCode;
+  } catch (err: unknown) {
+    const status = getApiErrorStatus(err);
     if (status !== 404) {
       console.error('Error fetching personal workouts:', err);
+      loadError.value = getApiErrorMessage(err, 'Não foi possível carregar os treinos.');
     }
     workouts.value = [];
   } finally {
@@ -109,7 +113,7 @@ onMounted(async () => {
       listTestId="workouts-list"
       emptyTestId="workouts-empty-state"
       emptyActionTestId="clear-search-button"
-      @clearSearch="clearSearch"
+      @clear-search="clearSearch"
     >
       <template #default="{ item }">
         <WorkoutCard

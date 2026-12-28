@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const emits = defineEmits(['click']);
+const emits = defineEmits<{
+  click: [event: MouseEvent];
+}>();
 
 const {
   type = 'button',
@@ -16,7 +18,7 @@ const {
 
 <template>
   <button
-    @click="emits('click')"
+    @click="emits('click', $event)"
     :type="type"
     :disabled="disabled"
     class="font-bold transition-colors"

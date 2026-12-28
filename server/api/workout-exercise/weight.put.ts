@@ -1,14 +1,25 @@
-import { PrismaClient } from '@/generated/prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
-import type { UpdateWorkoutExerciseWeightBody } from '~~/server/types';
+import { updateWeightSchema } from '#shared/schemas/workout-exercise';
+import { handleApiError } from '~~/server/utils/errors';
+import { usePrisma } from '~~/server/utils/prisma';
+import { validateBody } from '~~/server/utils/validate';
 
-const config = useRuntimeConfig();
-
-const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) } as any);
-const prisma = new PrismaClient({ adapter });
+defineRouteMeta({
+  openAPI: {
+    tags: ['WorkoutExercise'],
+    summary: 'Atualizar carga de exercício no treino',
+    description: 'Atualiza o peso registrado em um exercício de treino.',
+    responses: {
+      200: { description: 'Peso atualizado com sucesso' },
+      400: { description: 'Dados inválidos' },
+      403: { description: 'Sem permissão' },
+      404: { description: 'Exercício do treino não encontrado' },
+    },
+  },
+});
 
 export default defineEventHandler(async (event) => {
   try {
+    const prisma = usePrisma(event);
     const user = event.context.user;
 
     if (!user) {
@@ -19,16 +30,7 @@ export default defineEventHandler(async (event) => {
       });
     }
 
-    const body = await readBody<UpdateWorkoutExerciseWeightBody>(event);
-    const id = Number(body?.id);
-
-    if (!Number.isInteger(id) || id <= 0) {
-      throw createError({
-        statusCode: 400,
-        statusMessage: 'Bad Request',
-        message: 'ID do exercício no treino inválido.',
-      });
-    }
+    const { id, weight } = await validateBody(event, updateWeightSchema);
 
     const existing = await prisma.workoutExercise.findUnique({
       where: { id },
@@ -57,12 +59,16 @@ export default defineEventHandler(async (event) => {
     }
 
     if (user.role?.name === 'personal') {
-      const personal = await prisma.personal.findUnique({
-        where: { userId: user.id },
-        select: { id: true },
-      });
+      const personalId =
+        user.personal?.id ??
+        (
+          await prisma.personal.findUnique({
+            where: { userId: user.id },
+            select: { id: true },
+          })
+        )?.id;
 
-      if (!personal || personal.id !== existing.workout.personalId) {
+      if (!personalId || personalId !== existing.workout.personalId) {
         throw createError({
           statusCode: 403,
           statusMessage: 'Forbidden',
@@ -83,13 +89,10 @@ export default defineEventHandler(async (event) => {
       }
     }
 
-    const trimmedWeight =
-      body.weight !== undefined && body.weight !== null ? String(body.weight).trim() : '';
-
     const updatedExercise = await prisma.workoutExercise.update({
       where: { id },
       data: {
-        weight: trimmedWeight || null,
+        weight,
       },
     });
 
@@ -98,14 +101,7 @@ export default defineEventHandler(async (event) => {
       data: updatedExercise,
       message: 'Peso atualizado com sucesso.',
     };
-  } catch (error: any) {
-    if (error.statusCode) throw error;
-
-    console.error('Error updating workout exercise weight:', error);
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Internal Server Error',
-      message: 'Erro interno ao atualizar o peso do exercício.',
-    });
+  } catch (error: unknown) {
+    handleApiError(error, 'Erro interno ao atualizar o peso do exercício.');
   }
 });

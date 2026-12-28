@@ -1,4 +1,5 @@
-import { PrismaClient } from '../app/generated/prisma/client';
+import 'dotenv/config';
+import { PrismaClient } from '../server/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 const DATABASE_URL = process.env.DATABASE_URL;
@@ -106,6 +107,7 @@ async function main() {
 main()
   .catch((e) => {
     console.error(e);
+    process.exitCode = 1;
   })
   .finally(async () => {
     await prisma.$disconnect();

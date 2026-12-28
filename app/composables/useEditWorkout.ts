@@ -1,4 +1,4 @@
-import { ref } from 'vue';
+import { shallowRef, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 import {
   deleteWorkout,
@@ -10,10 +10,7 @@ import {
   type WorkoutDetail,
 } from '~/services/workout';
 import { getExercises, type Exercise } from '~/services/exercise';
-
-function getErrorMessage(error: any, fallback: string) {
-  return error?.response?.data?.message || error?.data?.message || error?.message || fallback;
-}
+import { getApiErrorMessage, getApiErrorStatus } from '~/utils/error';
 
 function notifySuccess(message: string) {
   if (import.meta.client) {
@@ -32,7 +29,7 @@ export function useEditWorkout() {
   const isSaving = ref(false);
   const isDeleting = ref(false);
   const loadError = ref<string | null>(null);
-  const availableExercises = ref<Exercise[]>([]);
+  const availableExercises = shallowRef<Exercise[]>([]);
 
   function resetLoadError() {
     loadError.value = null;
@@ -46,8 +43,8 @@ export function useEditWorkout() {
       const response = await getExercises();
       availableExercises.value = response.data || [];
       return availableExercises.value;
-    } catch (error: any) {
-      const status = error?.response?.status ?? error?.statusCode;
+    } catch (error: unknown) {
+      const status = getApiErrorStatus(error);
       if (status !== 404) {
         console.error('Error fetching exercises:', error);
       }
@@ -84,9 +81,9 @@ export function useEditWorkout() {
       }
 
       return workoutResult.value.data;
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error loading workout details:', error);
-      const message = getErrorMessage(error, 'Não foi possível carregar os dados do treino.');
+      const message = getApiErrorMessage(error, 'Não foi possível carregar os dados do treino.');
       loadError.value = message;
       notifyError(message);
       return null;
@@ -104,8 +101,8 @@ export function useEditWorkout() {
 
       notifySuccess(response.message || 'Treino cadastrado com sucesso!');
       return response.data;
-    } catch (error: any) {
-      notifyError(getErrorMessage(error, 'Não foi possível cadastrar o treino.'));
+    } catch (error: unknown) {
+      notifyError(getApiErrorMessage(error, 'Não foi possível cadastrar o treino.'));
       return null;
     } finally {
       isSaving.value = false;
@@ -124,8 +121,8 @@ export function useEditWorkout() {
 
       notifySuccess(response.message || 'Treino atualizado com sucesso!');
       return response.data;
-    } catch (error: any) {
-      notifyError(getErrorMessage(error, 'Não foi possível atualizar o treino.'));
+    } catch (error: unknown) {
+      notifyError(getApiErrorMessage(error, 'Não foi possível atualizar o treino.'));
       return null;
     } finally {
       isSaving.value = false;
@@ -140,8 +137,8 @@ export function useEditWorkout() {
       const response = await deleteWorkout(workoutId);
       notifySuccess(response.message || 'Treino deletado com sucesso!');
       return true;
-    } catch (error: any) {
-      notifyError(getErrorMessage(error, 'Não foi possível deletar o treino.'));
+    } catch (error: unknown) {
+      notifyError(getApiErrorMessage(error, 'Não foi possível deletar o treino.'));
       return false;
     } finally {
       isDeleting.value = false;

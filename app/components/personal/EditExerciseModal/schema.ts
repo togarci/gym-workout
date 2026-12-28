@@ -1,36 +1,21 @@
-import * as Yup from 'yup';
-import { ValidationError } from 'yup';
+import {
+  editExerciseFormSchema,
+  type EditExerciseField,
+  type EditExerciseFormErrors,
+  type EditExerciseFormValues,
+} from '#shared/schemas/exercise';
 
-export type EditExerciseField = 'name' | 'muscleGroup';
-
-export interface EditExerciseFormValues {
-  name: string;
-  muscleGroup: string;
-}
-
-export type EditExerciseFormErrors = Partial<Record<EditExerciseField, string>>;
-
-const editExerciseFormSchema = Yup.object({
-  name: Yup.string()
-    .trim()
-    .min(2, 'O nome do exercício deve ter no mínimo 2 caracteres')
-    .required('Nome do exercício é obrigatório'),
-  muscleGroup: Yup.string().trim().nullable(),
-});
+export type { EditExerciseField, EditExerciseFormErrors, EditExerciseFormValues };
 
 export function validateEditExerciseForm(form: EditExerciseFormValues): EditExerciseFormErrors {
-  try {
-    editExerciseFormSchema.validateSync(form, { abortEarly: false });
-    return {};
-  } catch (error) {
-    if (!(error instanceof ValidationError)) return {};
+  const result = editExerciseFormSchema.safeParse(form);
+  if (result.success) return {};
 
-    return error.inner.reduce<EditExerciseFormErrors>((acc, item) => {
-      const field = item.path as EditExerciseField;
-      if (field && !acc[field]) acc[field] = item.message;
-      return acc;
-    }, {});
-  }
+  return result.error.issues.reduce<EditExerciseFormErrors>((acc, issue) => {
+    const field = issue.path[0] as EditExerciseField | undefined;
+    if (field && !acc[field]) acc[field] = issue.message;
+    return acc;
+  }, {});
 }
 
 export function hasEditExerciseFormErrors(errors: EditExerciseFormErrors): boolean {

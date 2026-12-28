@@ -2,7 +2,8 @@
 import { computed, reactive, ref, watch } from 'vue';
 import { toast } from 'vue3-toastify';
 import { createUser } from '~/services/user';
-import type { PersonalStudentMock } from '~/states/mockPersonalStudents';
+import { getApiErrorMessage, getApiErrorStatus } from '~/utils/error';
+import type { PersonalStudentMock } from '~/types/student';
 import {
   hasNewStudentFormErrors,
   validateNewStudentForm,
@@ -85,14 +86,12 @@ async function submit() {
     emits('created', newStudent);
     clearForm();
     isOpen.value = false;
-  } catch (error: any) {
-    const status = error?.response?.status ?? error?.statusCode;
-    const message = error?.response?.data?.message || error?.data?.message || error?.message;
-
+  } catch (error: unknown) {
+    const status = getApiErrorStatus(error);
     toast.error(
       status === 409
         ? 'Já existe um usuário com este nome de usuário ou e-mail.'
-        : message || 'Não foi possível cadastrar o aluno.'
+        : getApiErrorMessage(error, 'Não foi possível cadastrar o aluno.')
     );
   } finally {
     isLoading.value = false;

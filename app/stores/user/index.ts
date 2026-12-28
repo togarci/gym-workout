@@ -16,7 +16,17 @@ export const useUserStore = defineStore(
     );
 
     function setUser(userData: User | null) {
-      user.value = userData;
+      if (!userData) {
+        user.value = null;
+        return;
+      }
+
+      const {
+        accessToken: _accessToken,
+        refreshToken: _refreshToken,
+        ...safeUser
+      } = userData as User & { accessToken?: string; refreshToken?: string };
+      user.value = safeUser;
     }
 
     function clearUser() {

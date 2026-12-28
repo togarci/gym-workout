@@ -221,8 +221,8 @@ function submit() {
           :defaultExpanded="exerciseItem.initialExpanded"
           :errors="hasSubmitted ? validationErrors.exercises[index] : undefined"
           @remove="removeExerciseRow(index)"
-          @moveUp="moveExerciseRow(index, -1)"
-          @moveDown="moveExerciseRow(index, 1)"
+          @move-up="moveExerciseRow(index, -1)"
+          @move-down="moveExerciseRow(index, 1)"
         />
       </div>
     </section>

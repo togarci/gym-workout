@@ -1,21 +1,22 @@
 <script lang="ts" setup>
-import type { PersonalStudentWorkoutItem } from '~/states/mockPersonalStudents';
+import { computed } from 'vue';
+import type { PersonalStudentWorkoutItem } from '~/types/student';
 
-defineProps<{
+const props = defineProps<{
   workout: PersonalStudentWorkoutItem;
   isDeleting?: boolean;
 }>();
 
 const emits = defineEmits<{
-  (e: 'delete', workout: PersonalStudentWorkoutItem): void;
+  delete: [workout: PersonalStudentWorkoutItem];
 }>();
 
-function formatAssignedDate(dateStr?: string) {
-  if (!dateStr) return '';
-  const date = new Date(dateStr);
+const formattedAssignedDate = computed(() => {
+  if (!props.workout.assignedAt) return '';
+  const date = new Date(props.workout.assignedAt);
   if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleDateString('pt-BR');
-}
+  return date.toLocaleDateString('pt-BR', { timeZone: 'UTC' });
+});
 </script>
 
 <template>
@@ -42,10 +43,10 @@ function formatAssignedDate(dateStr?: string) {
       </div>
 
       <span
-        v-if="formatAssignedDate(workout.assignedAt)"
+        v-if="formattedAssignedDate"
         class="text-text-secondary text-xs font-medium shrink-0"
       >
-        Atribuído em {{ formatAssignedDate(workout.assignedAt) }}
+        Atribuído em {{ formattedAssignedDate }}
       </span>
     </div>
 

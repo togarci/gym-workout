@@ -10,10 +10,14 @@ useHead({
 <template>
   <main class="min-h-screen w-full px-5 py-10 gap-20 flex flex-col items-center justify-center">
     <div class="flex flex-col items-center gap-5">
-      <img
+      <NuxtImg
         class="size-60"
         src="/logo.png"
-        alt="logo"
+        width="240"
+        height="240"
+        format="webp"
+        preload
+        alt="Gym Workout"
       />
     </div>
 

@@ -1,10 +1,5 @@
-import { PrismaClient } from '@/generated/prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
 import type { H3Event } from 'h3';
-
-const config = useRuntimeConfig();
-const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) });
-const prisma = new PrismaClient({ adapter });
+import { usePrisma } from '~~/server/utils/prisma';
 
 export async function getAuthenticatedPersonal(
   event: H3Event,
@@ -20,8 +15,14 @@ export async function getAuthenticatedPersonal(
     });
   }
 
+  if (userContext.personal) {
+    return userContext.personal;
+  }
+
+  const prisma = usePrisma(event);
   const personal = await prisma.personal.findUnique({
     where: { userId: userContext.id },
+    select: { id: true },
   });
 
   if (!personal) {

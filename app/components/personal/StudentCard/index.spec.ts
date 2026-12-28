@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import StudentCard from './index.vue';
-import type { PersonalStudentMock } from '~/states/mockPersonalStudents';
+import type { PersonalStudentMock } from '~/types/student';
 
 describe('StudentCard', () => {
   const studentWithWorkout: PersonalStudentMock = {

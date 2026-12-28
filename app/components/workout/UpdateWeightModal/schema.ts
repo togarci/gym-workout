@@ -1,34 +1,21 @@
-import * as Yup from 'yup';
-import { ValidationError } from 'yup';
+import {
+  updateWeightFormSchema,
+  type UpdateWeightField,
+  type UpdateWeightFormErrors,
+  type UpdateWeightFormValues,
+} from '#shared/schemas/workout-exercise';
 
-export type UpdateWeightField = 'weight';
-
-export interface UpdateWeightFormValues {
-  weight: string;
-}
-
-export type UpdateWeightFormErrors = Partial<Record<UpdateWeightField, string>>;
-
-const updateWeightFormSchema = Yup.object({
-  weight: Yup.string()
-    .trim()
-    .max(20, 'O peso deve ter no máximo 20 caracteres')
-    .nullable(),
-});
+export type { UpdateWeightField, UpdateWeightFormErrors, UpdateWeightFormValues };
 
 export function validateUpdateWeightForm(form: UpdateWeightFormValues): UpdateWeightFormErrors {
-  try {
-    updateWeightFormSchema.validateSync(form, { abortEarly: false });
-    return {};
-  } catch (error) {
-    if (!(error instanceof ValidationError)) return {};
+  const result = updateWeightFormSchema.safeParse(form);
+  if (result.success) return {};
 
-    return error.inner.reduce<UpdateWeightFormErrors>((acc, item) => {
-      const field = item.path as UpdateWeightField;
-      if (field && !acc[field]) acc[field] = item.message;
-      return acc;
-    }, {});
-  }
+  return result.error.issues.reduce<UpdateWeightFormErrors>((acc, issue) => {
+    const field = issue.path[0] as UpdateWeightField | undefined;
+    if (field && !acc[field]) acc[field] = issue.message;
+    return acc;
+  }, {});
 }
 
 export function hasUpdateWeightFormErrors(errors: UpdateWeightFormErrors): boolean {

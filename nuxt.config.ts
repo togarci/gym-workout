@@ -3,18 +3,27 @@ import tailwindcss from '@tailwindcss/vite';
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   runtimeConfig: {
-    jwtSecret: process.env.JWT_SECRET,
-    public: {
-      databaseUrl: process.env.DATABASE_URL,
-    },
+    jwtSecret: '',
+    jwtRefreshSecret: '',
+    databaseUrl: '',
+    cookieSecure: true,
+    public: {},
   },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+
+  nitro: {
+    experimental: {
+      openAPI: true,
+    },
+  },
 
   components: [
     {
       path: '~/components',
       pathPrefix: false,
+      extensions: ['.vue'],
+      ignore: ['**/*.docs.vue', '**/*.spec.ts'],
     },
   ],
 
@@ -26,6 +35,15 @@ export default defineNuxtConfig({
     '@nuxt/test-utils/module',
     'pinia-plugin-persistedstate/nuxt',
   ],
+
+  pinia: {
+    storesDirs: ['./stores/**'],
+  },
+
+  routeRules: {
+    '/auth/signIn': { prerender: true },
+    '/personal/auth/signUp': { prerender: true },
+  },
 
   vite: {
     plugins: [tailwindcss()],
@@ -58,7 +76,7 @@ export default defineNuxtConfig({
         },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap',
         },
       ],
     },

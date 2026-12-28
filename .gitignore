@@ -23,7 +23,7 @@ logs
 .env.*
 !.env.example
 
-/app/generated/prisma
+/server/generated/prisma
 
 /pgdata
 

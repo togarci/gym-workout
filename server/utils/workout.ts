@@ -1,15 +1,13 @@
-import { PrismaClient } from '@/generated/prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
-
-const config = useRuntimeConfig();
-const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) });
-const prisma = new PrismaClient({ adapter });
+import type { H3Event } from 'h3';
+import { usePrisma } from '~~/server/utils/prisma';
 
 export async function validateWorkoutOwnership(
+  event: H3Event,
   workoutId: number,
   personalId: number,
   forbiddenMessage = 'Você não tem permissão para modificar este treino.'
 ) {
+  const prisma = usePrisma(event);
   const workout = await prisma.workout.findUnique({
     where: { id: workoutId },
   });

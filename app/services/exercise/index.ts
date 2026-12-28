@@ -1,5 +1,4 @@
 import { useNuxtApp } from '#app';
-import type { AxiosInstance } from 'axios';
 import type {
   GetExercisesResponse,
   GetExerciseResponse,
@@ -11,28 +10,37 @@ import type {
 
 export async function getExercises(name?: string): Promise<GetExercisesResponse> {
   const { $api } = useNuxtApp();
-  const response = await ($api as AxiosInstance).get<GetExercisesResponse>('/api/exercise/get', {
-    params: name ? { name } : undefined,
+  return $api<GetExercisesResponse>('/api/exercise/get', {
+    method: 'GET',
+    query: name ? { name } : undefined,
   });
-  return response.data;
 }
 
 export async function getExercise(id: number): Promise<GetExerciseResponse> {
   const { $api } = useNuxtApp();
-  const response = await ($api as AxiosInstance).get<GetExerciseResponse>(`/api/exercise/${id}`);
-  return response.data;
+  return $api<GetExerciseResponse>(`/api/exercise/${id}`, {
+    method: 'GET',
+  });
 }
 
-export async function registerExercise(payload: RegisterExercisePayload): Promise<RegisterExerciseResponse> {
+export async function registerExercise(
+  payload: RegisterExercisePayload
+): Promise<RegisterExerciseResponse> {
   const { $api } = useNuxtApp();
-  const response = await ($api as AxiosInstance).post<RegisterExerciseResponse>('/api/exercise/register', payload);
-  return response.data;
+  return $api<RegisterExerciseResponse>('/api/exercise/register', {
+    method: 'POST',
+    body: payload,
+  });
 }
 
-export async function updateExercise(payload: UpdateExercisePayload): Promise<UpdateExerciseResponse> {
+export async function updateExercise(
+  payload: UpdateExercisePayload
+): Promise<UpdateExerciseResponse> {
   const { $api } = useNuxtApp();
-  const response = await ($api as AxiosInstance).put<UpdateExerciseResponse>('/api/exercise/update', payload);
-  return response.data;
+  return $api<UpdateExerciseResponse>('/api/exercise/update', {
+    method: 'PUT',
+    body: payload,
+  });
 }
 
 export * from './types';

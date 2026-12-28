@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
+import type { PersonalNavKey } from '~/types/navigation';
 
-export type PersonalNavKey = 'students' | 'workouts' | 'exercises';
+export type { PersonalNavKey };
 
 const { activeItem = 'students' } = defineProps<{
   userName?: string;
@@ -9,8 +10,8 @@ const { activeItem = 'students' } = defineProps<{
 }>();
 
 const emits = defineEmits<{
-  (e: 'logout'): void;
-  (e: 'select', key: PersonalNavKey): void;
+  logout: [];
+  select: [key: PersonalNavKey];
 }>();
 
 const isMobileMenuOpen = ref(false);
@@ -41,7 +42,7 @@ function handleSelect(key: PersonalNavKey) {
   </div>
 
   <div
-    v-if="isMobileMenuOpen"
+    v-show="isMobileMenuOpen"
     data-testId="mobile-sidebar-overlay"
     class="fixed inset-0 bg-black/70 z-40 md:hidden"
     @click="isMobileMenuOpen = false"

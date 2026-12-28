@@ -2,6 +2,7 @@
 import { computed, reactive, ref, watch } from 'vue';
 import { toast } from 'vue3-toastify';
 import { registerExercise, updateExercise, type Exercise } from '~/services/exercise';
+import { getApiErrorMessage, getApiErrorStatus } from '~/utils/error';
 import type { SelectOption } from '~/components/share/Select/index.vue';
 import { hasEditExerciseFormErrors, validateEditExerciseForm, type EditExerciseFormValues } from './schema';
 
@@ -132,15 +133,17 @@ async function submit() {
     toast.success(response.message || 'Exercício cadastrado com sucesso!');
     emits('created', createdExercise);
     isOpen.value = false;
-  } catch (error: any) {
-    const status = error?.response?.status ?? error?.statusCode;
-    const message = error?.response?.data?.message || error?.data?.message || error?.message;
-
+  } catch (error: unknown) {
+    const status = getApiErrorStatus(error);
     toast.error(
       status === 409
         ? 'Já existe um exercício cadastrado com este nome.'
-        : message ||
-            (isEditMode.value ? 'Não foi possível atualizar o exercício.' : 'Não foi possível cadastrar o exercício.')
+        : getApiErrorMessage(
+            error,
+            isEditMode.value
+              ? 'Não foi possível atualizar o exercício.'
+              : 'Não foi possível cadastrar o exercício.'
+          )
     );
   } finally {
     isSaving.value = false;

@@ -1,31 +1,31 @@
-import { PrismaClient } from '@/generated/prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
 import { scryptSync, randomBytes } from 'crypto';
+import { createUserSchema } from '#shared/schemas/user';
 import { getAuthenticatedPersonalId } from '~~/server/utils/auth';
-import type { CreateUserBody } from '~~/server/types';
+import { handleApiError } from '~~/server/utils/errors';
+import { usePrisma } from '~~/server/utils/prisma';
+import { validateBody } from '~~/server/utils/validate';
 
-const config = useRuntimeConfig();
-
-const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) });
-const prisma = new PrismaClient({ adapter });
+defineRouteMeta({
+  openAPI: {
+    tags: ['User'],
+    summary: 'Cadastrar aluno (global)',
+    description: 'Cria um novo aluno vinculado ao personal autenticado.',
+    responses: {
+      201: { description: 'Aluno cadastrado com sucesso' },
+      400: { description: 'Dados inválidos' },
+      409: { description: 'userName ou email já existe' },
+    },
+  },
+});
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody<CreateUserBody>(event);
-  const { userName, email, password, name } = body;
-
-  if (!userName || !email || !password) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: 'Bad Request',
-      message: '`userName` , `email` e `password` são obrigatórios.',
-    });
-  }
-
   try {
+    const prisma = usePrisma(event);
     const personalId = await getAuthenticatedPersonalId(
       event,
       'Apenas personais podem cadastrar usuários.'
     );
+    const { userName, email, password, name } = await validateBody(event, createUserSchema);
 
     const salt = randomBytes(16).toString('hex');
     const hash = scryptSync(password, salt, 64).toString('hex');
@@ -45,23 +45,11 @@ export default defineEventHandler(async (event) => {
     });
 
     const { password: _, ...userWithoutPassword } = newUser;
-
+    setResponseStatus(event, 201);
     return userWithoutPassword;
-  } catch (error: any) {
-    if (error.statusCode) throw error;
-
-    if (error.code === 'P2002') {
-      throw createError({
-        statusCode: 409,
-        statusMessage: 'Conflict',
-        message: 'Um usuário com este `userName` ou `email` já existe.',
-      });
-    }
-
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Internal Server Error',
-      message: error.message,
+  } catch (error: unknown) {
+    handleApiError(error, 'Erro interno ao cadastrar o usuário.', {
+      conflictMessage: 'Um usuário com este `userName` ou `email` já existe.',
     });
   }
 });

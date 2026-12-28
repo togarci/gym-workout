@@ -1,4 +1,8 @@
 <script setup lang="ts">
+if (!import.meta.dev) {
+  throw createError({ statusCode: 404, statusMessage: 'Not Found' });
+}
+
 import { computed, markRaw, onBeforeUnmount, onMounted, ref } from 'vue';
 import ButtonDocs from '~/components/share/Button/Button.docs.vue';
 import InputDocs from '~/components/share/Input/Input.docs.vue';

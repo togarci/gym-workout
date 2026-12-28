@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useStudentWorkouts } from '~/composables/useStudentWorkouts';
-import type { PersonalStudentMock, PersonalStudentWorkoutItem } from '~/states/mockPersonalStudents';
+import type { PersonalStudentMock, PersonalStudentWorkoutItem } from '~/types/student';
 
 const props = defineProps<{
   student: PersonalStudentMock | null;
@@ -61,6 +61,10 @@ function requestDeleteWorkout(workout: PersonalStudentWorkoutItem) {
   isConfirmDeleteOpen.value = true;
 }
 
+const userWorkoutIds = computed(
+  () => props.student?.workouts?.map((workout) => workout.id) ?? []
+);
+
 async function confirmDeleteWorkout() {
   const workout = workoutToDelete.value;
   if (!workout) return;
@@ -85,19 +89,21 @@ async function confirmDeleteWorkout() {
     >
       <StudentDetailsHeader :student="student" />
 
-      <StudentAssignWorkoutsSection
-        v-if="isAssigningWorkout"
-        v-model="selectedWorkoutIds"
-        :userWorkoutIds="student?.workouts?.map((workout) => workout.id) || []"
-        @back="resetAssignState"
-      />
+      <KeepAlive include="StudentAssignWorkoutsSection">
+        <StudentAssignWorkoutsSection
+          v-if="isAssigningWorkout"
+          v-model="selectedWorkoutIds"
+          :userWorkoutIds="userWorkoutIds"
+          @back="resetAssignState"
+        />
 
-      <StudentWorkoutsSection
-        v-else
-        :workouts="student.workouts"
-        :deletingWorkoutId="deletingWorkoutId"
-        @deleteWorkout="requestDeleteWorkout"
-      />
+        <StudentWorkoutsSection
+          v-else
+          :workouts="student.workouts"
+          :deletingWorkoutId="deletingWorkoutId"
+          @delete-workout="requestDeleteWorkout"
+        />
+      </KeepAlive>
 
       <Button
         v-if="isAssigningWorkout"

@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import type { PersonalStudentWorkoutItem } from '~/states/mockPersonalStudents';
+import type { PersonalStudentWorkoutItem } from '~/types/student';
+import { getWorkoutRelationId } from '~/utils/workout';
 
 defineProps<{
   workouts?: PersonalStudentWorkoutItem[];
@@ -7,12 +8,8 @@ defineProps<{
 }>();
 
 const emits = defineEmits<{
-  (e: 'deleteWorkout', workout: PersonalStudentWorkoutItem): void;
+  deleteWorkout: [workout: PersonalStudentWorkoutItem];
 }>();
-
-function getWorkoutRelationId(workout: PersonalStudentWorkoutItem) {
-  return workout.workoutUserId ?? workout.id;
-}
 </script>
 
 <template>

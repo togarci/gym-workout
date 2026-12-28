@@ -1,55 +1,43 @@
-import { PrismaClient } from '@/generated/prisma/client';
-import { PrismaPg } from '@prisma/adapter-pg';
-import type { RegisterExerciseBody } from '~~/server/types';
+import { registerExerciseSchema } from '#shared/schemas/exercise';
+import { handleApiError } from '~~/server/utils/errors';
+import { usePrisma } from '~~/server/utils/prisma';
+import { validateBody } from '~~/server/utils/validate';
 
-const config = useRuntimeConfig();
-
-const adapter = new PrismaPg({ connectionString: String(config.public.databaseUrl) } as any);
-const prisma = new PrismaClient({ adapter });
+defineRouteMeta({
+  openAPI: {
+    tags: ['Exercise'],
+    summary: 'Cadastrar exercício',
+    description: 'Cadastra um novo exercício no catálogo (apenas personal).',
+    responses: {
+      201: { description: 'Exercício cadastrado com sucesso' },
+      400: { description: 'Dados inválidos' },
+      409: { description: 'Exercício com este nome já existe' },
+    },
+  },
+});
 
 export default defineEventHandler(async (event) => {
   try {
-    const body = await readBody<RegisterExerciseBody>(event);
-
-    const trimmedName = body.name?.trim();
-    const trimmedMuscleGroup = body.muscleGroup?.trim() || null;
-
-    if (!trimmedName) {
-      throw createError({
-        statusCode: 400,
-        statusMessage: 'Bad Request',
-        message: 'Nome do exercício é obrigatório.',
-      });
-    }
+    const prisma = usePrisma(event);
+    const { name, muscleGroup } = await validateBody(event, registerExerciseSchema);
 
     const exercise = await prisma.exercise.create({
       data: {
-        name: trimmedName,
-        muscleGroup: trimmedMuscleGroup,
+        name,
+        muscleGroup,
       },
     });
+
+    setResponseStatus(event, 201);
 
     return {
       statusCode: 201,
       data: exercise,
       message: 'Exercício cadastrado com sucesso.',
     };
-  } catch (error: any) {
-    if (error.statusCode) throw error;
-
-    if (error?.code === 'P2002') {
-      throw createError({
-        statusCode: 409,
-        statusMessage: 'Conflict',
-        message: 'Já existe um exercício cadastrado com este nome.',
-      });
-    }
-
-    console.error('Error registering exercise:', error);
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Internal Server Error',
-      message: 'Erro interno ao cadastrar o exercício.',
+  } catch (error: unknown) {
+    handleApiError(error, 'Erro interno ao cadastrar o exercício.', {
+      conflictMessage: 'Já existe um exercício cadastrado com este nome.',
     });
   }
 });

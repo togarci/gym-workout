@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { PersonalStudentMock } from '~/states/mockPersonalStudents';
+import type { PersonalStudentMock } from '~/types/student';
 
 defineProps<{
   student: PersonalStudentMock;

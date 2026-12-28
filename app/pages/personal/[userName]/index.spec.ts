@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import { mockNuxtImport } from '@nuxt/test-utils/runtime';
 import PersonalHomePage from './index.vue';
-import { mockPersonalStudents } from '~/states/mockPersonalStudents';
+import { mockPersonalStudents } from '~~/tests/fixtures/mockPersonalStudents';
 import { deleteWorkoutUser, getPersonalTeam } from '~/services/personal';
 
 const { pushMock } = vi.hoisted(() => ({ pushMock: vi.fn() }));

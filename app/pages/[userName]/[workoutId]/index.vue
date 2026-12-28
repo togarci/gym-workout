@@ -3,13 +3,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useWorkoutStore } from '~/stores/workout';
 import { useStudentProgress } from '~/composables/useStudentProgress';
 import type { StudentWorkoutExercise } from '~/services/workout';
-
-interface StudentWorkoutView {
-  id: number;
-  name: string;
-  description?: string | null;
-  exercises: StudentWorkoutExercise[];
-}
+import type { StudentWorkoutView } from '~/types/workout-form';
 
 const route = useRoute();
 const router = useRouter();
@@ -192,8 +186,8 @@ onMounted(async () => {
             :key="exercise.id"
             v-model="checkedExercises[exercise.id]"
             :exercise="exercise"
-            @openObs="handleOpenObs"
-            @openWeight="handleOpenWeight"
+            @open-obs="handleOpenObs"
+            @open-weight="handleOpenWeight"
           />
         </template>
 
@@ -206,7 +200,7 @@ onMounted(async () => {
       </div>
 
       <Button
-        v-show="!workoutStore.isLoading"
+        v-if="!workoutStore.isLoading"
         data-testId="finish-workout-button"
         :disabled="isFinishDisabled"
         @click="validateAndFinish"

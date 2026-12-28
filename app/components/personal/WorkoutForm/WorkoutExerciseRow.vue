@@ -1,25 +1,9 @@
 <script lang="ts" setup>
 import { computed, ref, watch } from 'vue';
-import type { SelectOption } from '~/components/share/Select/index.vue';
+import type { SelectOption } from '~/types/ui';
+import type { EditableWorkoutExercise, ExerciseRowErrors } from '~/types/workout-form';
 
-export interface EditableWorkoutExercise {
-  key: string;
-  exerciseId: number | null;
-  sets: string;
-  reps: string;
-  restTime: string;
-  observation: string;
-  tags: string[];
-  initialExpanded?: boolean;
-  fallbackName?: string;
-}
-
-export interface ExerciseRowErrors {
-  exerciseId?: string;
-  sets?: string;
-  reps?: string;
-  restTime?: string;
-}
+export type { EditableWorkoutExercise, ExerciseRowErrors };
 
 const props = withDefaults(
   defineProps<{
@@ -49,15 +33,15 @@ const selectedExerciseName = computed(() => {
   return option?.label || item.value.fallbackName || 'Novo exercício';
 });
 
-watch(
-  () => props.errors,
-  (errors) => {
-    if (errors && Object.values(errors).some(Boolean)) {
-      isExpanded.value = true;
-    }
-  },
-  { deep: true }
+const hasErrors = computed(() =>
+  Boolean(props.errors && Object.values(props.errors).some(Boolean))
 );
+
+watch(hasErrors, (invalid) => {
+  if (invalid) {
+    isExpanded.value = true;
+  }
+});
 </script>
 
 <template>
@@ -104,8 +88,8 @@ watch(
           downAriaLabel="Mover exercício para baixo"
           upTestId="move-exercise-up-button"
           downTestId="move-exercise-down-button"
-          @moveUp="emits('moveUp')"
-          @moveDown="emits('moveDown')"
+          @move-up="emits('moveUp')"
+          @move-down="emits('moveDown')"
         />
         <button
           type="button"
