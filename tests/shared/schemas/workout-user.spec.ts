@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { idParamSchema } from '#shared/schemas/common';
-import { parseFutureEndingDate, setWorkoutUserSchema } from '#shared/schemas/workout-user';
+import { idParamSchema } from '../../../shared/schemas/common';
+import { parseFutureEndingDate, setWorkoutUserSchema } from '../../../shared/schemas/workout-user';
 
 describe('shared schemas validation', () => {
   describe('idParamSchema', () => {
