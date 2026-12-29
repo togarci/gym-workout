@@ -2,7 +2,7 @@ import 'dotenv/config';
 import { PrismaClient } from '../server/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
-const DATABASE_URL = process.env.DATABASE_URL;
+const DATABASE_URL = process.env.NUXT_DATABASE_URL;
 const adapter = new PrismaPg({ connectionString: String(DATABASE_URL) });
 const prisma = new PrismaClient({ adapter });
 

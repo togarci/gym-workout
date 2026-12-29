@@ -10,7 +10,7 @@ import { scryptSync, randomBytes } from 'crypto';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const databaseUrl = process.env.DATABASE_URL?.replace('@database:', '@localhost:') || 'postgresql://postgres:postgres@localhost:5432/gym_workout?schema=public';
+const databaseUrl = process.env.NUXT_DATABASE_URL?.replace('@database:', '@localhost:') || 'postgresql://postgres:postgres@localhost:5432/gym_workout?schema=public';
 
 const pool = new pg.Pool({ connectionString: databaseUrl });
 const adapter = new PrismaPg(pool);
