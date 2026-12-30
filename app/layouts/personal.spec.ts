@@ -67,6 +67,19 @@ describe('PersonalLayout', () => {
     expect(pushMock).toHaveBeenCalledWith('/personal/togarci/workout');
   });
 
+  it('deve manter o item Meus Alunos destacado nas sub-rotas /student/new e /student/:id', () => {
+    for (const path of ['/personal/togarci/student/new', '/personal/togarci/student/10']) {
+      routeMock.path = path;
+      const wrapper = mountLayout();
+
+      const studentsBtn = wrapper.find('[data-testId="nav-item-students"]');
+      const workoutsBtn = wrapper.find('[data-testId="nav-item-workouts"]');
+
+      expect(studentsBtn.classes()).toContain('bg-primary');
+      expect(workoutsBtn.classes()).not.toContain('bg-primary');
+    }
+  });
+
   it('deve destacar o item Treinos quando a rota atual for /workout', () => {
     routeMock.path = '/personal/togarci/workout';
     const wrapper = mountLayout();

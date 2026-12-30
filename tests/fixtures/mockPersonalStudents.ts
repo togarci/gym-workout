@@ -3,6 +3,7 @@ import type { PersonalStudent } from '~/types/student';
 export const mockPersonalStudents: PersonalStudent[] = [
   {
     id: 1,
+    userId: 101,
     name: 'Lucas Mendes',
     userName: 'lucas.mendes',
     email: 'lucas.mendes@email.com',
@@ -11,6 +12,7 @@ export const mockPersonalStudents: PersonalStudent[] = [
   },
   {
     id: 2,
+    userId: 102,
     name: 'Mariana Costa',
     userName: 'mariana.costa',
     email: 'mariana.costa@email.com',
@@ -19,6 +21,7 @@ export const mockPersonalStudents: PersonalStudent[] = [
   },
   {
     id: 3,
+    userId: 103,
     name: 'Rafael Oliveira',
     userName: 'rafael.oliveira',
     email: 'rafael.oliveira@email.com',
@@ -27,6 +30,7 @@ export const mockPersonalStudents: PersonalStudent[] = [
   },
   {
     id: 4,
+    userId: 104,
     name: 'Camila Ferreira',
     userName: 'camila.ferreira',
     email: 'camila.ferreira@email.com',
@@ -35,6 +39,7 @@ export const mockPersonalStudents: PersonalStudent[] = [
   },
   {
     id: 5,
+    userId: 105,
     name: 'Bruno Almeida',
     userName: 'bruno.almeida',
     email: 'bruno.almeida@email.com',
@@ -43,6 +48,7 @@ export const mockPersonalStudents: PersonalStudent[] = [
   },
   {
     id: 6,
+    userId: 106,
     name: 'Juliana Rocha',
     userName: 'juliana.rocha',
     email: 'juliana.rocha@email.com',

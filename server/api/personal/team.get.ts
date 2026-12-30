@@ -41,6 +41,7 @@ export default defineEventHandler(async (event) => {
           select: {
             id: true,
             workoutId: true,
+            sort: true,
             assignedAt: true,
             endingAt: true,
             workout: {
@@ -51,9 +52,7 @@ export default defineEventHandler(async (event) => {
               },
             },
           },
-          orderBy: {
-            assignedAt: 'desc',
-          },
+          orderBy: [{ sort: 'asc' }, { assignedAt: 'desc' }],
         },
       },
     });

@@ -3,7 +3,7 @@ import { mount, flushPromises } from '@vue/test-utils';
 import { mockNuxtImport } from '@nuxt/test-utils/runtime';
 import PersonalHomePage from './index.vue';
 import { mockPersonalStudents } from '~~/tests/fixtures/mockPersonalStudents';
-import { deleteWorkoutUser, getPersonalTeam } from '~/services/personal';
+import { getPersonalTeam } from '~/services/personal';
 
 const { pushMock } = vi.hoisted(() => ({ pushMock: vi.fn() }));
 
@@ -15,21 +15,8 @@ mockNuxtImport('useRouter', () => () => ({
   push: pushMock,
 }));
 
-vi.mock('vue3-toastify', () => ({
-  toast: {
-    success: vi.fn(),
-    error: vi.fn(),
-  },
-}));
-
-vi.mock('~/services/auth', () => ({
-  logoutUser: vi.fn(),
-}));
-
 vi.mock('~/services/personal', () => ({
   getPersonalTeam: vi.fn(),
-  deleteWorkoutUser: vi.fn(),
-  setWorkoutUser: vi.fn(),
 }));
 
 describe('PersonalHomePage', () => {
@@ -43,10 +30,10 @@ describe('PersonalHomePage', () => {
     data: mockPersonalStudents.map((student) => ({
       id: student.id,
       name: student.name,
-      userId: student.id,
+      userId: student.userId,
       personalId: 1,
       user: {
-        id: student.id,
+        id: student.userId,
         userName: student.userName,
         email: student.email,
       },
@@ -130,48 +117,20 @@ describe('PersonalHomePage', () => {
     );
   });
 
-  it('deve abrir o modal com as informações do aluno e treinos atribuídos ao clicar em um StudentCard', async () => {
+  it('deve navegar para a página de cadastro ao clicar no botão Novo aluno', async () => {
     const wrapper = await mountPage();
 
-    expect(wrapper.find('[data-testId="student-details-modal"]').exists()).toBe(false);
+    await wrapper.find('[data-testId="new-student-button"]').trigger('click');
 
-    const cards = wrapper.findAll('[data-testId="student-card"]');
-    await cards[0]?.trigger('click');
-
-    expect(wrapper.find('[data-testId="student-details-modal"]').exists()).toBe(true);
-    expect(wrapper.find('[data-testId="modal-student-name"]').text()).toBe('Lucas Mendes');
-    expect(wrapper.find('[data-testId="modal-student-username"]').text()).toBe('@lucas.mendes');
-    expect(wrapper.find('[data-testId="modal-student-email"]').text()).toBe(
-      'lucas.mendes@email.com'
-    );
-    expect(wrapper.findAll('[data-testId="modal-workout-item"]').length).toBe(4);
-    expect(wrapper.text()).toContain('Treino A - Peito e Tríceps');
+    expect(pushMock).toHaveBeenCalledWith('/personal/togarci/student/new');
   });
 
-  it('deve remover o treino da lista do aluno ao desvincular no modal', async () => {
-    vi.mocked(deleteWorkoutUser).mockResolvedValue({
-      statusCode: 200,
-      message: 'Treino desvinculado do aluno com sucesso.',
-    });
-
+  it('deve navegar para a página de edição usando userId ao clicar em um StudentCard', async () => {
     const wrapper = await mountPage();
 
     const cards = wrapper.findAll('[data-testId="student-card"]');
     await cards[0]?.trigger('click');
 
-    expect(wrapper.findAll('[data-testId="modal-workout-item"]').length).toBe(4);
-
-    const deleteButtons = wrapper.findAll('[data-testId="delete-workout-button"]');
-    await deleteButtons[0]?.trigger('click');
-
-    expect(wrapper.find('[data-testId="confirm-delete-modal"]').exists()).toBe(true);
-    expect(deleteWorkoutUser).not.toHaveBeenCalled();
-
-    await wrapper.find('[data-testId="modal-confirm-button"]').trigger('click');
-    await flushPromises();
-
-    expect(deleteWorkoutUser).toHaveBeenCalledWith(101);
-    expect(wrapper.findAll('[data-testId="modal-workout-item"]').length).toBe(3);
-    expect(wrapper.text()).toContain('Treinos atribuídos (3)');
+    expect(pushMock).toHaveBeenCalledWith('/personal/togarci/student/101');
   });
 });

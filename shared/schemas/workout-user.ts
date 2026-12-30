@@ -68,3 +68,13 @@ export const setWorkoutUserSchema = z
   });
 
 export type SetWorkoutUserInput = z.infer<typeof setWorkoutUserSchema>;
+
+export const reorderWorkoutUserSchema = z.object({
+  globalId: z.coerce.number().int().positive('ID do aluno inválido.'),
+  workoutIds: z
+    .array(z.coerce.number().int().positive('ID do treino inválido.'))
+    .min(1, 'Informe ao menos um treino para reordenar.')
+    .transform((ids) => Array.from(new Set(ids))),
+});
+
+export type ReorderWorkoutUserInput = z.infer<typeof reorderWorkoutUserSchema>;

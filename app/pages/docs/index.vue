@@ -14,6 +14,7 @@ import PageHeaderDocs from '~/components/share/PageHeader/PageHeader.docs.vue';
 import ListSectionDocs from '~/components/share/ListSection/ListSection.docs.vue';
 import EntityCardDocs from '~/components/share/EntityCard/EntityCard.docs.vue';
 import EmptyStateDocs from '~/components/share/EmptyState/EmptyState.docs.vue';
+import ReorderButtonsDocs from '~/components/share/ReorderButtons/ReorderButtons.docs.vue';
 import SVGDocs from '~/components/share/SVG/SVG.docs.vue';
 
 const searchQuery = ref('');
@@ -88,6 +89,13 @@ const docSections = [
     path: 'share/EmptyState',
     keywords: ['vazio', 'empty', 'sem resultados', 'limpar busca'],
     component: markRaw(EmptyStateDocs),
+  },
+  {
+    id: 'reorder-buttons',
+    name: 'ReorderButtons',
+    path: 'share/ReorderButtons',
+    keywords: ['reordenar', 'ordem', 'subir', 'descer', 'mover', 'setas', 'lista'],
+    component: markRaw(ReorderButtonsDocs),
   },
   {
     id: 'svg',

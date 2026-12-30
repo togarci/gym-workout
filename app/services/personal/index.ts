@@ -2,6 +2,8 @@ import { useNuxtApp } from '#app';
 import type {
   DeleteWorkoutUserResponse,
   GetPersonalTeamResponse,
+  ReorderWorkoutUserPayload,
+  ReorderWorkoutUserResponse,
   SetWorkoutUserPayload,
   SetWorkoutUserResponse,
 } from './types';
@@ -27,6 +29,16 @@ export async function deleteWorkoutUser(id: number): Promise<DeleteWorkoutUserRe
   const { $api } = useNuxtApp();
   return $api<DeleteWorkoutUserResponse>(`/api/workout-user/${id}`, {
     method: 'DELETE',
+  });
+}
+
+export async function reorderWorkoutUser(
+  payload: ReorderWorkoutUserPayload
+): Promise<ReorderWorkoutUserResponse> {
+  const { $api } = useNuxtApp();
+  return $api<ReorderWorkoutUserResponse>('/api/workout-user/reorder', {
+    method: 'PUT',
+    body: payload,
   });
 }
 

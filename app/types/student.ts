@@ -1,6 +1,7 @@
 export interface PersonalStudentWorkoutItem {
   id: number;
   workoutUserId?: number;
+  sort?: number;
   name: string;
   description?: string | null;
   assignedAt?: string;
@@ -8,6 +9,7 @@ export interface PersonalStudentWorkoutItem {
 
 export interface PersonalStudent {
   id: number;
+  userId: number;
   name: string;
   userName: string;
   email: string;
@@ -17,3 +19,20 @@ export interface PersonalStudent {
 }
 
 export type PersonalStudentMock = PersonalStudent;
+
+export type StudentFormMode = 'create' | 'edit';
+
+export interface StudentWorkoutDiff {
+  addedWorkoutIds: number[];
+  removedWorkoutUserIds: number[];
+  orderChanged?: boolean;
+}
+
+export interface StudentFormSubmitPayload {
+  name?: string;
+  userName: string;
+  email: string;
+  password?: string;
+  workoutIds: number[];
+  workoutDiff: StudentWorkoutDiff;
+}

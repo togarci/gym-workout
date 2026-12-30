@@ -6,6 +6,7 @@ import type { PersonalStudentMock } from '~/types/student';
 describe('StudentCard', () => {
   const studentWithWorkout: PersonalStudentMock = {
     id: 1,
+    userId: 101,
     name: 'Lucas Mendes',
     userName: 'lucas.mendes',
     email: 'lucas.mendes@email.com',
@@ -15,6 +16,7 @@ describe('StudentCard', () => {
 
   const studentWithoutWorkout: PersonalStudentMock = {
     id: 2,
+    userId: 102,
     name: 'Juliana Rocha',
     userName: 'juliana.rocha',
     email: 'juliana.rocha@email.com',

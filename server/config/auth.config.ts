@@ -19,13 +19,14 @@ export const roleRoutes: RoleRoute[] = [
 
   // User (personal-only student management)
   { path: '/api/user/new', methods: ['POST'], roles: ['personal'] },
-  { path: '/api/user/:id', methods: ['PUT', 'DELETE'], roles: ['personal'] },
+  { path: '/api/user/:id', methods: ['GET', 'PUT', 'DELETE'], roles: ['personal'] },
 
   // Personal
   { path: '/api/personal/team', methods: ['GET'], roles: ['personal'] },
 
   // Workout User (GlobalWorkout)
   { path: '/api/workout-user/set', methods: ['POST'], roles: ['personal'] },
+  { path: '/api/workout-user/reorder', methods: ['PUT'], roles: ['personal'] },
   { path: '/api/workout-user/:id', methods: ['DELETE'], roles: ['personal'] },
 ];
 

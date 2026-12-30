@@ -10,6 +10,7 @@ export interface GlobalWorkout {
   id: number;
   globalId: number;
   workoutId: number;
+  sort?: number;
   assignedAt?: string;
   endingAt?: string;
 }

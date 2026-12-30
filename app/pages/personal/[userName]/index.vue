@@ -3,16 +3,14 @@ import { ref, shallowRef, computed, onMounted } from 'vue';
 import { getPersonalTeam } from '~/services/personal';
 import { useSearchFilter } from '~/composables/useSearchFilter';
 import { getApiErrorMessage } from '~/utils/error';
-import type {
-  PersonalStudentMock,
-  PersonalStudentWorkoutItem,
-} from '~/types/student';
+import type { PersonalStudent } from '~/types/student';
 
 definePageMeta({
   layout: 'personal',
 });
 
 const route = useRoute();
+const router = useRouter();
 
 const userName = computed(() => {
   const param = route.params.userName;
@@ -21,10 +19,7 @@ const userName = computed(() => {
 
 const isLoading = ref(false);
 const loadError = ref<string | null>(null);
-const students = shallowRef<PersonalStudentMock[]>([]);
-const isStudentModalOpen = ref(false);
-const isNewStudentModalOpen = ref(false);
-const selectedStudent = ref<PersonalStudentMock | null>(null);
+const students = shallowRef<PersonalStudent[]>([]);
 
 const {
   searchQuery,
@@ -45,57 +40,12 @@ const emptyDescription = computed(() => {
     : 'Você ainda não possui alunos vinculados ao seu perfil.';
 });
 
-function handleStudentCreated(newStudent: PersonalStudentMock) {
-  students.value = [newStudent, ...students.value];
+function handleOpenCreateStudent() {
+  router.push(`/personal/${userName.value}/student/new`);
 }
 
-function handleSelectStudent(student: PersonalStudentMock) {
-  selectedStudent.value = student;
-  isStudentModalOpen.value = true;
-}
-
-function handleWorkoutDeleted(workoutUserId: number) {
-  if (!selectedStudent.value) return;
-  const targetStudentId = selectedStudent.value.id;
-
-  students.value = students.value.map((student) => {
-    if (student.id !== targetStudentId) return student;
-
-    const updatedWorkouts = (student.workouts || []).filter(
-      (workout) => (workout.workoutUserId ?? workout.id) !== workoutUserId
-    );
-
-    const updatedStudent: PersonalStudentMock = {
-      ...student,
-      workouts: updatedWorkouts,
-      workoutsCount: updatedWorkouts.length,
-      lastWorkout: updatedWorkouts[0]?.name,
-    };
-
-    selectedStudent.value = updatedStudent;
-    return updatedStudent;
-  });
-}
-
-function handleWorkoutsAssigned(newWorkouts: PersonalStudentWorkoutItem[]) {
-  if (!selectedStudent.value || newWorkouts.length === 0) return;
-  const targetStudentId = selectedStudent.value.id;
-
-  students.value = students.value.map((student) => {
-    if (student.id !== targetStudentId) return student;
-
-    const updatedWorkouts = [...newWorkouts, ...(student.workouts || [])];
-
-    const updatedStudent: PersonalStudentMock = {
-      ...student,
-      workouts: updatedWorkouts,
-      workoutsCount: updatedWorkouts.length,
-      lastWorkout: updatedWorkouts[0]?.name,
-    };
-
-    selectedStudent.value = updatedStudent;
-    return updatedStudent;
-  });
+function handleSelectStudent(student: PersonalStudent) {
+  router.push(`/personal/${userName.value}/student/${student.userId}`);
 }
 
 async function fetchTeam() {
@@ -116,6 +66,7 @@ async function fetchTeam() {
 
       return {
         id: member.id,
+        userId: member.user.id,
         name: member.name || member.user.userName,
         userName: member.user.userName,
         email: member.user.email,
@@ -154,9 +105,9 @@ onMounted(async () => {
         <button
           type="button"
           aria-label="Novo aluno"
-          data-testId="open-new-student-modal"
+          data-testId="new-student-button"
           class="rounded-2xl flex gap-0.5 items-center cursor-pointer bg-primary hover:bg-primary-hover transition-colors px-4 py-3 text-background font-bold text-xl"
-          @click="isNewStudentModalOpen = true"
+          @click="handleOpenCreateStudent"
         >
           + <UsersSVG className="size-5 fill-background" />
         </button>
@@ -186,17 +137,5 @@ onMounted(async () => {
         />
       </template>
     </ListSection>
-
-    <StudentDetailsModal
-      v-model="isStudentModalOpen"
-      :student="selectedStudent"
-      @workout-deleted="handleWorkoutDeleted"
-      @workouts-assigned="handleWorkoutsAssigned"
-    />
-
-    <NewStudentModal
-      v-model="isNewStudentModalOpen"
-      @created="handleStudentCreated"
-    />
   </div>
 </template>

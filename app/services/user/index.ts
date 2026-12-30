@@ -4,11 +4,19 @@ import type {
   RegisterResponse,
   CreateUserPayload,
   CreateUserResponse,
+  GetUserResponse,
   UpdateUserPayload,
   UpdateUserResponse,
   DeleteUserPayload,
   DeleteUserResponse,
 } from './types';
+
+export async function getUser(id: number): Promise<GetUserResponse> {
+  const { $api } = useNuxtApp();
+  return $api<GetUserResponse>(`/api/user/${id}`, {
+    method: 'GET',
+  });
+}
 
 export async function registerUser(payload: RegisterPayload): Promise<RegisterResponse> {
   const { $api } = useNuxtApp();

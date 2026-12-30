@@ -1,3 +1,5 @@
+import type { PersonalTeamStudentWorkout } from './personal';
+
 export interface Personal {
   id: number;
   name?: string | null;
@@ -52,4 +54,17 @@ export interface DeleteUserPayload {
 
 export interface DeleteUserResponse {
   status: string;
+}
+
+export interface StudentDetailGlobal extends Global {
+  workouts: PersonalTeamStudentWorkout[];
+}
+
+export interface StudentDetail extends Omit<User, 'global'> {
+  global?: StudentDetailGlobal | null;
+}
+
+export interface GetUserResponse {
+  statusCode: number;
+  data: StudentDetail;
 }

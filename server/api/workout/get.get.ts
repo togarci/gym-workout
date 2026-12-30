@@ -18,6 +18,7 @@ interface WorkoutListResponseItem {
   id: number;
   name: string;
   description?: string | null;
+  sort?: number;
   assignedAt?: Date;
   monthsSinceAssigned?: number;
   _count?: {
@@ -100,31 +101,36 @@ export default defineEventHandler(async (event) => {
             },
             select: {
               assignedAt: true,
+              sort: true,
             },
           },
         },
       });
 
       const now = new Date();
-      workouts = globalWorkouts.map((workout) => {
-        const assignedAt = workout.globals[0]?.assignedAt;
-        let monthsSinceAssigned = 0;
+      workouts = globalWorkouts
+        .map((workout) => {
+          const relation = workout.globals[0];
+          const assignedAt = relation?.assignedAt;
+          let monthsSinceAssigned = 0;
 
-        if (assignedAt) {
-          monthsSinceAssigned = Math.max(
-            0,
-            (now.getFullYear() - assignedAt.getFullYear()) * 12 +
-              (now.getMonth() - assignedAt.getMonth())
-          );
-        }
+          if (assignedAt) {
+            monthsSinceAssigned = Math.max(
+              0,
+              (now.getFullYear() - assignedAt.getFullYear()) * 12 +
+                (now.getMonth() - assignedAt.getMonth())
+            );
+          }
 
-        return {
-          id: workout.id,
-          name: workout.name,
-          assignedAt,
-          monthsSinceAssigned,
-        };
-      });
+          return {
+            id: workout.id,
+            name: workout.name,
+            sort: relation?.sort ?? 0,
+            assignedAt,
+            monthsSinceAssigned,
+          };
+        })
+        .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
     }
 
     return {

@@ -10,6 +10,7 @@ export interface PersonalTeamGlobalUser {
 export interface PersonalTeamStudentWorkout {
   id?: number;
   workoutId: number;
+  sort?: number;
   assignedAt?: string;
   endingAt?: string;
   workout?: {
@@ -48,6 +49,7 @@ export interface AssignedGlobalWorkout {
   id: number;
   globalId: number;
   workoutId: number;
+  sort?: number;
   assignedAt?: string;
   endingAt?: string;
   workout: {
@@ -60,5 +62,15 @@ export interface AssignedGlobalWorkout {
 export interface SetWorkoutUserResponse {
   statusCode: number;
   data: AssignedGlobalWorkout[];
+  message: string;
+}
+
+export interface ReorderWorkoutUserPayload {
+  globalId: number;
+  workoutIds: number[];
+}
+
+export interface ReorderWorkoutUserResponse {
+  statusCode: number;
   message: string;
 }

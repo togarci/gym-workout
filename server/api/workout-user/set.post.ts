@@ -106,11 +106,12 @@ export default defineEventHandler(async (event) => {
     }
 
     const globalWorkouts = await prisma.$transaction(
-      workoutIds.map((workoutId) =>
+      workoutIds.map((workoutId, index) =>
         prisma.globalWorkout.create({
           data: {
             workoutId,
             globalId,
+            sort: index,
             endingAt,
           },
           include: {
