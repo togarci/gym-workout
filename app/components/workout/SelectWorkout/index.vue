@@ -20,27 +20,30 @@ const monthsTrainedLabel = computed(() => {
   <NuxtLink
     :href="link"
     data-testId="select-workout-card"
-    class="rounded-2xl relative min-h-32 flex justify-start flex-col gap-4 p-5 transition-colors"
+    class="rounded-[20px] relative min-h-32 flex justify-start flex-col gap-3.5 p-5 glass-card-interactive"
     :class="{
-      'bg-surface/60 border border-secondary/40': isDone,
-      'bg-background border-2 border-primary': isCurrent && !isDone,
-      'bg-background border border-border hover:border-primary/50': !isCurrent && !isDone,
+      'bg-secondary/8 border border-secondary/40 opacity-85': isDone,
+      'bg-primary/10 border-2 border-primary shadow-[var(--glass-primary-glow)]':
+        isCurrent && !isDone,
+      'border border-border hover:border-primary/50': !isCurrent && !isDone,
     }"
   >
     <span
       v-if="isCurrent"
       data-testId="label-current-workout"
-      class="text-xl font-semibold text-primary"
+      class="inline-flex items-center w-fit px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-primary/15 text-primary border border-primary/35"
     >
       Treino de Hoje
     </span>
 
-    <div class="flex gap-2">
-      <div class="flex items-center w-6 h-8">
-        <FitSVG :className="isDone ? 'size-6 fill-secondary' : 'size-6 fill-primary'" />
+    <div class="flex items-start gap-3">
+      <div
+        class="flex items-center justify-center size-10 rounded-2xl glass-pill shrink-0"
+      >
+        <FitSVG :className="isDone ? 'size-5 fill-secondary' : 'size-5 fill-primary'" />
       </div>
       <h2
-        class="text-2xl text-wrap font-semibold line-clamp-2"
+        class="text-xl sm:text-2xl text-wrap font-semibold tracking-tight line-clamp-2 pt-0.5"
         :class="isDone ? 'text-text-secondary' : 'text-text-primary'"
       >
         {{ workoutName }}
@@ -49,30 +52,30 @@ const monthsTrainedLabel = computed(() => {
 
     <span
       v-if="workoutDuration"
-      class="text-text-secondary font-medium"
+      class="text-text-secondary text-sm font-medium tabular-nums"
     >
       Duração: {{ workoutDuration }}
     </span>
 
     <div
       v-if="monthsTrainedLabel || isDone"
-      class="flex items-center w-full mt-auto"
+      class="flex items-center w-full mt-auto pt-2 border-t border-border/60"
       :class="monthsTrainedLabel ? 'justify-between' : 'justify-end'"
     >
       <span
         v-if="monthsTrainedLabel"
         data-testId="label-months-trained"
-        class="text-sm font-medium text-text-secondary"
+        class="text-xs font-medium text-text-secondary"
       >
         {{ monthsTrainedLabel }}
       </span>
 
       <div
         v-if="isDone"
-        class="text-secondary font-bold text-sm flex items-center gap-2"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary/15 border border-secondary/35 text-secondary font-semibold text-xs"
       >
         Concluído
-        <CheckboxSVG className="size-4 text-secondary" />
+        <CheckboxSVG className="size-3.5 text-secondary" />
       </div>
     </div>
   </NuxtLink>

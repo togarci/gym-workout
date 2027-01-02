@@ -35,13 +35,15 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="flex px-5 pt-20 pb-10 md:py-10 min-h-screen items-center flex-col gap-8">
+  <div class="flex px-5 pt-10 pb-10 md:py-10 min-h-screen items-center flex-col gap-6">
     <div
-      class="flex w-full md:bg-surface md:border md:border-border md:p-6 max-w-desktop rounded-2xl justify-between items-center gap-4"
+      class="flex w-full glass-floating px-5 py-4 md:px-6 md:py-5 max-w-desktop rounded-[28px] justify-between items-center gap-4"
     >
-      <h1 class="text-text-primary font-semibold text-3xl text-wrap line-clamp-1">Olá, {{ userName }} 🏋️‍♂️</h1>
+      <h1 class="text-text-primary font-semibold tracking-tight text-2xl sm:text-3xl text-wrap line-clamp-1">
+        Olá, {{ userName }} 🏋️‍♂️
+      </h1>
 
-      <div class="flex gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
         <ThemeToggle :isFixed="false" />
 
         <Button
@@ -56,7 +58,7 @@ onMounted(async () => {
     </div>
 
     <div
-      class="flex-1 md:bg-surface md:border md:border-border md:p-6 rounded-2xl flex flex-col w-full max-w-desktop gap-5"
+      class="flex-1 glass-surface p-4 sm:p-6 rounded-[28px] flex flex-col w-full max-w-desktop gap-4"
     >
       <template v-if="workoutStore.isLoading">
         <SelectWorkoutSkeleton
@@ -97,7 +99,7 @@ onMounted(async () => {
 
     <span
       data-testId="student-workouts-count"
-      class="text-text-secondary text-lg"
+      class="glass-pill rounded-full px-4 py-1.5 text-text-secondary text-sm font-medium tabular-nums"
     >
       Treinos: {{ workoutStore.workouts.length }}
     </span>

@@ -14,24 +14,24 @@ withDefaults(
     :data-testId="testId"
     class="flex flex-col gap-6"
   >
-    <div class="bg-surface border border-border rounded-2xl p-6 flex flex-col gap-4">
-      <div class="h-6 w-44 rounded-xl bg-surface-elevated animate-pulse" />
-      <div class="h-14 w-full rounded-2xl bg-surface-elevated animate-pulse" />
-      <div class="h-14 w-full rounded-2xl bg-surface-elevated animate-pulse" />
+    <div class="glass-surface rounded-[28px] p-6 flex flex-col gap-4">
+      <div class="h-6 w-44 rounded-full glass-shimmer" />
+      <div class="h-14 w-full rounded-2xl glass-shimmer" />
+      <div class="h-14 w-full rounded-2xl glass-shimmer" />
     </div>
 
-    <div class="bg-surface border border-border rounded-2xl p-6 flex flex-col gap-4">
+    <div class="glass-surface rounded-[28px] p-6 flex flex-col gap-4">
       <div class="flex items-center justify-between gap-2">
-        <div class="h-6 w-36 rounded-xl bg-surface-elevated animate-pulse" />
-        <div class="h-9 w-40 rounded-xl bg-surface-elevated animate-pulse" />
+        <div class="h-6 w-36 rounded-full glass-shimmer" />
+        <div class="h-9 w-40 rounded-full glass-shimmer" />
       </div>
-      <div class="h-36 w-full rounded-2xl bg-surface-elevated animate-pulse" />
-      <div class="h-36 w-full rounded-2xl bg-surface-elevated animate-pulse" />
+      <div class="h-36 w-full rounded-[20px] glass-shimmer" />
+      <div class="h-36 w-full rounded-[20px] glass-shimmer" />
     </div>
 
     <div class="flex justify-end gap-3">
-      <div class="h-11 w-32 rounded-2xl bg-surface-elevated animate-pulse" />
-      <div class="h-11 w-40 rounded-2xl bg-surface-elevated animate-pulse" />
+      <div class="h-10 w-32 rounded-full glass-shimmer" />
+      <div class="h-10 w-40 rounded-full glass-shimmer" />
     </div>
   </div>
 </template>

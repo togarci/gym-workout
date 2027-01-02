@@ -73,10 +73,10 @@ function closeModal() {
           v-for="workout in filteredWorkouts"
           :key="workout.id"
           data-testId="student-selectable-workout-item"
-          class="flex flex-col px-5 py-4 bg-background rounded-2xl gap-2 border transition-colors cursor-pointer"
+          class="flex flex-col px-5 py-4 glass-card-interactive rounded-[20px] gap-2 cursor-pointer"
           :class="
             selectedWorkoutIdSet.has(workout.id)
-              ? 'border-secondary'
+              ? 'border-secondary bg-secondary/10'
               : 'border-border hover:border-primary/50'
           "
           @click="handleToggleWorkout(workout)"

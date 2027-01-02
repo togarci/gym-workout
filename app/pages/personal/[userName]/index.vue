@@ -106,7 +106,7 @@ onMounted(async () => {
           type="button"
           aria-label="Novo aluno"
           data-testId="new-student-button"
-          class="rounded-2xl flex gap-0.5 items-center cursor-pointer bg-primary hover:bg-primary-hover transition-colors px-4 py-3 text-background font-bold text-xl"
+          class="rounded-full flex gap-1 items-center cursor-pointer bg-primary hover:bg-primary-hover glass-primary-sheen transition-all duration-200 ease-[var(--ease-spring)] active:scale-95 px-4 py-3 text-background font-bold text-lg"
           @click="handleOpenCreateStudent"
         >
           + <UsersSVG className="size-5 fill-background" />

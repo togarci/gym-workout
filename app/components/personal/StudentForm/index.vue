@@ -206,8 +206,8 @@ function submit() {
     novalidate
     @submit.prevent="submit"
   >
-    <section class="bg-surface border border-border rounded-2xl p-6 flex flex-col gap-4">
-      <h2 class="text-lg font-semibold text-text-primary">Informações do Aluno</h2>
+    <section class="glass-surface rounded-[28px] p-6 flex flex-col gap-4">
+      <h2 class="text-lg font-semibold tracking-tight text-text-primary">Informações do Aluno</h2>
 
       <Input
         v-model="form.name"

@@ -56,9 +56,9 @@ function handleMoveWorkoutDown(index: number) {
 </script>
 
 <template>
-  <section class="bg-surface border border-border rounded-2xl p-6 flex flex-col gap-4">
+  <section class="glass-surface rounded-[28px] p-6 flex flex-col gap-4">
     <div class="flex items-center justify-between gap-2">
-      <h2 class="text-lg font-semibold text-text-primary">
+      <h2 class="text-lg font-semibold tracking-tight text-text-primary tabular-nums">
         Treinos vinculados ({{ assignedWorkouts.length }})
       </h2>
 

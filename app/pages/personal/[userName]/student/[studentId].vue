@@ -113,7 +113,7 @@ async function handleDeleteStudent() {
 
     <section
       v-if="!studentId"
-      class="bg-surface border border-border rounded-2xl p-6 flex flex-col"
+      class="glass-surface rounded-[28px] p-6 flex flex-col"
     >
       <EmptyState
         title="Aluno inválido"
@@ -129,7 +129,7 @@ async function handleDeleteStudent() {
 
     <section
       v-else-if="loadError"
-      class="bg-surface border border-border rounded-2xl p-6 flex flex-col"
+      class="glass-surface rounded-[28px] p-6 flex flex-col"
     >
       <EmptyState
         :title="loadError"

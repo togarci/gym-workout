@@ -27,12 +27,12 @@ const emits = defineEmits<{
 <template>
   <section
     :data-testId="testId"
-    class="bg-surface p-6 rounded-2xl border border-border flex flex-col gap-4"
+    class="glass-surface p-6 rounded-[28px] flex flex-col gap-4"
   >
     <button
       type="button"
       data-testId="back-to-workouts-link"
-      class="inline-flex bg-primary items-center gap-2 text-xs font-medium text-background px-3 py-1.5 rounded-2xl primary transition-colors w-fit cursor-pointer"
+      class="inline-flex bg-primary hover:bg-primary-hover glass-primary-sheen items-center gap-2 text-xs font-semibold text-background px-3.5 py-2 rounded-full transition-all duration-200 active:scale-95 w-fit cursor-pointer"
       @click="emits('back')"
     >
       <ArrowLeft className="size-4 fill-current" />

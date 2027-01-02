@@ -148,16 +148,16 @@ onMounted(async () => {
     <div class="flex flex-col w-full max-w-desktop gap-5">
       <NuxtLink
         :href="`/${userName}`"
-        class="flex gap-2 bg-surface border border-border hover:border-primary/50 transition-colors px-5 py-4 rounded-2xl items-center justify-between"
+        class="sticky top-4 z-30 flex gap-3 glass-floating hover:border-primary/50 transition-all duration-200 px-5 py-4 rounded-[24px] items-center justify-between"
       >
-        <div class="flex items-center gap-2 min-w-0 flex-1">
-          <div class="w-6 flex items-center h-8 shrink-0">
-            <ArrowLeft />
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div class="size-9 rounded-full glass-pill flex items-center justify-center shrink-0">
+            <ArrowLeft className="size-5 fill-text-primary" />
           </div>
           <WorkoutTitleSkeleton v-if="workoutStore.isLoading" />
           <h1
             v-else
-            class="text-text-primary font-semibold line-clamp-2 text-2xl text-wrap"
+            class="text-text-primary font-semibold tracking-tight line-clamp-2 text-xl sm:text-2xl text-wrap"
           >
             {{ currentWorkout?.name }}
           </h1>
@@ -166,13 +166,13 @@ onMounted(async () => {
         <span
           v-if="!workoutStore.isLoading && exercises.length > 0"
           data-testId="workout-progress-counter"
-          class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-surface-elevated border border-border text-secondary shrink-0"
+          class="text-xs font-semibold tabular-nums px-3 py-1.5 rounded-full glass-pill text-secondary shrink-0"
         >
           {{ completedCount }}/{{ exercises.length }}
         </span>
       </NuxtLink>
 
-      <div class="flex flex-1 flex-col gap-3 md:bg-surface md:border md:border-border md:p-6 rounded-2xl">
+      <div class="flex flex-1 flex-col gap-3 glass-surface p-4 sm:p-6 rounded-[28px]">
         <template v-if="workoutStore.isLoading">
           <ItemWorkoutSkeleton
             v-for="i in 4"

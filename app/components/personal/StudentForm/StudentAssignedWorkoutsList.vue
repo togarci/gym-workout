@@ -50,22 +50,22 @@ function handleMoveDown(index: number) {
       v-for="(workout, index) in workouts"
       :key="workout.id"
       data-testId="student-assigned-workout-item"
-      class="p-4 rounded-xl border border-border bg-background flex items-center justify-between gap-3"
+      class="p-4 rounded-[20px] glass-card flex items-center justify-between gap-3"
     >
       <div class="flex flex-col gap-1.5 min-w-0">
         <div class="flex items-center gap-3 min-w-0">
           <div
-            class="size-7 shrink-0 rounded-xl bg-surface-elevated border border-border flex items-center justify-center"
+            class="size-7 shrink-0 rounded-full glass-pill flex items-center justify-center"
           >
-            <span class="text-sm font-bold text-primary">
+            <span class="text-xs font-bold tabular-nums text-primary">
               {{ index + 1 }}
             </span>
           </div>
 
           <div
-            class="flex items-center justify-center size-9 rounded-xl bg-surface-elevated shrink-0"
+            class="flex items-center justify-center size-9 rounded-2xl glass-pill shrink-0"
           >
-            <ExerciseSVG className="size-5 fill-primary" />
+            <ExerciseSVG className="size-4 fill-primary" />
           </div>
 
           <div class="flex flex-col gap-0.5 min-w-0">
@@ -83,7 +83,7 @@ function handleMoveDown(index: number) {
 
         <span
           v-if="formatAssignedDate(workout.assignedAt)"
-          class="text-text-secondary text-xs font-medium shrink-0"
+          class="text-text-secondary text-xs font-medium shrink-0 tabular-nums"
         >
           Atribuído em {{ formatAssignedDate(workout.assignedAt) }}
         </span>
@@ -105,7 +105,7 @@ function handleMoveDown(index: number) {
           type="button"
           aria-label="Desvincular treino"
           data-testId="remove-student-workout-button"
-          class="p-2 rounded-xl bg-surface border border-border hover:border-error/60 transition-colors cursor-pointer shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+          class="size-8 rounded-full glass-pill hover:border-error/60 hover:bg-error/15 flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
           :disabled="disabled"
           @click="handleRemove(workout.id)"
         >
