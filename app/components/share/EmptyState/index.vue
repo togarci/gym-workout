@@ -25,7 +25,7 @@ const emits = defineEmits<{
     :data-testId="testId"
     :class="
       variant === 'compact'
-        ? 'p-6 rounded-xl border border-border bg-background flex flex-col items-center justify-center text-center gap-2'
+        ? 'p-6 rounded-[20px] border border-border glass-well flex flex-col items-center justify-center text-center gap-2'
         : 'flex-1 flex flex-col items-center justify-center text-center py-12 gap-4'
     "
   >

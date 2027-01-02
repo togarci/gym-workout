@@ -9,6 +9,7 @@ const emits = defineEmits<{
   confirm: [];
 }>();
 const isOpen = defineModel<boolean>({ default: false });
+const isTestEnv = Boolean(import.meta.env?.VITEST);
 
 function clickOutside(e: MouseEvent) {
   if (e.target === e.currentTarget) isOpen.value = false;
@@ -21,55 +22,63 @@ function setConfirm() {
 </script>
 
 <template>
-  <div
-    v-if="isOpen"
-    @click="clickOutside"
-    dataTestId="modal-container"
-    class="fixed flex p-5 items-center justify-center top-0 right-0 w-screen h-screen z-50 bg-black/70 backdrop-blur-lg"
+  <Teleport
+    to="body"
+    :disabled="isTestEnv"
   >
-    <div
-      @click.stop
-      class="flex w-full max-w-desktop flex-col bg-surface border border-border text-text-primary rounded-2xl"
-    >
-      <header class="flex items-center border-b border-border justify-between p-4">
-        <h1 class="text-lg font-semibold text-primary">{{ title }}</h1>
-
-        <button
-          @click="isOpen = false"
-          type="button"
-          class="cursor-pointer"
-        >
-          <CloseSVG className="size-6 fill-text-secondary hover:fill-text-primary transition-colors" />
-        </button>
-      </header>
-
-      <div class="w-full p-5">
-        <slot />
-      </div>
-
+    <Transition name="glass-modal">
       <div
-        v-if="useConfirm"
-        class="flex w-full gap-2 p-5"
+        v-if="isOpen"
+        @click="clickOutside"
+        dataTestId="modal-container"
+        class="fixed inset-0 flex p-5 items-center justify-center w-screen h-screen z-50 bg-[var(--glass-backdrop-scrim)] backdrop-blur-lg"
       >
-        <Button
-          data-testId="modal-cancel-button"
-          @click="isOpen = false"
-          variant="secondary"
-          size="sm"
-          isFull
+        <div
+          @click.stop
+          class="glass-modal-panel glass-floating flex w-full max-w-desktop flex-col text-text-primary rounded-[28px] overflow-hidden"
         >
-          Cancelar
-        </Button>
-        <Button
-          data-testId="modal-confirm-button"
-          @click="setConfirm"
-          :variant="confirmVariant"
-          size="sm"
-          isFull
-        >
-          Confirmar
-        </Button>
+          <header class="flex items-center border-b border-border/80 justify-between px-6 py-4">
+            <h1 class="text-lg font-semibold tracking-tight text-text-primary">{{ title }}</h1>
+
+            <button
+              @click="isOpen = false"
+              type="button"
+              aria-label="Fechar modal"
+              class="cursor-pointer size-8 rounded-full glass-pill hover:bg-[var(--glass-bg-card-hover)] flex items-center justify-center transition-all duration-200 active:scale-90"
+            >
+              <CloseSVG className="size-4 fill-text-secondary hover:fill-text-primary transition-colors" />
+            </button>
+          </header>
+
+          <div class="w-full p-6">
+            <slot />
+          </div>
+
+          <div
+            v-if="useConfirm"
+            class="flex w-full gap-3 px-6 pb-6 pt-1"
+          >
+            <Button
+              data-testId="modal-cancel-button"
+              @click="isOpen = false"
+              variant="secondary"
+              size="sm"
+              isFull
+            >
+              Cancelar
+            </Button>
+            <Button
+              data-testId="modal-confirm-button"
+              @click="setConfirm"
+              :variant="confirmVariant"
+              size="sm"
+              isFull
+            >
+              Confirmar
+            </Button>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
+    </Transition>
+  </Teleport>
 </template>

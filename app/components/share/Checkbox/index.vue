@@ -18,10 +18,12 @@ function toggle() {
     :aria-checked="!!model"
     :disabled="disabled"
     @click="toggle"
-    class="size-6 shrink-0 overflow-hidden cursor-pointer border rounded-full flex items-center justify-center transition-colors focus:outline-none disabled:cursor-not-allowed"
+    class="size-6 shrink-0 overflow-hidden cursor-pointer border rounded-full flex items-center justify-center transition-all duration-200 ease-[var(--ease-bounce)] active:scale-90 disabled:cursor-not-allowed disabled:active:scale-100"
     :class="{
-      'bg-secondary border-secondary': model && !disabled,
-      'bg-surface-elevated border-border': !model && !disabled,
+      'bg-secondary border-secondary shadow-[var(--glass-secondary-glow),inset_0_1px_0_rgba(255,255,255,0.45)]':
+        model && !disabled,
+      'bg-surface-elevated glass-pill border-border hover:border-[var(--glass-border-strong)]':
+        !model && !disabled,
       'bg-surface-elevated border-text-secondary/40 opacity-60': model && disabled,
       'bg-surface border-border opacity-50': !model && disabled,
     }"

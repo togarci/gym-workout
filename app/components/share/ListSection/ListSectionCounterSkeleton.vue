@@ -12,6 +12,6 @@ withDefaults(
 <template>
   <div
     :data-testId="testId"
-    class="h-4 w-44 bg-surface-elevated rounded-md animate-pulse"
+    class="h-6 w-44 glass-shimmer rounded-full"
   />
 </template>

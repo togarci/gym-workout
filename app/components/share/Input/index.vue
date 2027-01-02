@@ -23,16 +23,19 @@ const inputType = computed(() => {
 </script>
 
 <template>
-  <div class="flex flex-col w-full gap-2">
+  <div class="flex flex-col w-full gap-1.5">
     <label
-      class="font-semibold text-lg px-1 text-text-primary"
+      class="font-medium text-sm tracking-tight px-1 text-text-secondary"
       v-if="label"
       :for="fieldId"
       >{{ label }}</label
     >
     <div
-      class="w-full flex bg-background gap-1.5 items-center rounded-2xl h-15 py-2 px-4 border-2 transition-colors focus-within:border-primary"
-      :class="{ 'border-error focus-within:border-error': error, 'border-border': !error }"
+      class="w-full flex glass-well gap-2 items-center rounded-2xl h-14 py-2 px-4 border transition-all duration-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20"
+      :class="{
+        'border-error focus-within:border-error focus-within:ring-error/20': error,
+        'border-border': !error,
+      }"
     >
       <input
         :id="fieldId"
@@ -41,26 +44,30 @@ const inputType = computed(() => {
         v-model="model"
         data-testId="custom-text-input"
         :placeholder="placeholder"
-        class="size-full bg-transparent text-text-primary placeholder:text-text-secondary/70 font-medium text-base"
+        class="size-full bg-transparent text-text-primary placeholder:text-text-secondary/65 font-medium text-base outline-none focus:outline-none focus-visible:outline-none"
       />
       <button
         v-if="type === 'password'"
         type="button"
         @click="showPassword = !showPassword"
-        class="cursor-pointer focus:outline-none flex items-center justify-center"
+        class="cursor-pointer p-1.5 -mr-1 rounded-full hover:bg-surface-elevated focus-visible:outline-none flex items-center justify-center transition-colors"
         data-testId="toggle-password-visibility"
       >
         <CloseEye
           v-if="showPassword"
-          className="size-6 fill-text-secondary hover:fill-text-primary transition-colors"
+          className="size-5 fill-text-secondary hover:fill-text-primary transition-colors"
         />
         <EyeSVG
           v-else
-          className="size-6 fill-text-secondary hover:fill-text-primary transition-colors"
+          className="size-5 fill-text-secondary hover:fill-text-primary transition-colors"
         />
       </button>
     </div>
 
-    <span class="text-error text-xs font-semibold">{{ error }}</span>
+    <span
+      v-if="error"
+      class="text-error text-xs font-medium px-1"
+      >{{ error }}</span
+    >
   </div>
 </template>

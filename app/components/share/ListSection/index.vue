@@ -58,9 +58,9 @@ function getItemKey(item: T, index: number): string | number {
 </script>
 
 <template>
-  <section class="bg-surface p-6 rounded-2xl border border-border flex-1 flex flex-col gap-5">
-    <div class="flex items-center justify-between gap-2">
-      <h2 class="text-text-primary font-semibold text-2xl">
+  <section class="glass-surface p-6 rounded-[28px] flex-1 flex flex-col gap-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-text-primary font-semibold tracking-tight text-2xl">
         {{ title }}
       </h2>
 
@@ -71,7 +71,7 @@ function getItemKey(item: T, index: number): string | number {
         <span
           v-else
           :data-testId="counterTestId"
-          class="text-text-secondary text-sm font-medium"
+          class="glass-pill rounded-full px-3 py-1 text-text-secondary text-xs font-medium tabular-nums"
         >
           Exibindo {{ items.length }} de {{ resolvedTotalCount }} {{ itemLabel }}
         </span>

@@ -63,7 +63,7 @@ describe('EmptyState', () => {
     const container = wrapper.find('[data-testId="compact-empty-state"]');
     expect(container.exists()).toBe(true);
     expect(container.classes()).toContain('border');
-    expect(container.classes()).toContain('bg-background');
+    expect(container.classes()).toContain('glass-well');
     expect(wrapper.find('p').classes()).toContain('italic');
     expect(wrapper.text()).toContain('Nenhum exercício adicionado a este treino.');
   });

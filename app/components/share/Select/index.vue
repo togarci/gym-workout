@@ -81,12 +81,12 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
 <template>
   <div
     ref="containerRef"
-    class="flex flex-col w-full gap-2 relative"
+    class="flex flex-col w-full gap-1.5 relative"
     @keydown="handleKeydown"
   >
     <label
       v-if="label"
-      class="font-semibold text-lg px-1 text-text-primary"
+      class="font-medium text-sm tracking-tight px-1 text-text-secondary"
       :for="fieldId"
       >{{ label }}</label
     >
@@ -99,11 +99,11 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
       :aria-expanded="isOpen"
       :disabled="disabled"
       data-testId="custom-select-trigger"
-      class="w-full flex bg-background gap-1.5 items-center justify-between rounded-2xl h-15 py-2 px-4 border-2 transition-colors text-left font-medium text-base disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+      class="w-full flex glass-well gap-2 items-center justify-between rounded-2xl h-14 py-2 px-4 border transition-all duration-200 text-left font-medium text-base outline-none focus:outline-none focus-visible:outline-none disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
       :class="{
-        'border-error': error,
-        'border-primary': !error && isOpen,
-        'border-border': !error && !isOpen,
+        'border-error ring-2 ring-error/20': error,
+        'border-primary ring-2 ring-primary/20': !error && isOpen,
+        'border-border hover:border-[var(--glass-border-strong)]': !error && !isOpen,
       }"
       @click="handleOpenOptions"
     >
@@ -114,14 +114,14 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
         type="text"
         data-testId="custom-select-search"
         :placeholder="searchPlaceholder"
-        class="w-full min-w-0 bg-transparent text-text-primary placeholder:text-text-secondary/70 focus:outline-none text-base font-medium"
+        class="w-full min-w-0 bg-transparent text-text-primary placeholder:text-text-secondary/65 outline-none focus:outline-none focus-visible:outline-none text-base font-medium"
         @click.stop
         @keydown.space.stop
       />
       <span
         v-else
         class="truncate"
-        :class="selectedOption ? 'text-text-primary' : 'text-text-secondary/70'"
+        :class="selectedOption ? 'text-text-primary' : 'text-text-secondary/65'"
         data-testId="custom-select-value"
       >
         {{ selectedOption?.label ?? placeholder }}
@@ -129,41 +129,48 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 -960 960 960"
-        class="size-6 shrink-0 fill-text-secondary transition-transform duration-200"
-        :class="{ 'rotate-180': isOpen }"
+        class="size-5 shrink-0 fill-text-secondary transition-transform duration-200 ease-[var(--ease-spring)]"
+        :class="{ 'rotate-180 fill-primary': isOpen }"
       >
         <path d="M480-345 240-585l56-56 184 184 184-184 56 56z" />
       </svg>
     </button>
 
-    <ul
-      v-if="isOpen"
-      role="listbox"
-      data-testId="custom-select-options"
-      class="absolute top-full left-0 right-0 mt-2 z-40 max-h-60 overflow-y-auto rounded-2xl bg-surface border border-border p-1"
-    >
-      <li
-        v-for="option in filteredOptions"
-        :key="option.value"
-        role="option"
-        data-testId="custom-select-option"
-        :aria-selected="option.value === model"
-        class="px-4 py-3 rounded-xl text-base font-medium transition-colors"
-        :class="{
-          'bg-primary/10 text-primary': option.value === model,
-          'text-text-primary hover:bg-surface-elevated cursor-pointer': option.value !== model && !option.disabled,
-          'text-text-secondary/50 cursor-not-allowed': option.disabled,
-        }"
-        @click="selectOption(option)"
+    <Transition name="glass-popover">
+      <ul
+        v-if="isOpen"
+        role="listbox"
+        data-testId="custom-select-options"
+        class="absolute top-full left-0 right-0 mt-2 z-40 max-h-60 overflow-y-auto rounded-[20px] glass-floating p-1.5 flex flex-col gap-0.5"
       >
-        {{ option.label }}
-      </li>
-      <SelectEmptyState
-        v-if="filteredOptions.length === 0"
-        :message="searchQuery.trim() ? 'Nenhum resultado encontrado' : 'Nenhuma opção disponível'"
-      />
-    </ul>
+        <li
+          v-for="option in filteredOptions"
+          :key="option.value"
+          role="option"
+          data-testId="custom-select-option"
+          :aria-selected="option.value === model"
+          class="px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors"
+          :class="{
+            'bg-primary/15 text-primary border border-primary/25': option.value === model,
+            'text-text-primary hover:bg-[var(--glass-bg-card-hover)] cursor-pointer':
+              option.value !== model && !option.disabled,
+            'text-text-secondary/50 cursor-not-allowed': option.disabled,
+          }"
+          @click="selectOption(option)"
+        >
+          {{ option.label }}
+        </li>
+        <SelectEmptyState
+          v-if="filteredOptions.length === 0"
+          :message="searchQuery.trim() ? 'Nenhum resultado encontrado' : 'Nenhuma opção disponível'"
+        />
+      </ul>
+    </Transition>
 
-    <span class="text-error text-xs font-semibold">{{ error }}</span>
+    <span
+      v-if="error"
+      class="text-error text-xs font-medium px-1"
+      >{{ error }}</span
+    >
   </div>
 </template>

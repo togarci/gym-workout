@@ -25,13 +25,13 @@ const emits = defineEmits<{
 </script>
 
 <template>
-  <div class="flex items-center gap-1.5">
+  <div class="inline-flex items-center rounded-full glass-pill p-0.5 gap-0.5">
     <button
       type="button"
       :aria-label="upAriaLabel"
       :data-testId="upTestId"
       :disabled="!canMoveUp"
-      class="px-2 py-1 rounded-xl bg-surface border border-border text-sm font-bold text-primary hover:text-text-primary hover:border-primary/50 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+      class="size-7 rounded-full flex items-center justify-center text-xs font-bold text-primary hover:bg-[var(--glass-bg-card-hover)] hover:text-text-primary transition-all duration-200 active:scale-90 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:active:scale-100"
       @click="emits('moveUp')"
     >
       ↑
@@ -41,7 +41,7 @@ const emits = defineEmits<{
       :aria-label="downAriaLabel"
       :data-testId="downTestId"
       :disabled="!canMoveDown"
-      class="px-2 py-1 rounded-xl bg-surface border border-border text-sm font-bold text-primary hover:text-text-primary hover:border-primary/50 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+      class="size-7 rounded-full flex items-center justify-center text-xs font-bold text-primary hover:bg-[var(--glass-bg-card-hover)] hover:text-text-primary transition-all duration-200 active:scale-90 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:active:scale-100"
       @click="emits('moveDown')"
     >
       ↓
