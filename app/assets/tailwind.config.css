@@ -1,9 +1,7 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-primary:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui,
-    sans-serif;
+  --font-primary: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
 
   /* Paleta Liquid Glass — Dark Mode Nordic Emerald (padrão) */
   --color-background: #050c0b;
@@ -47,12 +45,10 @@
   --glass-specular-soft: rgba(209, 250, 229, 0.13);
   --glass-inner-bottom: rgba(167, 243, 208, 0.05);
 
-  --glass-shadow:
-    0 14px 38px -8px rgba(2, 10, 8, 0.58), 0 2px 12px -2px rgba(2, 10, 8, 0.36);
-  --glass-shadow-floating:
-    0 22px 60px -12px rgba(2, 10, 8, 0.74), 0 4px 18px -4px rgba(3, 14, 12, 0.44);
-  --glass-well-shadow:
-    inset 0 1px 2px rgba(2, 8, 7, 0.48), inset 0 -1px 0 rgba(209, 250, 229, 0.08);
+  --glass-shadow: 0 14px 38px -8px rgba(2, 10, 8, 0.58), 0 2px 12px -2px rgba(2, 10, 8, 0.36);
+  --glass-shadow-floating: 0 22px 60px -12px rgba(2, 10, 8, 0.74), 0 4px 18px -4px rgba(3, 14, 12, 0.44);
+  --glass-well-shadow: inset 0 1px 2px rgba(2, 8, 7, 0.48), inset 0 -1px 0 rgba(209, 250, 229, 0.08);
+  --glass-pill-shadow: 0 0 0 0 transparent;
 
   --glass-primary-glow: 0 10px 30px -6px rgba(52, 211, 153, 0.4);
   --glass-primary-text-glow: 0 0 28px rgba(52, 211, 153, 0.34);
@@ -62,12 +58,7 @@
   --glass-orb-1: rgba(52, 211, 153, 0.16);
   --glass-orb-2: rgba(20, 184, 166, 0.13);
   --glass-orb-3: rgba(56, 189, 248, 0.15);
-  --glass-canvas-gradient: radial-gradient(
-    125% 85% at 50% 0%,
-    #0d211d 0%,
-    #071311 52%,
-    #040908 100%
-  );
+  --glass-canvas-gradient: radial-gradient(125% 85% at 50% 0%, #0d211d 0%, #071311 52%, #040908 100%);
 
   --glass-shimmer-from: rgba(167, 243, 208, 0.06);
   --glass-shimmer-mid: rgba(209, 250, 229, 0.16);
@@ -81,69 +72,62 @@
 :root[data-theme='light'] {
   color-scheme: light;
 
-  /* Paleta Liquid Glass — Light Mode */
-  --color-background: #e4edf8;
-  --color-surface: rgba(255, 255, 255, 0.26);
-  --color-surface-elevated: rgba(255, 255, 255, 0.84);
-  --color-border: rgba(15, 23, 42, 0.12);
+  /* Paleta Liquid Glass — Light Mode Midnight Sapphire */
+  --color-background: #e6ecf8;
+  --color-surface: rgba(255, 255, 255, 0.56);
+  --color-surface-elevated: #ffffff;
+  --color-border: rgba(11, 22, 51, 0.12);
 
-  --color-primary: #0062cc;
-  --color-primary-hover: #0051ab;
-  --color-secondary: #15803d;
+  --color-primary: #1e3f8f;
+  --color-primary-hover: #162d6b;
+  --color-secondary: #0b6e88;
 
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #334155;
+  --color-text-primary: #0b1633;
+  --color-text-secondary: #3b4d71;
 
-  --color-error: #d92d20;
-  --color-error-dark: #b42318;
+  --color-error: #be123c;
+  --color-error-dark: #9f1239;
 
-  /* Materiais Ópticos Liquid Glass — Light (bg de seções e aside transparentes; cards/botões nítidos) */
-  --glass-bg: rgba(255, 255, 255, 0.26);
-  --glass-bg-floating: rgba(255, 255, 255, 0.82);
-  --glass-bg-dock: rgba(255, 255, 255, 0.28);
-  --glass-bg-card: rgba(255, 255, 255, 0.76);
-  --glass-bg-card-hover: rgba(255, 255, 255, 0.92);
-  --glass-bg-well: rgba(255, 255, 255, 0.72);
-  --glass-bg-pill: rgba(255, 255, 255, 0.78);
-  --glass-backdrop-scrim: rgba(15, 23, 42, 0.24);
+  /* Materiais Ópticos Liquid Glass — Light (superfícies brancas luminosas; ícones e botões com destaque nítido) */
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-bg-floating: rgba(255, 255, 255, 0.94);
+  --glass-bg-dock: rgba(255, 255, 255, 0.62);
+  --glass-bg-card: rgba(255, 255, 255, 0.82);
+  --glass-bg-card-hover: rgba(255, 255, 255, 0.94);
+  --glass-bg-well: rgba(248, 250, 255, 0.88);
+  --glass-bg-pill: #ffffff;
+  --glass-backdrop-scrim: rgba(9, 18, 44, 0.3);
 
-  --glass-border: rgba(255, 255, 255, 0.65);
-  --glass-border-strong: rgba(255, 255, 255, 0.85);
-  --glass-specular: rgba(255, 255, 255, 0.92);
-  --glass-specular-soft: rgba(255, 255, 255, 0.68);
-  --glass-inner-bottom: rgba(15, 23, 42, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-border-strong: rgba(255, 255, 255, 0.9);
+  --glass-specular: rgba(255, 255, 255, 0.96);
+  --glass-specular-soft: rgba(255, 255, 255, 0.74);
+  --glass-inner-bottom: rgba(11, 22, 51, 0.07);
 
   --glass-shadow:
-    0 12px 34px -10px rgba(15, 23, 42, 0.14), 0 2px 10px -2px rgba(15, 23, 42, 0.07),
-    0 0 0 1px rgba(15, 23, 42, 0.06);
+    0 12px 34px -10px rgba(11, 22, 51, 0.14), 0 2px 10px -2px rgba(11, 22, 51, 0.07), 0 0 0 1px rgba(11, 22, 51, 0.06);
   --glass-shadow-floating:
-    0 22px 54px -12px rgba(15, 23, 42, 0.2), 0 4px 16px -4px rgba(15, 23, 42, 0.09),
-    0 0 0 1px rgba(15, 23, 42, 0.07);
-  --glass-well-shadow:
-    inset 0 1px 3px rgba(15, 23, 42, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.82);
+    0 22px 54px -12px rgba(11, 22, 51, 0.21), 0 4px 16px -4px rgba(11, 22, 51, 0.09), 0 0 0 1px rgba(11, 22, 51, 0.07);
+  --glass-well-shadow: inset 0 1px 3px rgba(11, 22, 51, 0.09), inset 0 -1px 0 rgba(255, 255, 255, 0.86);
+  --glass-pill-shadow: 0 2px 6px -1px rgba(11, 22, 51, 0.08), 0 0 0 1px rgba(11, 22, 51, 0.06);
 
-  --glass-primary-glow: 0 10px 26px -8px rgba(0, 98, 204, 0.36);
-  --glass-primary-text-glow: 0 0 24px rgba(0, 98, 204, 0.22);
-  --glass-secondary-glow: 0 8px 22px -8px rgba(21, 128, 61, 0.28);
-  --glass-error-glow: 0 8px 22px -8px rgba(217, 45, 32, 0.24);
+  --glass-primary-glow: 0 10px 26px -8px rgba(30, 63, 143, 0.4);
+  --glass-primary-text-glow: 0 0 24px rgba(59, 102, 224, 0.28);
+  --glass-secondary-glow: 0 8px 22px -8px rgba(11, 110, 136, 0.32);
+  --glass-error-glow: 0 8px 22px -8px rgba(190, 18, 60, 0.26);
 
-  --glass-orb-1: rgba(56, 189, 248, 0.32);
-  --glass-orb-2: rgba(52, 211, 153, 0.26);
-  --glass-orb-3: rgba(168, 85, 247, 0.22);
-  --glass-canvas-gradient: radial-gradient(
-    125% 85% at 50% 0%,
-    #eef5fc 0%,
-    #dfe9f5 54%,
-    #d4e2f3 100%
-  );
+  --glass-orb-1: rgba(37, 99, 235, 0.24);
+  --glass-orb-2: rgba(14, 165, 233, 0.2);
+  --glass-orb-3: rgba(99, 102, 241, 0.22);
+  --glass-canvas-gradient: radial-gradient(125% 85% at 50% 0%, #f1f5fc 0%, #e3eaf7 54%, #d3def2 100%);
 
-  --glass-shimmer-from: rgba(15, 23, 42, 0.06);
-  --glass-shimmer-mid: rgba(255, 255, 255, 0.72);
+  --glass-shimmer-from: rgba(11, 22, 51, 0.06);
+  --glass-shimmer-mid: rgba(255, 255, 255, 0.8);
 
-  --toastify-color-dark: rgba(255, 255, 255, 0.52);
-  --toastify-text-color-dark: #0f172a;
-  --toastify-color-success: #15803d;
-  --toastify-color-error: #d92d20;
+  --toastify-color-dark: rgba(248, 250, 255, 0.78);
+  --toastify-text-color-dark: #0b1633;
+  --toastify-color-success: #0f766e;
+  --toastify-color-error: #be123c;
 }
 
 @keyframes glass-orb-drift {
@@ -301,7 +285,9 @@ select:focus-visible {
 @utility glass-pill {
   background: var(--glass-bg-pill);
   border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 0 var(--glass-specular-soft);
+  box-shadow:
+    var(--glass-pill-shadow),
+    inset 0 1px 0 0 var(--glass-specular-soft);
 }
 
 /* Brilho especular para ações primárias em vidro colorido */
@@ -388,9 +374,9 @@ select:focus-visible {
     --glass-bg-dock: rgba(9, 22, 20, 0.97);
   }
   :root[data-theme='light'] {
-    --glass-bg: rgba(255, 255, 255, 0.94);
-    --glass-bg-floating: rgba(255, 255, 255, 0.98);
-    --glass-bg-dock: rgba(255, 255, 255, 0.94);
+    --glass-bg: rgba(245, 248, 255, 0.94);
+    --glass-bg-floating: rgba(249, 251, 255, 0.98);
+    --glass-bg-dock: rgba(245, 248, 255, 0.94);
   }
 }
 
@@ -405,13 +391,13 @@ select:focus-visible {
     --glass-bg-pill: #16302b;
   }
   :root[data-theme='light'] {
-    --glass-bg: #ffffff;
+    --glass-bg: #f5f8ff;
     --glass-bg-floating: #ffffff;
-    --glass-bg-dock: #ffffff;
-    --glass-bg-card: #f8fafc;
-    --glass-bg-card-hover: #f1f5f9;
-    --glass-bg-well: #e9eff7;
-    --glass-bg-pill: #eef2f7;
+    --glass-bg-dock: #f5f8ff;
+    --glass-bg-card: #ffffff;
+    --glass-bg-card-hover: #edf2fc;
+    --glass-bg-well: #e1e9f8;
+    --glass-bg-pill: #e7eefb;
   }
   .glass-surface,
   .glass-floating,
