@@ -14,7 +14,7 @@ function copyCode(codeText: string, id: string) {
 </script>
 
 <template>
-  <section class="bg-surface border border-border rounded-2xl p-6 sm:p-8 space-y-6">
+  <section class="glass-surface rounded-[28px] p-6 sm:p-8 space-y-6">
     <div class="border-b border-border pb-4">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-text-primary">Ícones (SVGs)</h2>
@@ -29,7 +29,7 @@ function copyCode(codeText: string, id: string) {
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <!-- 1. ArrowLeft -->
-      <div class="flex flex-col justify-between p-4 bg-background border border-border rounded-xl space-y-3">
+      <div class="flex flex-col justify-between p-4 glass-well border border-border rounded-xl space-y-3">
         <div>
           <div class="flex items-center justify-between mb-1">
             <span class="font-bold text-sm text-text-primary font-mono">&lt;ArrowLeft /&gt;</span>
@@ -49,7 +49,7 @@ function copyCode(codeText: string, id: string) {
       </div>
 
       <!-- 2. FitSVG -->
-      <div class="flex flex-col justify-between p-4 bg-background border border-border rounded-xl space-y-3">
+      <div class="flex flex-col justify-between p-4 glass-well border border-border rounded-xl space-y-3">
         <div>
           <div class="flex items-center justify-between mb-1">
             <span class="font-bold text-sm text-text-primary font-mono">&lt;FitSVG /&gt;</span>
@@ -69,7 +69,7 @@ function copyCode(codeText: string, id: string) {
       </div>
 
       <!-- 3. EyeSVG -->
-      <div class="flex flex-col justify-between p-4 bg-background border border-border rounded-xl space-y-3">
+      <div class="flex flex-col justify-between p-4 glass-well border border-border rounded-xl space-y-3">
         <div>
           <div class="flex items-center justify-between mb-1">
             <span class="font-bold text-sm text-text-primary font-mono">&lt;EyeSVG /&gt;</span>
@@ -89,7 +89,7 @@ function copyCode(codeText: string, id: string) {
       </div>
 
       <!-- 4. CloseEye -->
-      <div class="flex flex-col justify-between p-4 bg-background border border-border rounded-xl space-y-3">
+      <div class="flex flex-col justify-between p-4 glass-well border border-border rounded-xl space-y-3">
         <div>
           <div class="flex items-center justify-between mb-1">
             <span class="font-bold text-sm text-text-primary font-mono">&lt;CloseEye /&gt;</span>
@@ -109,7 +109,7 @@ function copyCode(codeText: string, id: string) {
       </div>
 
       <!-- 5. InfoSVG -->
-      <div class="flex flex-col justify-between p-4 bg-background border border-border rounded-xl space-y-3">
+      <div class="flex flex-col justify-between p-4 glass-well border border-border rounded-xl space-y-3">
         <div>
           <div class="flex items-center justify-between mb-1">
             <span class="font-bold text-sm text-text-primary font-mono">&lt;InfoSVG /&gt;</span>
@@ -129,7 +129,7 @@ function copyCode(codeText: string, id: string) {
       </div>
 
       <!-- 6. CloseSVG -->
-      <div class="flex flex-col justify-between p-4 bg-background border border-border rounded-xl space-y-3">
+      <div class="flex flex-col justify-between p-4 glass-well border border-border rounded-xl space-y-3">
         <div>
           <div class="flex items-center justify-between mb-1">
             <span class="font-bold text-sm text-text-primary font-mono">&lt;CloseSVG /&gt;</span>
@@ -149,7 +149,7 @@ function copyCode(codeText: string, id: string) {
       </div>
 
       <!-- 7. CheckboxSVG -->
-      <div class="flex flex-col justify-between p-4 bg-background border border-border rounded-xl space-y-3">
+      <div class="flex flex-col justify-between p-4 glass-well border border-border rounded-xl space-y-3">
         <div>
           <div class="flex items-center justify-between mb-1">
             <span class="font-bold text-sm text-text-primary font-mono">&lt;CheckboxSVG /&gt;</span>

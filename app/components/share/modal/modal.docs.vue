@@ -25,7 +25,7 @@ function copyCode(codeText: string, id: string) {
 </script>
 
 <template>
-  <section class="bg-surface border border-border rounded-2xl p-6 sm:p-8 space-y-6">
+  <section class="glass-surface rounded-[28px] p-6 sm:p-8 space-y-6">
     <div class="border-b border-border pb-4">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-text-primary">Modal</h2>
@@ -62,7 +62,7 @@ function copyCode(codeText: string, id: string) {
         </button>
       </div>
 
-      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;Button @click="isOpen = true"&gt;ABRIR MODAL&lt;/Button&gt;
+      <pre class="glass-well text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;Button @click="isOpen = true"&gt;ABRIR MODAL&lt;/Button&gt;
 
 &lt;Modal
   v-model="isOpen"
@@ -75,7 +75,7 @@ function copyCode(codeText: string, id: string) {
   &lt;/span&gt;
 &lt;/Modal&gt;</code></pre>
 
-      <div class="p-4 bg-background border border-border rounded-xl space-y-3">
+      <div class="p-4 glass-well border border-border rounded-xl space-y-3">
         <div class="text-xs text-text-secondary font-semibold mb-1">Visualização:</div>
         <Button @click="isModalConfirmOpen = true">ABRIR MODAL COM CONFIRMAÇÃO</Button>
 
@@ -113,7 +113,7 @@ function copyCode(codeText: string, id: string) {
         </button>
       </div>
 
-      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;Button variant="secondary" @click="isOpen = true"&gt;VER OBSERVAÇÃO&lt;/Button&gt;
+      <pre class="glass-well text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;Button variant="secondary" @click="isOpen = true"&gt;VER OBSERVAÇÃO&lt;/Button&gt;
 
 &lt;Modal
   v-model="isOpen"
@@ -124,7 +124,7 @@ function copyCode(codeText: string, id: string) {
   &lt;/span&gt;
 &lt;/Modal&gt;</code></pre>
 
-      <div class="p-4 bg-background border border-border rounded-xl space-y-3">
+      <div class="p-4 glass-well border border-border rounded-xl space-y-3">
         <div class="text-xs text-text-secondary font-semibold mb-1">Visualização:</div>
         <Button variant="secondary" @click="isModalSimpleOpen = true">VER OBSERVAÇÃO</Button>
 

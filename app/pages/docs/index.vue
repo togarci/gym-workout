@@ -155,12 +155,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-background py-10 px-4 sm:px-6 lg:px-8">
+  <div class="min-h-screen py-10 px-4 sm:px-6 lg:px-8">
+    <ThemeToggle />
+
     <button
       type="button"
       aria-label="Voltar ao topo"
       title="Voltar ao topo"
-      class="fixed bottom-6 right-6 z-40 flex items-center justify-center p-3 rounded-full bg-primary hover:bg-primary-hover text-background cursor-pointer transition-all duration-200 hover:scale-110"
+      class="fixed bottom-6 right-6 z-40 flex items-center justify-center size-12 rounded-full bg-primary hover:bg-primary-hover glass-primary-sheen text-background cursor-pointer transition-all duration-200 ease-[var(--ease-spring)] hover:scale-110 active:scale-95"
       :class="showBackToTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'"
       @click="backToTop"
     >
@@ -168,28 +170,67 @@ onBeforeUnmount(() => {
     </button>
 
     <div class="max-w-4xl mx-auto space-y-10">
-
       <!-- Header -->
-      <header
-        class="bg-surface rounded-2xl p-6 sm:p-8 border border-border border-l-4 border-l-primary space-y-6"
-      >
+      <header class="glass-surface rounded-[28px] p-6 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div class="flex items-center gap-2.5 mb-1">
               <FitSVG className="size-7 fill-primary" />
-              <h1 class="text-2xl sm:text-3xl font-bold text-text-primary">Documentação de Componentes</h1>
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary">
+                Documentação de Componentes
+              </h1>
             </div>
-            <p class="text-text-secondary text-sm sm:text-base mt-1">
-              Catálogo visual e guia de uso dos componentes compartilhados (<code
-                class="bg-surface-elevated px-1.5 py-0.5 rounded text-xs font-mono text-text-primary"
+            <p class="text-text-secondary text-sm sm:text-base mt-1 leading-relaxed">
+              Catálogo visual Liquid Glass dos componentes compartilhados (<code
+                class="glass-pill px-2 py-0.5 rounded-full text-xs font-mono text-text-primary"
                 >app/components/share</code
               >).
             </p>
           </div>
           <span
-            class="inline-flex self-start items-center px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20"
+            class="inline-flex self-start items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary/12 text-primary border border-primary/30"
           >
-            UI Kit • Gym Workout
+            Liquid Glass • Gym Workout
+          </span>
+        </div>
+
+        <!-- Preview dos Materiais Liquid Glass -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <div class="glass-surface rounded-[20px] p-3.5 flex flex-col gap-1">
+            <span class="text-xs font-semibold text-text-primary">.glass-surface</span>
+            <span class="text-[11px] text-text-secondary">Seções e painéis</span>
+          </div>
+          <div class="glass-floating rounded-[20px] p-3.5 flex flex-col gap-1">
+            <span class="text-xs font-semibold text-text-primary">.glass-floating</span>
+            <span class="text-[11px] text-text-secondary">Dock, modal, popover</span>
+          </div>
+          <div class="glass-card rounded-[20px] p-3.5 flex flex-col gap-1">
+            <span class="text-xs font-semibold text-text-primary">.glass-card</span>
+            <span class="text-[11px] text-text-secondary">Cards aninhados</span>
+          </div>
+          <div class="glass-well border border-border rounded-[20px] p-3.5 flex flex-col gap-1">
+            <span class="text-xs font-semibold text-text-primary">.glass-well</span>
+            <span class="text-[11px] text-text-secondary">Inputs e poços</span>
+          </div>
+        </div>
+
+        <!-- Preview da Paleta Ativa -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-2 glass-pill rounded-full px-3 py-1.5 text-xs font-medium text-text-primary">
+            <span class="size-3 rounded-full bg-primary shadow-[var(--glass-primary-glow)]" />
+            Primary
+          </span>
+          <span class="inline-flex items-center gap-2 glass-pill rounded-full px-3 py-1.5 text-xs font-medium text-text-primary">
+            <span class="size-3 rounded-full bg-secondary shadow-[var(--glass-secondary-glow)]" />
+            Secondary
+          </span>
+          <span class="inline-flex items-center gap-2 glass-pill rounded-full px-3 py-1.5 text-xs font-medium text-text-primary">
+            <span class="size-3 rounded-full bg-error shadow-[var(--glass-error-glow)]" />
+            Error
+          </span>
+          <span class="inline-flex items-center gap-2 glass-pill rounded-full px-3 py-1.5 text-xs font-medium text-text-primary">
+            <span class="size-3 rounded-full bg-background border border-border" />
+            Canvas
           </span>
         </div>
 
@@ -230,7 +271,7 @@ onBeforeUnmount(() => {
       <!-- Estado Vazio -->
       <section
         v-else
-        class="bg-surface border border-border rounded-2xl px-6"
+        class="glass-surface rounded-[28px] px-6"
       >
         <EmptyState
           title="Nenhum componente encontrado"

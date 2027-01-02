@@ -18,7 +18,7 @@ function copyCode(codeText: string, id: string) {
 </script>
 
 <template>
-  <section class="bg-surface border border-border rounded-2xl p-6 sm:p-8 space-y-6">
+  <section class="glass-surface rounded-[28px] p-6 sm:p-8 space-y-6">
     <div class="border-b border-border pb-4">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-text-primary">Input</h2>
@@ -51,7 +51,7 @@ function copyCode(codeText: string, id: string) {
       </div>
 
       <pre
-        class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"
+        class="glass-well text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"
       ><code>&lt;Input
   v-model="userName"
   label="Nome de usuário"
@@ -94,7 +94,7 @@ function copyCode(codeText: string, id: string) {
       </div>
 
       <pre
-        class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"
+        class="glass-well text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"
       ><code>&lt;Input
   v-model="password"
   label="Senha"
@@ -136,7 +136,7 @@ function copyCode(codeText: string, id: string) {
       </div>
 
       <pre
-        class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"
+        class="glass-well text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"
       ><code>&lt;Input
   v-model="email"
   label="E-mail"

@@ -33,7 +33,7 @@ function copyCode(codeText: string, id: string) {
 </script>
 
 <template>
-  <section class="bg-surface border border-border rounded-2xl p-6 sm:p-8 space-y-6">
+  <section class="glass-surface rounded-[28px] p-6 sm:p-8 space-y-6">
     <div class="border-b border-border pb-4">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-text-primary">Button</h2>
@@ -71,13 +71,13 @@ function copyCode(codeText: string, id: string) {
       </div>
 
       <!-- Bloco de Código -->
-      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;Button
+      <pre class="glass-well text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;Button
   :disabled="isSubmitDisabled || isLoading"
   @click="submitSignIn"
 &gt;ENTRAR&lt;/Button&gt;</code></pre>
 
       <!-- Componente Renderizado -->
-      <div class="p-4 bg-background border border-border rounded-xl space-y-3">
+      <div class="p-4 glass-well border border-border rounded-xl space-y-3">
         <div class="text-xs text-text-secondary font-semibold mb-1">Visualização:</div>
         <Button
           :disabled="isSubmitDisabled || isLoading"
@@ -101,32 +101,32 @@ function copyCode(codeText: string, id: string) {
 
       <!-- Secondary -->
       <div class="space-y-2">
-        <pre class="bg-background text-text-primary p-3 rounded-xl text-xs font-mono overflow-x-auto border border-border"><code>&lt;Button variant="secondary" @click="navigateToSignUp"&gt;CRIAR CONTA&lt;/Button&gt;</code></pre>
-        <div class="p-3 bg-background border border-border rounded-xl">
+        <pre class="glass-well text-text-primary p-3 rounded-xl text-xs font-mono overflow-x-auto border border-border"><code>&lt;Button variant="secondary" @click="navigateToSignUp"&gt;CRIAR CONTA&lt;/Button&gt;</code></pre>
+        <div class="p-3 glass-well border border-border rounded-xl">
           <Button variant="secondary" @click="sampleClick('CRIAR CONTA')">CRIAR CONTA</Button>
         </div>
       </div>
 
       <!-- Danger -->
       <div class="space-y-2">
-        <pre class="bg-background text-text-primary p-3 rounded-xl text-xs font-mono overflow-x-auto border border-border"><code>&lt;Button variant="danger" @click="handleDelete"&gt;EXCLUIR&lt;/Button&gt;</code></pre>
-        <div class="p-3 bg-background border border-border rounded-xl">
+        <pre class="glass-well text-text-primary p-3 rounded-xl text-xs font-mono overflow-x-auto border border-border"><code>&lt;Button variant="danger" @click="handleDelete"&gt;EXCLUIR&lt;/Button&gt;</code></pre>
+        <div class="p-3 glass-well border border-border rounded-xl">
           <Button variant="danger" @click="sampleClick('EXCLUIR')">EXCLUIR</Button>
         </div>
       </div>
 
       <!-- Size sm -->
       <div class="space-y-2">
-        <pre class="bg-background text-text-primary p-3 rounded-xl text-xs font-mono overflow-x-auto border border-border"><code>&lt;Button size="sm" variant="primary"&gt;BOTÃO PEQUENO&lt;/Button&gt;</code></pre>
-        <div class="p-3 bg-background border border-border rounded-xl">
+        <pre class="glass-well text-text-primary p-3 rounded-xl text-xs font-mono overflow-x-auto border border-border"><code>&lt;Button size="sm" variant="primary"&gt;BOTÃO PEQUENO&lt;/Button&gt;</code></pre>
+        <div class="p-3 glass-well border border-border rounded-xl">
           <Button size="sm" variant="primary" @click="sampleClick('BOTÃO PEQUENO')">BOTÃO PEQUENO</Button>
         </div>
       </div>
 
       <!-- isFull -->
       <div class="space-y-2">
-        <pre class="bg-background text-text-primary p-3 rounded-xl text-xs font-mono overflow-x-auto border border-border"><code>&lt;Button isFull variant="primary"&gt;BOTÃO LARGURA TOTAL&lt;/Button&gt;</code></pre>
-        <div class="p-3 bg-background border border-border rounded-xl">
+        <pre class="glass-well text-text-primary p-3 rounded-xl text-xs font-mono overflow-x-auto border border-border"><code>&lt;Button isFull variant="primary"&gt;BOTÃO LARGURA TOTAL&lt;/Button&gt;</code></pre>
+        <div class="p-3 glass-well border border-border rounded-xl">
           <Button isFull variant="primary" @click="sampleClick('BOTÃO LARGURA TOTAL')">BOTÃO LARGURA TOTAL</Button>
         </div>
       </div>

@@ -17,7 +17,7 @@ function copyCode(codeText: string, id: string) {
 </script>
 
 <template>
-  <section class="bg-surface border border-border rounded-2xl p-6 sm:p-8 space-y-6">
+  <section class="glass-surface rounded-[28px] p-6 sm:p-8 space-y-6">
     <div class="border-b border-border pb-4">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-text-primary">Checkbox</h2>
@@ -45,9 +45,9 @@ function copyCode(codeText: string, id: string) {
         </button>
       </div>
 
-      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;Checkbox v-model="isChecked" /&gt;</code></pre>
+      <pre class="glass-well text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;Checkbox v-model="isChecked" /&gt;</code></pre>
 
-      <div class="p-4 bg-background border border-border rounded-xl flex items-center gap-4">
+      <div class="p-4 glass-well border border-border rounded-xl flex items-center gap-4">
         <Checkbox v-model="isCheckboxChecked1" />
         <span class="text-sm font-medium text-text-secondary">
           Status atual: <strong class="font-mono text-text-primary">{{ isCheckboxChecked1 ? 'Marcado (true)' : 'Desmarcado (false)' }}</strong> (clique no círculo para alternar)
@@ -70,12 +70,12 @@ function copyCode(codeText: string, id: string) {
         </button>
       </div>
 
-      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;div class="flex items-center gap-3 cursor-pointer" @click="isChecked = !isChecked"&gt;
+      <pre class="glass-well text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;div class="flex items-center gap-3 cursor-pointer" @click="isChecked = !isChecked"&gt;
   &lt;Checkbox :modelValue="isChecked" /&gt;
   &lt;span&gt;Concluir série do exercício&lt;/span&gt;
 &lt;/div&gt;</code></pre>
 
-      <div class="p-4 bg-background border border-border rounded-xl">
+      <div class="p-4 glass-well border border-border rounded-xl">
         <div
           class="flex items-center gap-3 cursor-pointer select-none py-2 px-3 bg-surface rounded-xl border border-border max-w-sm"
           @click="isCheckboxChecked2 = !isCheckboxChecked2"
@@ -101,10 +101,10 @@ function copyCode(codeText: string, id: string) {
         </button>
       </div>
 
-      <pre class="bg-background text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;Checkbox :modelValue="false" disabled /&gt;
+      <pre class="glass-well text-text-primary p-4 rounded-xl text-sm font-mono overflow-x-auto border border-border leading-relaxed"><code>&lt;Checkbox :modelValue="false" disabled /&gt;
 &lt;Checkbox :modelValue="true" disabled /&gt;</code></pre>
 
-      <div class="p-4 bg-background border border-border rounded-xl space-y-3">
+      <div class="p-4 glass-well border border-border rounded-xl space-y-3">
         <div class="flex items-center gap-3 py-2 px-3 bg-surface rounded-xl border border-border max-w-sm">
           <Checkbox :modelValue="false" disabled />
           <span class="text-base font-medium text-text-secondary">Desmarcado e desabilitado</span>
