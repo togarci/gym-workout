@@ -83,7 +83,7 @@ async function submitSignIn() {
 </script>
 
 <template>
-  <div class="flex w-full max-w-desktop flex-col px-4 gap-4">
+  <div class="flex w-full max-w-desktop flex-col gap-4">
     <Input
       v-model="form.userName"
       type="text"
@@ -99,8 +99,10 @@ async function submitSignIn() {
       :error="visibleErrors.password"
     />
 
-    <label class="flex w-full items-center justify-end gap-3 cursor-pointer select-none">
-      <span class="text-text-secondary font-medium">Sou Personal</span>
+    <label
+      class="flex w-full items-center justify-between gap-3 px-4 py-3 rounded-2xl glass-well border border-border cursor-pointer select-none"
+    >
+      <span class="text-text-secondary text-sm font-medium">Sou Personal</span>
       <Switch v-model="isPersonal" />
     </label>
 

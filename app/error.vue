@@ -14,21 +14,34 @@ function handleBack() {
 </script>
 
 <template>
-  <main class="min-h-screen w-full flex flex-col items-center justify-center px-6 text-center bg-background text-text-primary gap-6">
-    <span class="text-6xl font-bold text-primary">{{ statusCode }}</span>
-    <div class="flex flex-col gap-2 max-w-md">
-      <h1 class="text-2xl font-bold">
-        {{ isNotFound ? 'Página não encontrada' : 'Ocorreu um erro inesperado' }}
-      </h1>
-      <p class="text-text-secondary">
-        {{
-          error?.statusMessage ||
-          (isNotFound
-            ? 'O conteúdo que você tentou acessar não existe ou foi movido.'
-            : 'Tente novamente em alguns instantes.')
-        }}
-      </p>
+  <main class="min-h-screen w-full flex flex-col items-center justify-center px-6 text-center text-text-primary">
+    <ThemeToggle />
+
+    <div
+      class="glass-floating rounded-[32px] w-full max-w-md px-8 py-10 flex flex-col items-center gap-6"
+    >
+      <span
+        class="text-6xl font-bold tracking-tight tabular-nums text-primary drop-shadow-[var(--glass-primary-text-glow)]"
+        >{{ statusCode }}</span
+      >
+      <div class="flex flex-col gap-2">
+        <h1 class="text-2xl font-semibold tracking-tight">
+          {{ isNotFound ? 'Página não encontrada' : 'Ocorreu um erro inesperado' }}
+        </h1>
+        <p class="text-sm text-text-secondary leading-relaxed">
+          {{
+            error?.statusMessage ||
+            (isNotFound
+              ? 'O conteúdo que você tentou acessar não existe ou foi movido.'
+              : 'Tente novamente em alguns instantes.')
+          }}
+        </p>
+      </div>
+      <Button
+        isFull
+        @click="handleBack"
+        >Voltar ao início</Button
+      >
     </div>
-    <Button @click="handleBack">Voltar ao início</Button>
   </main>
 </template>

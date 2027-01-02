@@ -75,7 +75,7 @@ async function submitSignUp() {
 
 <template>
   <form
-    class="flex w-full max-w-desktop flex-col px-4 gap-4"
+    class="flex w-full max-w-desktop flex-col gap-4"
     novalidate
     @submit.prevent="submitSignUp"
   >
@@ -115,7 +115,10 @@ async function submitSignUp() {
       :error="visibleErrors.confirmPassword"
     />
 
-    <NuxtLink class="w-full text-right text-text-secondary hover:text-primary transition-colors" to="/auth/signIn">
+    <NuxtLink
+      class="w-full text-right text-sm font-medium text-text-secondary hover:text-primary transition-colors px-1"
+      to="/auth/signIn"
+    >
       Já tenho conta
     </NuxtLink>
 

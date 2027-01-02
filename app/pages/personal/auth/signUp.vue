@@ -8,19 +8,29 @@ useHead({
 </script>
 
 <template>
-  <main class="min-h-screen w-full px-5 py-10 gap-20 flex flex-col items-center justify-center">
-    <div class="flex flex-col items-center gap-5">
-      <NuxtImg
-        class="size-60"
-        src="/logo.png"
-        width="240"
-        height="240"
-        format="webp"
-        preload
-        alt="Gym Workout"
-      />
-    </div>
+  <main class="min-h-screen w-full px-5 py-10 flex flex-col items-center justify-center">
+    <ThemeToggle />
 
-    <FormSignUp />
+    <div
+      class="glass-surface rounded-[32px] w-full max-w-desktop px-6 py-10 sm:px-10 sm:py-12 flex flex-col items-center gap-8"
+    >
+      <div class="flex flex-col items-center gap-4">
+        <div
+          class="p-2 rounded-[32px] glass-pill overflow-hidden shadow-[var(--glass-primary-glow)]"
+        >
+          <NuxtImg
+            class="size-36 sm:size-40 rounded-[24px] object-cover"
+            src="/logo.png"
+            width="240"
+            height="240"
+            format="webp"
+            preload
+            alt="Gym Workout"
+          />
+        </div>
+      </div>
+
+      <FormSignUp />
+    </div>
   </main>
 </template>
