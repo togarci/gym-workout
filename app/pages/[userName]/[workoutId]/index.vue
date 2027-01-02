@@ -112,7 +112,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="flex items-center flex-col gap-8 px-5 py-10 min-h-screen">
+  <div class="flex items-center flex-col gap-8 px-3 sm:px-5 py-10 min-h-screen">
     <Modal
       v-model="isConfirmFinishOpen"
       title="Atenção"
@@ -148,7 +148,7 @@ onMounted(async () => {
     <div class="flex flex-col w-full max-w-desktop gap-5">
       <NuxtLink
         :href="`/${userName}`"
-        class="sticky top-4 z-30 flex gap-3 glass-floating hover:border-primary/50 transition-all duration-200 px-5 py-4 rounded-[24px] items-center justify-between"
+        class="sticky top-4 z-30 flex gap-3 glass-floating hover:border-primary/50 transition-all duration-200 px-3.5 py-3.5 sm:px-5 sm:py-4 rounded-[24px] items-center justify-between"
       >
         <div class="flex items-center gap-3 min-w-0 flex-1">
           <div class="size-9 rounded-full glass-pill flex items-center justify-center shrink-0">
@@ -172,7 +172,7 @@ onMounted(async () => {
         </span>
       </NuxtLink>
 
-      <div class="flex flex-1 flex-col gap-3 glass-surface p-4 sm:p-6 rounded-[28px]">
+      <div class="flex flex-1 flex-col gap-3 glass-surface p-3 sm:p-6 rounded-[28px]">
         <template v-if="workoutStore.isLoading">
           <ItemWorkoutSkeleton
             v-for="i in 4"

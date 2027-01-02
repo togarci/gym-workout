@@ -206,7 +206,7 @@ function submit() {
     novalidate
     @submit.prevent="submit"
   >
-    <section class="glass-surface rounded-[28px] p-6 flex flex-col gap-4">
+    <section class="glass-surface rounded-[28px] px-4 py-5 sm:p-6 flex flex-col gap-4">
       <h2 class="text-lg font-semibold tracking-tight text-text-primary">Informações do Aluno</h2>
 
       <Input

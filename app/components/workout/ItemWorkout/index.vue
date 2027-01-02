@@ -27,7 +27,7 @@ function toggleCheck() {
       tabindex="0"
       :aria-checked="isChecked"
       data-testId="item-container"
-      class="flex flex-col px-5 py-4 rounded-[20px] gap-3 cursor-pointer glass-card-interactive focus-visible:border-primary"
+      class="flex flex-col px-3.5 py-3.5 sm:px-5 sm:py-4 rounded-[20px] gap-3 cursor-pointer glass-card-interactive focus-visible:border-primary"
       :class="
         isChecked
           ? 'border-border bg-[var(--glass-bg-well)] opacity-75'

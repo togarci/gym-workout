@@ -24,7 +24,7 @@ const emits = defineEmits<{
   <button
     type="button"
     :data-testId="testId"
-    class="rounded-[20px] relative glass-card-interactive p-5 flex flex-col justify-between gap-4 hover:border-primary/60 text-left cursor-pointer w-full group"
+    class="rounded-[20px] relative glass-card-interactive p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-primary/60 text-left cursor-pointer w-full group"
     @click="emits('select')"
   >
     <div class="flex items-center gap-3 min-w-0 w-full">

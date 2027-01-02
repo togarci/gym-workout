@@ -50,7 +50,7 @@ function handleMoveDown(index: number) {
       v-for="(workout, index) in workouts"
       :key="workout.id"
       data-testId="student-assigned-workout-item"
-      class="p-4 rounded-[20px] glass-card flex items-center justify-between gap-3"
+      class="p-3.5 sm:p-4 rounded-[20px] glass-card flex items-center justify-between gap-3"
     >
       <div class="flex flex-col gap-1.5 min-w-0">
         <div class="flex items-center gap-3 min-w-0">

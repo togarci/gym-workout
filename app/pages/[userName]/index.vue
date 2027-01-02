@@ -35,9 +35,9 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="flex px-5 pt-10 pb-10 md:py-10 min-h-screen items-center flex-col gap-6">
+  <div class="flex px-3 sm:px-5 pt-10 pb-10 md:py-10 min-h-screen items-center flex-col gap-6">
     <div
-      class="flex w-full glass-floating px-5 py-4 md:px-6 md:py-5 max-w-desktop rounded-[28px] justify-between items-center gap-4"
+      class="flex w-full glass-floating px-4 py-3.5 sm:px-5 sm:py-4 md:px-6 md:py-5 max-w-desktop rounded-[28px] justify-between items-center gap-4"
     >
       <h1 class="text-text-primary font-semibold tracking-tight text-2xl sm:text-3xl text-wrap line-clamp-1">
         Olá, {{ userName }} 🏋️‍♂️
@@ -58,7 +58,7 @@ onMounted(async () => {
     </div>
 
     <div
-      class="flex-1 glass-surface p-4 sm:p-6 rounded-[28px] flex flex-col w-full max-w-desktop gap-4"
+      class="flex-1 glass-surface p-3 sm:p-6 rounded-[28px] flex flex-col w-full max-w-desktop gap-4"
     >
       <template v-if="workoutStore.isLoading">
         <SelectWorkoutSkeleton

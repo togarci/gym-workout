@@ -14,11 +14,11 @@ function handleBack() {
 </script>
 
 <template>
-  <main class="min-h-screen w-full flex flex-col items-center justify-center px-6 text-center text-text-primary">
+  <main class="min-h-screen w-full flex flex-col items-center justify-center px-3 sm:px-6 text-center text-text-primary">
     <ThemeToggle />
 
     <div
-      class="glass-floating rounded-[32px] w-full max-w-md px-8 py-10 flex flex-col items-center gap-6"
+      class="glass-floating rounded-[32px] w-full max-w-md px-5 py-8 sm:px-8 sm:py-10 flex flex-col items-center gap-6"
     >
       <span
         class="text-6xl font-bold tracking-tight tabular-nums text-primary drop-shadow-[var(--glass-primary-text-glow)]"

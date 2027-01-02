@@ -31,13 +31,13 @@ function setConfirm() {
         v-if="isOpen"
         @click="clickOutside"
         dataTestId="modal-container"
-        class="fixed inset-0 flex p-5 items-center justify-center w-screen h-screen z-50 bg-[var(--glass-backdrop-scrim)] backdrop-blur-lg"
+        class="fixed inset-0 flex p-3 sm:p-5 items-center justify-center w-screen h-screen z-50 bg-[var(--glass-backdrop-scrim)] backdrop-blur-lg"
       >
         <div
           @click.stop
           class="glass-modal-panel glass-floating flex w-full max-w-desktop flex-col text-text-primary rounded-[28px] overflow-hidden"
         >
-          <header class="flex items-center border-b border-border/80 justify-between px-6 py-4">
+          <header class="flex items-center border-b border-border/80 justify-between px-4 py-3.5 sm:px-6 sm:py-4">
             <h1 class="text-lg font-semibold tracking-tight text-text-primary">{{ title }}</h1>
 
             <button
@@ -50,13 +50,13 @@ function setConfirm() {
             </button>
           </header>
 
-          <div class="w-full p-6">
+          <div class="w-full px-4 py-5 sm:p-6">
             <slot />
           </div>
 
           <div
             v-if="useConfirm"
-            class="flex w-full gap-3 px-6 pb-6 pt-1"
+            class="flex w-full gap-3 px-4 pb-5 sm:px-6 sm:pb-6 pt-1"
           >
             <Button
               data-testId="modal-cancel-button"

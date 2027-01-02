@@ -155,7 +155,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="min-h-screen py-10 px-4 sm:px-6 lg:px-8">
+  <div class="min-h-screen py-10 px-3 sm:px-6 lg:px-8">
     <ThemeToggle />
 
     <button
@@ -171,7 +171,7 @@ onBeforeUnmount(() => {
 
     <div class="max-w-4xl mx-auto space-y-10">
       <!-- Header -->
-      <header class="glass-surface rounded-[28px] p-6 sm:p-8 space-y-6">
+      <header class="glass-surface rounded-[28px] p-4 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div class="flex items-center gap-2.5 mb-1">
@@ -271,7 +271,7 @@ onBeforeUnmount(() => {
       <!-- Estado Vazio -->
       <section
         v-else
-        class="glass-surface rounded-[28px] px-6"
+        class="glass-surface rounded-[28px] px-4 sm:px-6"
       >
         <EmptyState
           title="Nenhum componente encontrado"

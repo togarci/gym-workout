@@ -8,11 +8,11 @@ useHead({
 </script>
 
 <template>
-  <main class="min-h-screen w-full px-5 py-10 flex flex-col items-center justify-center">
+  <main class="min-h-screen w-full px-3 sm:px-5 py-10 flex flex-col items-center justify-center">
     <ThemeToggle />
 
     <div
-      class="glass-surface rounded-[32px] w-full max-w-desktop px-6 py-10 sm:px-10 sm:py-12 flex flex-col items-center gap-8"
+      class="glass-surface rounded-[32px] w-full max-w-desktop px-4 py-8 sm:px-10 sm:py-12 flex flex-col items-center gap-8"
     >
       <div class="flex flex-col items-center gap-4">
         <div

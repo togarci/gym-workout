@@ -108,7 +108,7 @@ function onExpandLeave(el: Element, done: () => void) {
 <template>
   <div
     data-testId="workout-exercise-row"
-    class="rounded-[20px] glass-card p-4 flex flex-col gap-3"
+    class="rounded-[20px] glass-card p-3.5 sm:p-4 flex flex-col gap-3"
   >
     <div class="flex items-center justify-between gap-2">
       <button

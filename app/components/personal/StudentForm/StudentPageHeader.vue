@@ -27,7 +27,7 @@ const emits = defineEmits<{
 <template>
   <section
     :data-testId="testId"
-    class="glass-surface p-6 rounded-[28px] flex flex-col gap-4"
+    class="glass-surface px-4 py-5 sm:p-6 rounded-[28px] flex flex-col gap-4"
   >
     <button
       type="button"

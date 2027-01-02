@@ -20,7 +20,7 @@ const monthsTrainedLabel = computed(() => {
   <NuxtLink
     :href="link"
     data-testId="select-workout-card"
-    class="rounded-[20px] relative min-h-32 flex justify-start flex-col gap-3.5 p-5 glass-card-interactive"
+    class="rounded-[20px] relative min-h-32 flex justify-start flex-col gap-3.5 p-4 sm:p-5 glass-card-interactive"
     :class="{
       'bg-secondary/8 border border-secondary/40 opacity-85': isDone,
       'bg-primary/10 border-2 border-primary shadow-[var(--glass-primary-glow)]':

@@ -4,7 +4,7 @@
   <div class="w-full">
     <div
       data-testId="item-workout-skeleton"
-      class="flex flex-col px-5 py-4 glass-card rounded-[20px] gap-3"
+      class="flex flex-col px-3.5 py-3.5 sm:px-5 sm:py-4 glass-card rounded-[20px] gap-3"
     >
       <div class="flex items-center justify-between w-full">
         <div class="h-5 glass-shimmer rounded-full w-1/2" />

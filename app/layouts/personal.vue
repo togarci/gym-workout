@@ -32,7 +32,7 @@ function handleSelectNav(key: PersonalNavKey) {
 </script>
 
 <template>
-  <div class="flex px-5 py-6 md:py-10 min-h-screen items-center flex-col gap-6">
+  <div class="flex px-3 sm:px-5 py-6 md:py-10 min-h-screen items-center flex-col gap-6">
     <PersonalSidebar
       :userName="userName"
       :activeItem="activeNav"

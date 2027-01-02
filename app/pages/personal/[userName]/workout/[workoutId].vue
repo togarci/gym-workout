@@ -97,7 +97,7 @@ async function handleDeleteWorkout() {
 
     <section
       v-if="!workoutId"
-      class="glass-surface rounded-[28px] p-6 flex flex-col"
+      class="glass-surface rounded-[28px] px-4 py-5 sm:p-6 flex flex-col"
     >
       <EmptyState
         title="Treino inválido"
@@ -113,7 +113,7 @@ async function handleDeleteWorkout() {
 
     <section
       v-else-if="loadError"
-      class="glass-surface rounded-[28px] p-6 flex flex-col"
+      class="glass-surface rounded-[28px] px-4 py-5 sm:p-6 flex flex-col"
     >
       <EmptyState
         :title="loadError"

@@ -58,7 +58,7 @@ function getItemKey(item: T, index: number): string | number {
 </script>
 
 <template>
-  <section class="glass-surface p-6 rounded-[28px] flex-1 flex flex-col gap-5">
+  <section class="glass-surface px-3.5 py-5 sm:p-6 rounded-[28px] flex-1 flex flex-col gap-5">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h2 class="text-text-primary font-semibold tracking-tight text-2xl">
         {{ title }}

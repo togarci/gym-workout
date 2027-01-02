@@ -12,7 +12,7 @@ withDefaults(
 <template>
   <div
     :data-testId="testId"
-    class="rounded-[20px] glass-card p-5 flex flex-col justify-between gap-4"
+    class="rounded-[20px] glass-card p-4 sm:p-5 flex flex-col justify-between gap-4"
   >
     <div class="flex items-center gap-3 min-w-0">
       <div class="size-10 rounded-2xl glass-shimmer shrink-0" />
