@@ -64,7 +64,9 @@ export default defineNuxtConfig({
           content: 'Um aplicativo para salvar treinos de academia',
         },
         { name: 'format-detection', content: 'telephone=yes' },
-        { name: 'theme-color', content: '#0D0F12' },
+        { name: 'theme-color', content: '#050C0B' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
@@ -76,7 +78,7 @@ export default defineNuxtConfig({
         },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
         },
       ],
     },
@@ -87,8 +89,8 @@ export default defineNuxtConfig({
     manifest: {
       display: 'standalone',
       orientation: 'portrait',
-      theme_color: '#0D0F12',
-      background_color: '#0D0F12',
+      theme_color: '#050C0B',
+      background_color: '#050C0B',
       start_url: '/',
       scope: '/',
       name: 'Gym App',

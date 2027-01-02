@@ -1,74 +1,438 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-primary: 'Roboto', sans-serif;
+  --font-primary:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui,
+    sans-serif;
 
-  /* Paleta Dark Energy */
-  --color-background: #0d0f12;
-  --color-surface: #181b20;
-  --color-surface-elevated: #22262e;
-  --color-border: #2a2f3a;
+  /* Paleta Liquid Glass — Dark Mode Nordic Emerald (padrão) */
+  --color-background: #050c0b;
+  --color-surface: rgba(12, 29, 26, 0.56);
+  --color-surface-elevated: rgba(167, 243, 208, 0.08);
+  --color-border: rgba(167, 243, 208, 0.15);
 
-  --color-primary: #ccff00;
-  --color-primary-hover: #b8e600;
-  --color-secondary: #00e5a0;
+  --color-primary: #34d399;
+  --color-primary-hover: #5ee2b0;
+  --color-secondary: #38bdf8;
 
-  --color-text-primary: #f4f6f8;
-  --color-text-secondary: #9ca3af;
+  --color-text-primary: #eefaf6;
+  --color-text-secondary: #8fb3aa;
 
-  --color-error: #ff4d4f;
-  --color-error-dark: #d9363e;
+  --color-error: #ff5c5c;
+  --color-error-dark: #e11d48;
 
   --container-desktop: 600px;
   --container-admin: 900px;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 :root {
   color-scheme: dark;
-  --toastify-color-dark: #181b20;
-  --toastify-text-color-dark: #f4f6f8;
-  --toastify-color-success: #00e5a0;
-  --toastify-color-error: #ff4d4f;
+
+  /* Materiais Ópticos Liquid Glass — Dark (Nordic Emerald) */
+  --glass-bg: rgba(12, 29, 26, 0.56);
+  --glass-bg-floating: rgba(9, 24, 22, 0.72);
+  --glass-bg-dock: rgba(9, 24, 22, 0.72);
+  --glass-bg-card: rgba(167, 243, 208, 0.05);
+  --glass-bg-card-hover: rgba(167, 243, 208, 0.1);
+  --glass-bg-well: rgba(3, 10, 9, 0.48);
+  --glass-bg-pill: rgba(167, 243, 208, 0.09);
+  --glass-backdrop-scrim: rgba(2, 10, 8, 0.58);
+
+  --glass-border: rgba(167, 243, 208, 0.15);
+  --glass-border-strong: rgba(209, 250, 229, 0.25);
+  --glass-specular: rgba(220, 252, 238, 0.28);
+  --glass-specular-soft: rgba(209, 250, 229, 0.13);
+  --glass-inner-bottom: rgba(167, 243, 208, 0.05);
+
+  --glass-shadow:
+    0 14px 38px -8px rgba(2, 10, 8, 0.58), 0 2px 12px -2px rgba(2, 10, 8, 0.36);
+  --glass-shadow-floating:
+    0 22px 60px -12px rgba(2, 10, 8, 0.74), 0 4px 18px -4px rgba(3, 14, 12, 0.44);
+  --glass-well-shadow:
+    inset 0 1px 2px rgba(2, 8, 7, 0.48), inset 0 -1px 0 rgba(209, 250, 229, 0.08);
+
+  --glass-primary-glow: 0 10px 30px -6px rgba(52, 211, 153, 0.4);
+  --glass-primary-text-glow: 0 0 28px rgba(52, 211, 153, 0.34);
+  --glass-secondary-glow: 0 8px 24px -6px rgba(56, 189, 248, 0.38);
+  --glass-error-glow: 0 8px 24px -6px rgba(255, 92, 92, 0.34);
+
+  --glass-orb-1: rgba(52, 211, 153, 0.16);
+  --glass-orb-2: rgba(20, 184, 166, 0.13);
+  --glass-orb-3: rgba(56, 189, 248, 0.15);
+  --glass-canvas-gradient: radial-gradient(
+    125% 85% at 50% 0%,
+    #0d211d 0%,
+    #071311 52%,
+    #040908 100%
+  );
+
+  --glass-shimmer-from: rgba(167, 243, 208, 0.06);
+  --glass-shimmer-mid: rgba(209, 250, 229, 0.16);
+
+  --toastify-color-dark: rgba(9, 24, 22, 0.82);
+  --toastify-text-color-dark: #eefaf6;
+  --toastify-color-success: #34d399;
+  --toastify-color-error: #ff5c5c;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
 
-  /* Paleta Light Mode */
-  --color-background: #f8f9fa;
-  --color-surface: #e9ecef;
-  --color-surface-elevated: #dee2e6;
-  --color-border: #ced4da;
+  /* Paleta Liquid Glass — Light Mode */
+  --color-background: #e4edf8;
+  --color-surface: rgba(255, 255, 255, 0.26);
+  --color-surface-elevated: rgba(255, 255, 255, 0.84);
+  --color-border: rgba(15, 23, 42, 0.12);
 
-  --color-primary: #0374ad;
-  --color-primary-hover: #026a9f;
-  --color-secondary: #1d4ed8;
+  --color-primary: #0062cc;
+  --color-primary-hover: #0051ab;
+  --color-secondary: #15803d;
 
-  --color-text-primary: #1f2937;
-  --color-text-secondary: #4b5563;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #334155;
 
-  --color-error: #dc2626;
-  --color-error-dark: #b91c1c;
+  --color-error: #d92d20;
+  --color-error-dark: #b42318;
 
-  --toastify-color-dark: #ffffff;
-  --toastify-text-color-dark: #1f2937;
-  --toastify-color-success: #2e7d32;
-  --toastify-color-error: #dc2626;
+  /* Materiais Ópticos Liquid Glass — Light (bg de seções e aside transparentes; cards/botões nítidos) */
+  --glass-bg: rgba(255, 255, 255, 0.26);
+  --glass-bg-floating: rgba(255, 255, 255, 0.82);
+  --glass-bg-dock: rgba(255, 255, 255, 0.28);
+  --glass-bg-card: rgba(255, 255, 255, 0.76);
+  --glass-bg-card-hover: rgba(255, 255, 255, 0.92);
+  --glass-bg-well: rgba(255, 255, 255, 0.72);
+  --glass-bg-pill: rgba(255, 255, 255, 0.78);
+  --glass-backdrop-scrim: rgba(15, 23, 42, 0.24);
+
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-border-strong: rgba(255, 255, 255, 0.85);
+  --glass-specular: rgba(255, 255, 255, 0.92);
+  --glass-specular-soft: rgba(255, 255, 255, 0.68);
+  --glass-inner-bottom: rgba(15, 23, 42, 0.07);
+
+  --glass-shadow:
+    0 12px 34px -10px rgba(15, 23, 42, 0.14), 0 2px 10px -2px rgba(15, 23, 42, 0.07),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  --glass-shadow-floating:
+    0 22px 54px -12px rgba(15, 23, 42, 0.2), 0 4px 16px -4px rgba(15, 23, 42, 0.09),
+    0 0 0 1px rgba(15, 23, 42, 0.07);
+  --glass-well-shadow:
+    inset 0 1px 3px rgba(15, 23, 42, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.82);
+
+  --glass-primary-glow: 0 10px 26px -8px rgba(0, 98, 204, 0.36);
+  --glass-primary-text-glow: 0 0 24px rgba(0, 98, 204, 0.22);
+  --glass-secondary-glow: 0 8px 22px -8px rgba(21, 128, 61, 0.28);
+  --glass-error-glow: 0 8px 22px -8px rgba(217, 45, 32, 0.24);
+
+  --glass-orb-1: rgba(56, 189, 248, 0.32);
+  --glass-orb-2: rgba(52, 211, 153, 0.26);
+  --glass-orb-3: rgba(168, 85, 247, 0.22);
+  --glass-canvas-gradient: radial-gradient(
+    125% 85% at 50% 0%,
+    #eef5fc 0%,
+    #dfe9f5 54%,
+    #d4e2f3 100%
+  );
+
+  --glass-shimmer-from: rgba(15, 23, 42, 0.06);
+  --glass-shimmer-mid: rgba(255, 255, 255, 0.72);
+
+  --toastify-color-dark: rgba(255, 255, 255, 0.52);
+  --toastify-text-color-dark: #0f172a;
+  --toastify-color-success: #15803d;
+  --toastify-color-error: #d92d20;
 }
 
+@keyframes glass-orb-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
+  }
+}
+
+@keyframes glass-shimmer-slide {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Camada 0: Canvas Ambiente */
 body {
-  @apply min-w-screen min-h-screen font-primary bg-background text-text-primary antialiased transition-colors duration-200;
+  @apply min-w-screen min-h-screen font-primary bg-background text-text-primary antialiased transition-colors duration-300;
+  background-image: var(--glass-canvas-gradient);
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 42% at 14% 12%, var(--glass-orb-1) 0%, transparent 72%),
+    radial-gradient(46% 46% at 86% 18%, var(--glass-orb-3) 0%, transparent 72%),
+    radial-gradient(48% 48% at 54% 92%, var(--glass-orb-2) 0%, transparent 72%);
+  filter: blur(42px);
+  will-change: transform;
+  animation: glass-orb-drift 22s ease-in-out infinite;
 }
 
 * {
   box-sizing: border-box;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible {
   outline: none;
 }
 
-p,
-span {
-  font-size-adjust: 0.5;
-  display: inline-block;
-  line-height: 1;
-  vertical-align: middle;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   Utilitários Apple Liquid Glass (Tailwind CSS v4 @utility)
+   ============================================================================ */
+
+/* Camada 1: Superfície principal de vidro regular */
+@utility glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 0 var(--glass-specular),
+    inset 0 -1px 0 0 var(--glass-inner-bottom);
+}
+
+/* Camada 3: Vidro flutuante / chrome com borda Fresnel especular */
+@utility glass-floating {
+  background: var(--glass-bg-floating);
+  backdrop-filter: blur(32px) saturate(210%);
+  -webkit-backdrop-filter: blur(32px) saturate(210%);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow:
+    var(--glass-shadow-floating),
+    inset 0 1px 0 0 var(--glass-specular),
+    inset 0 -1px 0 0 var(--glass-inner-bottom);
+}
+
+/* Dock lateral transparente (aside) */
+@utility glass-dock {
+  background: var(--glass-bg-dock);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow:
+    var(--glass-shadow-floating),
+    inset 0 1px 0 0 var(--glass-specular),
+    inset 0 -1px 0 0 var(--glass-inner-bottom);
+}
+
+/* Camada 2: Card aninhado (sem empilhar blur pesado) */
+@utility glass-card {
+  background: var(--glass-bg-card);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-specular-soft),
+    0 2px 10px -4px rgba(0, 0, 0, 0.14);
+  transition:
+    background-color 220ms var(--ease-spring),
+    border-color 220ms var(--ease-spring),
+    transform 220ms var(--ease-spring),
+    box-shadow 220ms var(--ease-spring);
+}
+
+@utility glass-card-interactive {
+  background: var(--glass-bg-card);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-specular-soft),
+    0 2px 10px -4px rgba(0, 0, 0, 0.14);
+  transition:
+    background-color 220ms var(--ease-spring),
+    border-color 220ms var(--ease-spring),
+    transform 220ms var(--ease-spring),
+    box-shadow 220ms var(--ease-spring);
+  &:hover {
+    background: var(--glass-bg-card-hover);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-specular),
+      0 10px 24px -10px rgba(0, 0, 0, 0.24);
+  }
+  &:active {
+    transform: scale(0.985);
+  }
+}
+
+/* Camada 2b: Poço rebaixado para Inputs, Select e EmptyState compacto */
+@utility glass-well {
+  background: var(--glass-bg-well);
+  box-shadow: var(--glass-well-shadow);
+  transition:
+    background-color 200ms var(--ease-spring),
+    border-color 200ms var(--ease-spring),
+    box-shadow 200ms var(--ease-spring);
+}
+
+/* Cápsula / Pill translúcida */
+@utility glass-pill {
+  background: var(--glass-bg-pill);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-specular-soft);
+}
+
+/* Brilho especular para ações primárias em vidro colorido */
+@utility glass-primary-sheen {
+  box-shadow:
+    var(--glass-primary-glow),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.12);
+}
+
+/* Skeleton com brilho fluido */
+@utility glass-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--glass-shimmer-from) 25%,
+    var(--glass-shimmer-mid) 50%,
+    var(--glass-shimmer-from) 75%
+  );
+  background-size: 220% 100%;
+  animation: glass-shimmer-slide 1.8s ease-in-out infinite;
+}
+
+/* ============================================================================
+   Vue3 Toastify — Cápsula Flutuante Liquid Glass
+   ============================================================================ */
+.Toastify__toast {
+  border-radius: 1.25rem !important;
+  backdrop-filter: blur(28px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+  border: 1px solid var(--glass-border-strong) !important;
+  box-shadow:
+    var(--glass-shadow-floating),
+    inset 0 1px 0 0 var(--glass-specular) !important;
+  font-family: var(--font-primary) !important;
+}
+
+/* ============================================================================
+   Transições Vue (Modais e Popovers com física Spring)
+   ============================================================================ */
+.glass-modal-enter-active,
+.glass-modal-leave-active {
+  transition: opacity 220ms var(--ease-spring);
+}
+
+.glass-modal-enter-active .glass-modal-panel,
+.glass-modal-leave-active .glass-modal-panel {
+  transition:
+    transform 260ms var(--ease-spring),
+    opacity 220ms var(--ease-spring);
+}
+
+.glass-modal-enter-from,
+.glass-modal-leave-to {
+  opacity: 0;
+}
+
+.glass-modal-enter-from .glass-modal-panel,
+.glass-modal-leave-to .glass-modal-panel {
+  opacity: 0;
+  transform: scale(0.94) translateY(8px);
+}
+
+.glass-popover-enter-active,
+.glass-popover-leave-active {
+  transition:
+    opacity 180ms var(--ease-spring),
+    transform 180ms var(--ease-spring);
+  transform-origin: top center;
+}
+
+.glass-popover-enter-from,
+.glass-popover-leave-to {
+  opacity: 0;
+  transform: scale(0.96) translateY(-6px);
+}
+
+/* ============================================================================
+   Acessibilidade & Fallbacks (Reduced Transparency / Reduced Motion / @supports)
+   ============================================================================ */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-bg: rgba(11, 26, 23, 0.94);
+    --glass-bg-floating: rgba(9, 22, 20, 0.97);
+    --glass-bg-dock: rgba(9, 22, 20, 0.97);
+  }
+  :root[data-theme='light'] {
+    --glass-bg: rgba(255, 255, 255, 0.94);
+    --glass-bg-floating: rgba(255, 255, 255, 0.98);
+    --glass-bg-dock: rgba(255, 255, 255, 0.94);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-bg: #0b1a17;
+    --glass-bg-floating: #0f231f;
+    --glass-bg-dock: #0f231f;
+    --glass-bg-card: #122924;
+    --glass-bg-card-hover: #18342e;
+    --glass-bg-well: #06100e;
+    --glass-bg-pill: #16302b;
+  }
+  :root[data-theme='light'] {
+    --glass-bg: #ffffff;
+    --glass-bg-floating: #ffffff;
+    --glass-bg-dock: #ffffff;
+    --glass-bg-card: #f8fafc;
+    --glass-bg-card-hover: #f1f5f9;
+    --glass-bg-well: #e9eff7;
+    --glass-bg-pill: #eef2f7;
+  }
+  .glass-surface,
+  .glass-floating,
+  .glass-dock,
+  .Toastify__toast {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+  .glass-shimmer {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
